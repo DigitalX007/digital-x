@@ -35,7 +35,7 @@ const headingId = id && title ? `${id}-title` : undefined;
   <Container size={size}>
     {
       (eyebrow || title || description) && (
-        <header class={cn('mb-10 max-w-2xl sm:mb-14', align === 'center' && 'mx-auto text-center')}>
+        <header data-reveal class={cn('mb-10 max-w-2xl sm:mb-14', align === 'center' && 'mx-auto text-center')}>
           {eyebrow && (
             <p class="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-primary dark:text-cyan-brand">{eyebrow}</p>
           )}

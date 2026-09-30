@@ -1,0 +1,54 @@
+---
+import Container from '@/components/ui/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import Logo from './Logo.astro';
+import ThemeToggle from '@/components/islands/ThemeToggle';
+import MobileMenu from '@/components/islands/MobileMenu';
+import { mainNav, headerCta } from '@/data/navigation';
+import { isActive } from '@/lib/nav';
+
+const pathname = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-border/60 bg-bg/75 backdrop-blur-xl">
+  <Container class="flex h-16 items-center justify-between gap-4">
+    <Logo class="shrink-0" />
+
+    <nav aria-label="Main" class="hidden xl:block">
+      <ul class="flex items-center gap-1">
+        {
+          mainNav.map((link) => {
+            const active = isActive(link.href, pathname);
+            return (
+              <li>
+                <a
+                  href={link.href}
+                  aria-current={active ? 'page' : undefined}
+                  class:list={[
+                    'relative rounded-full px-3 py-2 text-sm font-medium transition hover:text-fg',
+                    active ? 'text-fg' : 'text-muted',
+                  ]}
+                >
+                  {link.label}
+                  {active && (
+                    <span class="bg-brand-gradient absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full" aria-hidden="true" />
+                  )}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <div class="hidden sm:block">
+        <Button href={headerCta.href} size="sm">{headerCta.label}</Button>
+      </div>
+      <ThemeToggle client:load />
+      <div class="xl:hidden">
+        <MobileMenu client:media="(max-width: 79.99rem)" links={mainNav} cta={headerCta} pathname={pathname} />
+      </div>
+    </div>
+  </Container>
+</header>

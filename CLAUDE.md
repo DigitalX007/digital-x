@@ -39,6 +39,13 @@ Premium agency website for **Digital X**, a digital technology and growth agency
 
 `/` Home · `/about` · `/services` (+ `/services/[slug]`) · `/portfolio` · `/case-studies` (+ `/case-studies/[slug]`) · `/testimonials` · `/blog` (+ `/blog/[slug]`) · `/contact` · `404`
 
+## Layouts & SEO
+
+- Pages use `PageLayout` (Header, `<main id="main">`, Footer, floating WhatsApp button), which wraps `BaseLayout` (html shell, theme script, `SEO`).
+- Pass SEO via layout props: `title`, `description`, `image`, `type`, `noindex`, `jsonLd`. `SEO.astro` builds canonical + OG/Twitter URLs from `site` in `astro.config.mjs`.
+- Page titles, descriptions and header copy live in `src/data/pages.ts`. Home section copy lives in `src/data/home.ts`. Nav links and CTA live in `src/data/navigation.ts`. Contact, WhatsApp and socials live in `src/data/site.ts`.
+- Desktop nav shows at `xl` (1280px+). Below that, the `MobileMenu` island is used (portaled to `<body>`, focus-trapped, Esc closes).
+
 ## Content rules
 
 - **All site content lives in `src/data/`** — copy, services, projects, testimonials, team, nav, socials, contact details. Components receive data; they never hardcode content.
@@ -70,13 +77,17 @@ Research → Strategy → Launch → Optimize → Scale
 - Tokens live in `src/styles/global.css`:
   - Brand (fixed): `cyan-brand` #00E5FF, `blue-brand` #0A6CFF, `blue-deep` #0433D6, `violet-brand` #7B2CF5, `magenta-brand` #D14BF7, `navy` #060B24.
   - Semantic (swap per theme): `bg`, `surface`, `surface-2`, `border`, `fg`, `muted`, `primary`, `primary-fg`, `accent`, `ring` → use as `bg-surface`, `text-muted`, etc.
-  - Utilities: `bg-brand-gradient`, `text-gradient`, `shadow-glow`.
+  - Utilities: `bg-brand-gradient` (decorative only), `bg-action-gradient` (use when white text sits on a gradient, since it keeps AA contrast), `text-gradient`, `shadow-glow`.
   - Components use semantic tokens; don't scatter raw hex values.
 - Fonts: **Inter Variable** (`font-sans`, body) and **Space Grotesk Variable** (`font-display`, headings), self-hosted via Fontsource.
 - **Dark mode is the default**; light mode via `ThemeToggle` island. `.dark` class on `<html>` (Tailwind `@custom-variant dark`), choice saved in `localStorage` key `dx-theme`, applied by an inline `<head>` script in `BaseLayout` before paint (no flash).
-- UI primitives in `src/components/ui/`: `Container`, `Section`, `Button`, `Card`, `GradientText`. Reuse them before creating new ones.
+- UI primitives in `src/components/ui/`: `Container`, `Section`, `Button`, `Card`, `GradientText`, `Icon` (icons in `src/lib/icons.ts`). Reuse them before creating new ones.
+- `/design-system` is an internal noindex reference page for these tokens and components.
 - Look: modern, premium, interactive — glassy surfaces, gradient accents, generous spacing.
 - Animations: subtle (fade/slide on scroll, hover lifts). Prefer CSS; always respect `prefers-reduced-motion`.
+  - Scroll reveal: add `data-reveal` (optional `style="--reveal-delay: 100ms"`). Handled by `src/scripts/reveal.ts`. Content is only hidden when JS runs and motion is allowed. Don't put `data-reveal` on an element that has its own hover transform; wrap it instead.
+  - Count-up numbers: `data-count` + `data-count-to` / `-decimals` / `-prefix` / `-suffix`. Server-render the final value.
+  - Above-the-fold (hero) uses the CSS `animate-fade-up` on load, not `data-reveal`.
 - Logo: `logo.png` in the project root. Serve an optimized version (WebP/SVG if available), never the raw 1.2 MB file.
 
 ## Features checklist

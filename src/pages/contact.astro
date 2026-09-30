@@ -1,0 +1,11 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import { pages } from '@/data/pages';
+
+const page = pages.contact;
+---
+
+<PageLayout title={page.title} description={page.description}>
+  <PageHeader eyebrow={page.eyebrow} title={page.heading} description={page.intro} />
+</PageLayout>

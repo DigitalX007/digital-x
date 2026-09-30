@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import logo from '@/assets/logo.png';
+import { site } from '@/data/site';
+import { cn } from '@/lib/cn';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<a href="/" class={cn('flex items-center gap-2 rounded-lg font-display text-lg font-semibold text-fg', className)}>
+  <Image src={logo} alt="" width={40} height={40} densities={[1, 2, 3]} class="size-10" loading="eager" />
+  <span>{site.name}</span>
+</a>

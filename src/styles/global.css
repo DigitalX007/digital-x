@@ -17,6 +17,44 @@
   --color-navy: #060b24;
   --color-violet-brand: #7b2cf5;
   --color-magenta-brand: #d14bf7;
+
+  /* WhatsApp green, slightly darkened so the white icon meets 3:1 contrast */
+  --color-whatsapp: #14a44d;
+
+  --animate-menu-in: menu-in 0.2s ease-out;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade-in: fade-in 0.4s ease-out both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
 /* ------------------------------------------------------------------
@@ -112,6 +150,11 @@
   background-image: linear-gradient(120deg, var(--grad-from), var(--grad-via) 50%, var(--grad-to));
 }
 
+/* Deeper gradient for surfaces with white text (buttons, banners): white stays >= 4.5:1 across it. */
+@utility bg-action-gradient {
+  background-image: linear-gradient(120deg, var(--color-blue-deep), var(--color-blue-brand) 45%, var(--color-violet-brand));
+}
+
 @utility text-gradient {
   background-image: linear-gradient(120deg, var(--grad-from), var(--grad-via) 50%, var(--grad-to));
   -webkit-background-clip: text;
@@ -121,6 +164,24 @@
 
 @utility shadow-glow {
   box-shadow: var(--glow);
+}
+
+/* Scroll reveal: [data-reveal] elements fade up when they enter the viewport (src/scripts/reveal.ts).
+   Only hidden when JS is running (.js on <html>) and the user hasn't asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Smooth theme transition, only while toggling (class added by ThemeToggle). */

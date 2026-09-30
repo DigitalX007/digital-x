@@ -1,0 +1,29 @@
+---
+import Container from '@/components/ui/Container.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+}
+
+const { eyebrow, title, description } = Astro.props;
+---
+
+<section class="relative overflow-hidden border-b border-border/60 py-20 sm:py-28">
+  <div
+    class="bg-brand-gradient pointer-events-none absolute -top-40 left-1/2 h-80 w-[40rem] max-w-full -translate-x-1/2 rounded-full opacity-20 blur-3xl"
+    aria-hidden="true"
+  >
+  </div>
+  <Container class="relative">
+    {
+      eyebrow && (
+        <p class="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-primary dark:text-cyan-brand">{eyebrow}</p>
+      )
+    }
+    <h1 class="max-w-3xl text-4xl font-bold sm:text-6xl">{title}</h1>
+    {description && <p class="mt-6 max-w-2xl text-lg text-muted">{description}</p>}
+    <slot />
+  </Container>
+</section>

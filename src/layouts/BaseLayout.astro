@@ -2,27 +2,24 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
 import '@/styles/global.css';
+import SEO from '@/components/layout/SEO.astro';
 import { site } from '@/data/site';
 import { THEME_STORAGE_KEY, DEFAULT_THEME } from '@/lib/theme';
 
-interface Props {
-  title?: string;
-  description?: string;
-}
+type Props = import('astro/types').ComponentProps<typeof SEO>;
 
-const { title, description = site.description } = Astro.props;
-const pageTitle = title ? `${title} | ${site.name}` : `${site.name} — ${site.tagline}`;
+const seo = Astro.props;
 ---
 
 <!doctype html>
 <html lang={site.locale} class="dark">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{pageTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
     <meta name="theme-color" content="#050816" />
+    <SEO {...seo} />
 
     <!-- Runs before first paint so the saved theme is applied without a flash. -->
     <script is:inline define:vars={{ key: THEME_STORAGE_KEY, fallback: DEFAULT_THEME }}>
@@ -32,15 +29,19 @@ const pageTitle = title ? `${title} | ${site.name}` : `${site.name} — ${site.t
         if (saved === 'light' || saved === 'dark') theme = saved;
       } catch {}
       document.documentElement.classList.toggle('dark', theme === 'dark');
+      document.documentElement.classList.add('js');
     </script>
   </head>
   <body>
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2"
     >
       Skip to content
     </a>
     <slot />
+    <script>
+      import '@/scripts/reveal';
+    </script>
   </body>
 </html>

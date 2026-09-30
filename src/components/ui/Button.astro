@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib/cn';
 
-type Variant = 'primary' | 'secondary' | 'ghost';
+type Variant = 'primary' | 'secondary' | 'ghost' | 'light' | 'outline-light';
 type Size = 'sm' | 'md' | 'lg';
 
 interface Props {
@@ -33,10 +33,13 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-brand-gradient text-white shadow-glow hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0',
+    'bg-action-gradient text-white shadow-glow hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0',
   secondary:
     'border border-border bg-surface/60 text-fg backdrop-blur hover:-translate-y-0.5 hover:border-primary/60 hover:bg-surface active:translate-y-0',
   ghost: 'text-fg hover:bg-surface-2',
+  // For use on gradient / dark-colored surfaces
+  light: 'bg-white text-navy shadow-lg shadow-black/20 hover:-translate-y-0.5 hover:bg-white/90 active:translate-y-0',
+  'outline-light': 'border border-white/50 text-white hover:-translate-y-0.5 hover:bg-white/10 active:translate-y-0',
 };
 
 const sizes: Record<Size, string> = {
