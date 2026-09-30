@@ -1,0 +1,18 @@
+---
+import Section from '@/components/ui/Section.astro';
+import ProcessTimeline from '@/components/islands/ProcessTimeline';
+import { processSection, processSteps } from '@/data/home';
+---
+
+<Section
+  id="process"
+  variant="muted"
+  align="center"
+  eyebrow={processSection.eyebrow}
+  title={processSection.title}
+  description={processSection.description}
+>
+  <div data-reveal class="mx-auto max-w-5xl">
+    <ProcessTimeline client:visible steps={processSteps} deliverablesLabel={processSection.deliverablesLabel} />
+  </div>
+</Section>

@@ -1,0 +1,56 @@
+---
+import Section from '@/components/ui/Section.astro';
+import Card from '@/components/ui/Card.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { serviceCategories } from '@/data/services';
+import { servicesSection } from '@/data/home';
+---
+
+<Section
+  id="services"
+  eyebrow={servicesSection.eyebrow}
+  title={servicesSection.title}
+  description={servicesSection.description}
+>
+  <div class="grid gap-6 lg:grid-cols-2">
+    {
+      serviceCategories.map((category, i) => (
+        <div data-reveal style={`--reveal-delay: ${i * 120}ms`}>
+          <Card variant="gradient" class="flex h-full flex-col">
+            <div class="bg-action-gradient shadow-glow inline-flex size-12 items-center justify-center rounded-xl text-white">
+              <Icon name={category.icon} class="size-6" />
+            </div>
+            <h3 class="mt-6 text-2xl font-semibold sm:text-3xl">{category.title}</h3>
+            <p class="mt-2 font-medium text-primary dark:text-cyan-brand">{category.tagline}</p>
+            <p class="mt-4 text-muted">{category.description}</p>
+
+            <ul class="mt-8 grid gap-3 border-t border-border pt-8">
+              {category.services.map((service) => (
+                <li>
+                  <a
+                    href={`/services#${service.slug}`}
+                    class="group flex items-start gap-3 rounded-xl p-3 -mx-3 transition hover:bg-surface-2"
+                  >
+                    <Icon name="check" class="mt-0.5 size-5 shrink-0 text-primary dark:text-cyan-brand" />
+                    <span>
+                      <span class="font-medium text-fg">{service.title}</span>
+                      <span class="mt-0.5 block text-sm text-muted">{service.summary}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href={`/services#${category.id}`}
+              class="group mt-auto inline-flex items-center gap-2 pt-8 font-medium text-fg transition hover:text-primary"
+            >
+              {servicesSection.linkLabel} {category.title}
+              <Icon name="arrowRight" class="size-4 transition group-hover:translate-x-1" />
+            </a>
+          </Card>
+        </div>
+      ))
+    }
+  </div>
+</Section>

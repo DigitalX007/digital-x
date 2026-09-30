@@ -1,0 +1,49 @@
+---
+import Section from '@/components/ui/Section.astro';
+import Card from '@/components/ui/Card.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { testimonials, testimonialsSection } from '@/data/home';
+---
+
+<Section
+  id="testimonials"
+  variant="muted"
+  align="center"
+  eyebrow={testimonialsSection.eyebrow}
+  title={testimonialsSection.title}
+  description={testimonialsSection.description}
+>
+  <div class="grid gap-6 md:grid-cols-3">
+    {
+      testimonials.map((t, i) => (
+        <div data-reveal style={`--reveal-delay: ${i * 100}ms`}>
+          <Card variant="glass" class="h-full">
+            <figure class="flex h-full flex-col">
+              <Icon name="quote" class="size-8 text-primary/60 dark:text-cyan-brand/60" />
+              <blockquote class="mt-4 flex-1 text-fg">
+                <p>{t.quote}</p>
+              </blockquote>
+              <figcaption class="mt-6 flex items-center gap-3 border-t border-border pt-6">
+                <span class="bg-action-gradient inline-flex size-10 shrink-0 items-center justify-center rounded-full font-display text-sm font-semibold text-white" aria-hidden="true">
+                  {t.role.charAt(0)}
+                </span>
+                <span class="text-left text-sm">
+                  <span class="block font-semibold text-fg">{t.role}</span>
+                  <span class="block text-muted">{t.company}</span>
+                </span>
+              </figcaption>
+            </figure>
+          </Card>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="mt-12 flex justify-center" data-reveal>
+    <Button href={testimonialsSection.cta.href} variant="secondary">
+      {testimonialsSection.cta.label}
+      <Icon name="arrowRight" class="size-4" />
+    </Button>
+  </div>
+</Section>

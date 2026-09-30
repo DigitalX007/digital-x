@@ -1,0 +1,116 @@
+---
+import Container from '@/components/ui/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import GradientText from '@/components/ui/GradientText.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { hero } from '@/data/home';
+---
+
+<section class="relative isolate overflow-hidden">
+  <!-- Decorative background: masked grid + slowly drifting gradient orbs (transform-only, GPU friendly) -->
+  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    <div class="hero-grid absolute inset-0"></div>
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-blue"></div>
+    <div class="orb orb-violet"></div>
+  </div>
+
+  <Container class="flex flex-col items-center py-24 text-center sm:py-32 lg:py-40">
+    <p
+      class="animate-fade-up inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-4 py-1.5 text-xs font-medium text-muted backdrop-blur sm:text-sm"
+    >
+      <span class="bg-brand-gradient size-2 rounded-full" aria-hidden="true"></span>
+      {hero.eyebrow}
+    </p>
+
+    <h1
+      class="animate-fade-up mt-6 max-w-4xl text-4xl leading-[1.08] font-bold text-balance sm:text-6xl lg:text-7xl"
+      style="animation-delay: 80ms"
+    >
+      {hero.heading.before} <GradientText>{hero.heading.highlight}</GradientText>{hero.heading.after}
+    </h1>
+
+    <p class="animate-fade-up mt-6 max-w-2xl text-lg text-pretty text-muted sm:text-xl" style="animation-delay: 160ms">
+      {hero.subtext}
+    </p>
+
+    <div class="animate-fade-up mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row" style="animation-delay: 240ms">
+      <Button href={hero.primaryCta.href} size="lg">
+        {hero.primaryCta.label}
+        <Icon name="arrowRight" class="size-4" />
+      </Button>
+      <Button href={hero.secondaryCta.href} variant="secondary" size="lg">{hero.secondaryCta.label}</Button>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--fg) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--fg) 7%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    opacity: 0.45;
+    will-change: transform;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+
+  :global(:root:not(.dark)) .orb {
+    opacity: 0.22;
+  }
+
+  .orb-cyan {
+    top: -10rem;
+    left: 8%;
+    width: 28rem;
+    height: 28rem;
+    background: var(--color-cyan-brand);
+  }
+
+  .orb-blue {
+    top: -4rem;
+    left: 38%;
+    width: 30rem;
+    height: 30rem;
+    background: var(--color-blue-brand);
+    animation-duration: 22s;
+    animation-delay: -6s;
+  }
+
+  .orb-violet {
+    top: -8rem;
+    right: 4%;
+    width: 26rem;
+    height: 26rem;
+    background: var(--color-violet-brand);
+    animation-duration: 20s;
+    animation-delay: -12s;
+  }
+
+  @keyframes drift {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(6%, 8%, 0) scale(1.08);
+    }
+    100% {
+      transform: translate3d(-6%, 4%, 0) scale(0.95);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .orb {
+      filter: blur(70px);
+      width: 18rem;
+      height: 18rem;
+    }
+  }
+</style>

@@ -1,18 +1,24 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
-import PageHeader from '@/components/sections/PageHeader.astro';
-import Button from '@/components/ui/Button.astro';
+import Hero from '@/components/sections/Hero.astro';
+import ServicesOverview from '@/components/sections/ServicesOverview.astro';
+import ProcessSection from '@/components/sections/ProcessSection.astro';
+import StatsStrip from '@/components/sections/StatsStrip.astro';
+import FeaturedWork from '@/components/sections/FeaturedWork.astro';
+import TestimonialsPreview from '@/components/sections/TestimonialsPreview.astro';
+import CtaBanner from '@/components/sections/CtaBanner.astro';
 import { pages } from '@/data/pages';
-import { headerCta } from '@/data/navigation';
 import { organizationSchema } from '@/lib/seo';
 
 const page = pages.home;
 ---
 
 <PageLayout title={page.title} description={page.description} jsonLd={organizationSchema(Astro.site)}>
-  <PageHeader title={page.heading} description={page.intro}>
-    <div class="mt-8">
-      <Button href={headerCta.href} size="lg">{headerCta.label}</Button>
-    </div>
-  </PageHeader>
+  <Hero />
+  <ServicesOverview />
+  <ProcessSection />
+  <StatsStrip />
+  <FeaturedWork />
+  <TestimonialsPreview />
+  <CtaBanner />
 </PageLayout>
