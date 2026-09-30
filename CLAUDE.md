@@ -5,7 +5,7 @@ Premium agency website for **Digital X**, a digital technology and growth agency
 ## Stack
 
 - **Astro** (static-first) + **TypeScript** (strict)
-- **Tailwind CSS** for all styling
+- **Tailwind CSS v4** for all styling (via `@tailwindcss/vite`; config lives in `src/styles/global.css`, there is no `tailwind.config`)
 - **React islands** only for interactive parts (theme toggle, mobile nav, contact form, filters). Everything else is plain `.astro`.
 - **Cloudflare Pages** (free tier) for hosting
 - **Contact form backend:** Cloudflare Pages Function → validate → verify **Turnstile** → store in **D1** → send email via **Resend**
@@ -67,8 +67,14 @@ Research → Strategy → Launch → Optimize → Scale
 ## Brand & design
 
 - Colors: electric cyan/blue, deep blue, purple/violet, smooth blue→purple gradients.
-- Define colors as CSS variables in `global.css` and map them in `tailwind.config` (e.g. `primary`, `secondary`, `accent`, `bg`, `surface`, `text`). Don't scatter raw hex values in components.
-- **Dark mode is the default**; light mode via toggle. Use Tailwind `darkMode: 'class'`, persist choice in `localStorage`, and set the class with an inline script in `<head>` to avoid a flash.
+- Tokens live in `src/styles/global.css`:
+  - Brand (fixed): `cyan-brand` #00E5FF, `blue-brand` #0A6CFF, `blue-deep` #0433D6, `violet-brand` #7B2CF5, `magenta-brand` #D14BF7, `navy` #060B24.
+  - Semantic (swap per theme): `bg`, `surface`, `surface-2`, `border`, `fg`, `muted`, `primary`, `primary-fg`, `accent`, `ring` → use as `bg-surface`, `text-muted`, etc.
+  - Utilities: `bg-brand-gradient`, `text-gradient`, `shadow-glow`.
+  - Components use semantic tokens; don't scatter raw hex values.
+- Fonts: **Inter Variable** (`font-sans`, body) and **Space Grotesk Variable** (`font-display`, headings), self-hosted via Fontsource.
+- **Dark mode is the default**; light mode via `ThemeToggle` island. `.dark` class on `<html>` (Tailwind `@custom-variant dark`), choice saved in `localStorage` key `dx-theme`, applied by an inline `<head>` script in `BaseLayout` before paint (no flash).
+- UI primitives in `src/components/ui/`: `Container`, `Section`, `Button`, `Card`, `GradientText`. Reuse them before creating new ones.
 - Look: modern, premium, interactive — glassy surfaces, gradient accents, generous spacing.
 - Animations: subtle (fade/slide on scroll, hover lifts). Prefer CSS; always respect `prefers-reduced-motion`.
 - Logo: `logo.png` in the project root. Serve an optimized version (WebP/SVG if available), never the raw 1.2 MB file.
@@ -102,12 +108,18 @@ Research → Strategy → Launch → Optimize → Scale
 ## Commands
 
 ```bash
-npm run dev        # Astro dev server
-npm run build      # production build
+npm run dev        # Astro dev server (Astro 7 runs it detached; see below)
+npx astro dev stop | status | logs   # manage the detached dev server
+npm run build      # astro check (types) + production build
 npm run preview    # preview build
 npx wrangler pages dev dist   # run with Pages Functions + D1 locally
 npx wrangler d1 migrations apply <db-name> --local   # apply migrations locally
 ```
+
+Gotchas:
+- TypeScript is pinned to **6.x**. `astro check` does not support TS 7 yet.
+- Don't run `npm run build` while the dev server is running. It overwrites the Vite deps cache with production React and hydration breaks (`_jsxDEV is not a function`). If that happens: `npx astro dev stop && rm -rf node_modules/.vite && npm run dev -- --force`.
+- Import alias: `@/` → `src/`.
 
 ## Phase 2 — AI features (later)
 

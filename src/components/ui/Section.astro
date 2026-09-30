@@ -1,0 +1,53 @@
+---
+import Container from './Container.astro';
+import { cn } from '@/lib/cn';
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  align?: 'left' | 'center';
+  variant?: 'default' | 'muted';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  class?: string;
+}
+
+const {
+  id,
+  eyebrow,
+  title,
+  description,
+  align = 'left',
+  variant = 'default',
+  size = 'xl',
+  class: className,
+} = Astro.props;
+
+const headingId = id && title ? `${id}-title` : undefined;
+---
+
+<section
+  id={id}
+  aria-labelledby={headingId}
+  class={cn('py-16 sm:py-24', variant === 'muted' && 'bg-surface-2/50', className)}
+>
+  <Container size={size}>
+    {
+      (eyebrow || title || description) && (
+        <header class={cn('mb-10 max-w-2xl sm:mb-14', align === 'center' && 'mx-auto text-center')}>
+          {eyebrow && (
+            <p class="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-primary dark:text-cyan-brand">{eyebrow}</p>
+          )}
+          {title && (
+            <h2 id={headingId} class="text-3xl font-semibold sm:text-4xl">
+              {title}
+            </h2>
+          )}
+          {description && <p class="mt-4 text-lg text-muted">{description}</p>}
+        </header>
+      )
+    }
+    <slot />
+  </Container>
+</section>

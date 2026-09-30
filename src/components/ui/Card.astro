@@ -1,0 +1,40 @@
+---
+import { cn } from '@/lib/cn';
+
+interface Props {
+  variant?: 'default' | 'glass' | 'gradient';
+  /** Adds hover lift + glow. Use for clickable cards. */
+  interactive?: boolean;
+  href?: string;
+  class?: string;
+}
+
+const { variant = 'default', interactive = Boolean(Astro.props.href), href, class: className } = Astro.props;
+
+const variants = {
+  default: 'border border-border bg-surface',
+  glass: 'border border-border/70 bg-surface/50 backdrop-blur-xl',
+  // Gradient border: gradient background clipped to the border box, surface on the padding box.
+  gradient:
+    'border border-transparent [background:linear-gradient(var(--surface),var(--surface))_padding-box,linear-gradient(120deg,var(--grad-from),var(--grad-via),var(--grad-to))_border-box]',
+};
+
+const classes = cn(
+  'block rounded-2xl p-6 sm:p-8',
+  variants[variant],
+  interactive && 'transition duration-300 hover:-translate-y-1 hover:shadow-glow hover:border-primary/50',
+  className,
+);
+---
+
+{
+  href ? (
+    <a href={href} class={classes}>
+      <slot />
+    </a>
+  ) : (
+    <div class={classes}>
+      <slot />
+    </div>
+  )
+}

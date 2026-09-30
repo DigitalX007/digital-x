@@ -1,0 +1,141 @@
+@import 'tailwindcss';
+
+/* Dark mode is driven by a `.dark` class on <html> (set before paint in BaseLayout). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Brand palette — sampled from the Digital X logo (cyan → blue → violet → magenta).
+   Fixed values; they don't change with the theme.
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-cyan-brand: #00e5ff;
+  --color-blue-brand: #0a6cff;
+  --color-blue-deep: #0433d6;
+  --color-navy: #060b24;
+  --color-violet-brand: #7b2cf5;
+  --color-magenta-brand: #d14bf7;
+}
+
+/* ------------------------------------------------------------------
+   Semantic tokens — components use these (bg-bg, text-fg, border-border…),
+   so switching theme only means swapping the variables below.
+   ------------------------------------------------------------------ */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-ring: var(--ring);
+}
+
+/* Light theme */
+:root {
+  --bg: #f7f8fc;
+  --surface: #ffffff;
+  --surface-2: #eef1fa;
+  --border: #dde2f0;
+  --fg: #0b1030;
+  --muted: #4b5375;
+  --primary: #0a55e0; /* darker blue for AA contrast on white */
+  --primary-fg: #ffffff;
+  --accent: #6a1fe0;
+  --ring: #0a55e0;
+
+  /* Gradient stops — deeper in light mode so gradient text stays readable */
+  --grad-from: #0086c9;
+  --grad-via: #0a55e0;
+  --grad-to: #7b2cf5;
+
+  --glow: 0 10px 40px -12px rgb(10 85 224 / 0.35);
+  color-scheme: light;
+}
+
+/* Dark theme (default) */
+.dark {
+  --bg: #050816;
+  --surface: #0b1130;
+  --surface-2: #111a45;
+  --border: #1d2757;
+  --fg: #eef1ff;
+  --muted: #a3acd6;
+  --primary: #0a6cff;
+  --primary-fg: #ffffff;
+  --accent: #a56bff;
+  --ring: #00e5ff;
+
+  --grad-from: #00e5ff;
+  --grad-via: #0a6cff;
+  --grad-to: #b14ef7;
+
+  --glow: 0 10px 50px -10px rgb(0 229 255 / 0.35);
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  html {
+    @apply bg-bg text-fg font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply min-h-dvh bg-bg;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-fg;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Utilities
+   ------------------------------------------------------------------ */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(120deg, var(--grad-from), var(--grad-via) 50%, var(--grad-to));
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(120deg, var(--grad-from), var(--grad-via) 50%, var(--grad-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility shadow-glow {
+  box-shadow: var(--glow);
+}
+
+/* Smooth theme transition, only while toggling (class added by ThemeToggle). */
+.theme-transition,
+.theme-transition * {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

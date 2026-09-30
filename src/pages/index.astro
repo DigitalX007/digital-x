@@ -1,0 +1,151 @@
+---
+// TEMPORARY: design-system showcase. Replace with the real Home page.
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import Button from '@/components/ui/Button.astro';
+import Card from '@/components/ui/Card.astro';
+import GradientText from '@/components/ui/GradientText.astro';
+import ThemeToggle from '@/components/islands/ThemeToggle';
+import logo from '@/assets/logo.png';
+
+const swatches = [
+  { name: 'Cyan', token: 'cyan-brand', hex: '#00E5FF' },
+  { name: 'Blue', token: 'blue-brand', hex: '#0A6CFF' },
+  { name: 'Deep blue', token: 'blue-deep', hex: '#0433D6' },
+  { name: 'Violet', token: 'violet-brand', hex: '#7B2CF5' },
+  { name: 'Magenta', token: 'magenta-brand', hex: '#D14BF7' },
+  { name: 'Navy', token: 'navy', hex: '#060B24' },
+];
+
+const semantic = ['bg', 'surface', 'surface-2', 'border', 'fg', 'muted', 'primary', 'accent'];
+---
+
+<BaseLayout title="Design System">
+  <header class="sticky top-0 z-40 border-b border-border/60 bg-bg/70 backdrop-blur-xl">
+    <Container class="flex h-16 items-center justify-between">
+      <a href="/" class="flex items-center gap-2 font-display text-lg font-semibold">
+        <Image src={logo} alt="" width={40} height={40} class="size-10" />
+        Digital X
+      </a>
+      <ThemeToggle client:load />
+    </Container>
+  </header>
+
+  <main id="main">
+    <Section class="pt-20 sm:pt-28">
+      <p class="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-muted">Design system · temporary page</p>
+      <h1 class="max-w-3xl text-4xl font-bold sm:text-6xl">
+        We build <GradientText>growth</GradientText> and the <GradientText>technology</GradientText> behind it.
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg text-muted">
+        Inter for body copy, Space Grotesk for display headings. Toggle the theme in the header. Your choice is saved
+        and applied before the page paints.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Button href="#buttons" size="lg">Start a project</Button>
+        <Button href="#cards" variant="secondary" size="lg">See components</Button>
+      </div>
+    </Section>
+
+    <Section id="colors" eyebrow="Tokens" title="Colors" variant="muted">
+      <h3 class="mb-4 text-lg font-semibold">Brand palette</h3>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        {
+          swatches.map((s) => (
+            <div class="overflow-hidden rounded-xl border border-border bg-surface">
+              <div class="h-20" style={`background:${s.hex}`} />
+              <div class="p-3 text-sm">
+                <p class="font-medium">{s.name}</p>
+                <p class="text-muted">{s.hex}</p>
+                <code class="text-xs text-muted">{s.token}</code>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <h3 class="mt-10 mb-4 text-lg font-semibold">Brand gradient</h3>
+      <div class="bg-brand-gradient h-24 rounded-2xl shadow-glow"></div>
+
+      <h3 class="mt-10 mb-4 text-lg font-semibold">Semantic (change with theme)</h3>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {
+          semantic.map((t) => (
+            <div class="flex items-center gap-3 rounded-xl border border-border bg-surface p-3 text-sm">
+              <span class="size-8 shrink-0 rounded-lg border border-border" style={`background:var(--${t})`} />
+              <code>{t}</code>
+            </div>
+          ))
+        }
+      </div>
+    </Section>
+
+    <Section id="type" eyebrow="Tokens" title="Typography">
+      <div class="space-y-4">
+        <p class="font-display text-5xl font-bold">Display / Space Grotesk</p>
+        <h2 class="text-3xl font-semibold">Heading two</h2>
+        <h3 class="text-xl font-semibold">Heading three</h3>
+        <p class="max-w-2xl text-lg">Body large / Inter. Research → Strategy → Launch → Optimize → Scale.</p>
+        <p class="max-w-2xl text-muted">Muted body text for descriptions and supporting copy.</p>
+      </div>
+    </Section>
+
+    <Section id="buttons" eyebrow="Components" title="Button" variant="muted">
+      <div class="space-y-6">
+        <div class="flex flex-wrap items-center gap-3">
+          <Button>Primary</Button>
+          <Button variant="secondary">Secondary</Button>
+          <Button variant="ghost">Ghost</Button>
+          <Button disabled>Disabled</Button>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <Button size="sm">Small</Button>
+          <Button size="md">Medium</Button>
+          <Button size="lg">Large</Button>
+          <Button href="#cards" variant="secondary">As a link →</Button>
+        </div>
+      </div>
+    </Section>
+
+    <Section
+      id="cards"
+      eyebrow="Components"
+      title="Card"
+      description="Default, glass and gradient-border variants. Pass href (or interactive) for the hover lift."
+    >
+      <div class="grid gap-6 md:grid-cols-3">
+        <Card>
+          <h3 class="text-xl font-semibold">Default</h3>
+          <p class="mt-2 text-muted">Solid surface with a subtle border.</p>
+        </Card>
+        <Card variant="glass" interactive>
+          <h3 class="text-xl font-semibold">Glass</h3>
+          <p class="mt-2 text-muted">Translucent with backdrop blur. Hover me.</p>
+        </Card>
+        <Card variant="gradient" href="#cards">
+          <h3 class="text-xl font-semibold">Gradient border</h3>
+          <p class="mt-2 text-muted">Linked card using the brand gradient.</p>
+        </Card>
+      </div>
+    </Section>
+
+    <Section
+      id="section"
+      eyebrow="Components"
+      title="Section + Container"
+      description="Section handles vertical rhythm, the optional eyebrow/title/description header and the muted background. Container sets max width and side gutters."
+      align="center"
+      variant="muted"
+    >
+      <div class="grid gap-4 text-center text-sm sm:grid-cols-4">
+        {
+          ['sm · 3xl', 'md · 5xl', 'lg · 6xl', 'xl · 7xl'].map((s) => (
+            <div class="rounded-xl border border-dashed border-border p-4 text-muted">{s}</div>
+          ))
+        }
+      </div>
+    </Section>
+  </main>
+</BaseLayout>

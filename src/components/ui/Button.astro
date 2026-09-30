@@ -1,0 +1,61 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib/cn';
+
+type Variant = 'primary' | 'secondary' | 'ghost';
+type Size = 'sm' | 'md' | 'lg';
+
+interface Props {
+  href?: string;
+  variant?: Variant;
+  size?: Size;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  class?: string;
+  /** Extra attributes (target, rel, aria-*) passed to the element. */
+  attrs?: HTMLAttributes<'a'> & HTMLAttributes<'button'>;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  type = 'button',
+  disabled = false,
+  class: className,
+  attrs = {},
+} = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition duration-200 ' +
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ' +
+  'disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50';
+
+const variants: Record<Variant, string> = {
+  primary:
+    'bg-brand-gradient text-white shadow-glow hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0',
+  secondary:
+    'border border-border bg-surface/60 text-fg backdrop-blur hover:-translate-y-0.5 hover:border-primary/60 hover:bg-surface active:translate-y-0',
+  ghost: 'text-fg hover:bg-surface-2',
+};
+
+const sizes: Record<Size, string> = {
+  sm: 'h-9 px-4 text-sm',
+  md: 'h-11 px-6 text-sm',
+  lg: 'h-13 px-8 text-base',
+};
+
+const classes = cn(base, variants[variant], sizes[size], className);
+---
+
+{
+  href ? (
+    <a href={disabled ? undefined : href} class={classes} aria-disabled={disabled ? 'true' : undefined} {...attrs}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={classes} disabled={disabled} {...attrs}>
+      <slot />
+    </button>
+  )
+}
