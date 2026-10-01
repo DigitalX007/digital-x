@@ -11,7 +11,7 @@
   // Non-secret settings for the contact form.
   "vars": {
     // Where new lead notifications are sent.
-    "CONTACT_TO_EMAIL": "Digitalx01@gmail.com",
+    "CONTACT_TO_EMAIL": "digitalxai01@gmail.com",
     // Must be an address on a domain verified in Resend. onboarding@resend.dev only
     // works for sending to the Resend account owner's own email address (testing).
     "CONTACT_FROM_EMAIL": "Digital X Website <onboarding@resend.dev>"
