@@ -109,65 +109,12 @@ export const stats: Stat[] = [
   { value: 12, suffix: '+', label: 'Industries served' },
 ];
 
-export interface FeaturedProject {
-  title: string;
-  industry: string;
-  category: 'Marketing & Growth' | 'Technology & Development';
-  summary: string;
-  result: string;
-  icon: IconName;
-  /** Two brand color tokens for the placeholder artwork */
-  gradient: [string, string];
-  href: string;
-}
-
-export const workSection: SectionCopy & { cta: NavLink; cardLinkLabel: string } = {
+export const workSection: SectionCopy & { cta: NavLink } = {
   eyebrow: 'Featured work',
   title: 'Results we’re proud of',
-  description: 'A snapshot of recent projects across marketing and technology. Full case studies coming soon.',
+  description: 'A snapshot of recent projects across marketing and technology.',
   cta: { label: 'View all work', href: '/portfolio' },
-  cardLinkLabel: 'View case study',
 };
-
-// PLACEHOLDER projects: replace with real client work (and real results) before launch.
-export const featuredProjects: FeaturedProject[] = [
-  {
-    title: 'E-commerce growth engine',
-    industry: 'Retail & E-commerce',
-    category: 'Marketing & Growth',
-    summary: 'Full-funnel paid social and search strategy with a rebuilt product feed and creative testing program.',
-    result: '+180% online revenue',
-    icon: 'trendingUp',
-    gradient: ['var(--color-cyan-brand)', 'var(--color-blue-deep)'],
-    href: '/case-studies',
-  },
-  {
-    title: 'Analytics dashboard for a fintech',
-    industry: 'Financial Services',
-    category: 'Technology & Development',
-    summary: 'A secure, real-time SaaS dashboard that replaced a patchwork of spreadsheets and manual reports.',
-    result: '20 hrs saved per week',
-    icon: 'code',
-    gradient: ['var(--color-blue-brand)', 'var(--color-violet-brand)'],
-    href: '/case-studies',
-  },
-  {
-    title: 'Healthcare brand relaunch',
-    industry: 'Healthcare',
-    category: 'Marketing & Growth',
-    summary: 'New positioning, a fast accessible website and an SEO content hub built to earn patient trust.',
-    result: '3x organic traffic',
-    icon: 'search',
-    gradient: ['var(--color-violet-brand)', 'var(--color-magenta-brand)'],
-    href: '/case-studies',
-  },
-];
-
-export interface Testimonial {
-  quote: string;
-  role: string;
-  company: string;
-}
 
 export const testimonialsSection: SectionCopy & { cta: NavLink } = {
   eyebrow: 'Testimonials',
@@ -175,28 +122,6 @@ export const testimonialsSection: SectionCopy & { cta: NavLink } = {
   description: 'What working with Digital X feels like, in our clients’ words.',
   cta: { label: 'Read more testimonials', href: '/testimonials' },
 };
-
-// PLACEHOLDER testimonials: replace with real, attributable client quotes before launch.
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      'Digital X felt like an extension of our own team. They rebuilt our funnel end to end and the numbers spoke for themselves within the first quarter.',
-    role: 'Head of Marketing',
-    company: 'E-commerce brand',
-  },
-  {
-    quote:
-      'Clear communication, realistic timelines and a product our customers genuinely enjoy using. Exactly what we needed from a development partner.',
-    role: 'Co-founder & CEO',
-    company: 'SaaS startup',
-  },
-  {
-    quote:
-      'Having marketing and development under one roof changed everything. Campaigns and the website finally work together instead of against each other.',
-    role: 'Managing Director',
-    company: 'Professional services firm',
-  },
-];
 
 export const finalCta = {
   title: 'Ready to grow what’s next?',

@@ -67,6 +67,66 @@ export const icons = {
     kind: 'fill',
     body: '<path d="M9.6 5C6 6.4 3.5 9.7 3.5 13.7V19h6.2v-6.2H6.6c.1-2.6 1.7-4.7 4.1-5.7L9.6 5zm10 0C16 6.4 13.5 9.7 13.5 13.7V19h6.2v-6.2h-3.1c.1-2.6 1.7-4.7 4.1-5.7L19.6 5z"/>',
   },
+  megaphone: {
+    kind: 'stroke',
+    body: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+  },
+  users: {
+    kind: 'stroke',
+    body: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  },
+  palette: {
+    kind: 'stroke',
+    body: '<circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/>',
+  },
+  award: {
+    kind: 'stroke',
+    body: '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
+  },
+  monitor: {
+    kind: 'stroke',
+    body: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  },
+  smartphone: {
+    kind: 'stroke',
+    body: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+  },
+  dashboard: {
+    kind: 'stroke',
+    body: '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+  },
+  cpu: {
+    kind: 'stroke',
+    body: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>',
+  },
+  eye: {
+    kind: 'stroke',
+    body: '<path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/>',
+  },
+  shield: {
+    kind: 'stroke',
+    body: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  },
+  calendar: {
+    kind: 'stroke',
+    body: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  },
+  clock: {
+    kind: 'stroke',
+    body: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  },
+  externalLink: {
+    kind: 'stroke',
+    body: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  },
+  arrowLeft: {
+    kind: 'stroke',
+    body: '<path d="M19 12H5M11 18l-6-6 6-6"/>',
+  },
+  chevronRight: {
+    kind: 'stroke',
+    body: '<path d="m9 18 6-6-6-6"/>',
+  },
   arrowRight: {
     kind: 'stroke',
     body: '<path d="M5 12h14M13 6l6 6-6 6"/>',

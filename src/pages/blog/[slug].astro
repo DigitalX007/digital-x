@@ -1,0 +1,120 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import PageLayout from '@/layouts/PageLayout.astro';
+import PostCard from '@/components/sections/PostCard.astro';
+import CtaBanner from '@/components/sections/CtaBanner.astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import Button from '@/components/ui/Button.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Icon from '@/components/ui/Icon.astro';
+import ProjectArt from '@/components/ui/ProjectArt.astro';
+import { blogCopy } from '@/data/contentCopy';
+import { formatDate, getPosts, readingTime } from '@/lib/content';
+import { articleSchema, breadcrumbSchema } from '@/lib/seo';
+import { cleanPath } from '@/lib/nav';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+}) satisfies GetStaticPaths;
+
+const { post, posts } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+const copy = blogCopy;
+// Prefer posts that share a tag, then fill with the latest.
+const others = posts.filter((p) => p.id !== post.id);
+const related = [
+  ...others.filter((p) => p.data.tags.some((t) => data.tags.includes(t))),
+  ...others.filter((p) => !p.data.tags.some((t) => data.tags.includes(t))),
+].slice(0, 3);
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Blog', href: '/blog' },
+  { label: data.title, href: `/blog/${post.id}` },
+];
+const pageUrl = new URL(cleanPath(Astro.url.pathname), Astro.site ?? Astro.url).href;
+---
+
+<PageLayout
+  title={data.title}
+  description={data.description}
+  type="article"
+  publishedTime={data.publishDate}
+  modifiedTime={data.updatedDate}
+  jsonLd={[articleSchema(data, pageUrl, Astro.site), breadcrumbSchema(crumbs, Astro.site)]}
+>
+  <article>
+    <header class="relative overflow-hidden border-b border-border/60 pt-16 pb-12 sm:pt-24">
+      <div
+        class="bg-brand-gradient pointer-events-none absolute -top-40 left-1/2 h-80 w-[40rem] max-w-full -translate-x-1/2 rounded-full opacity-20 blur-3xl"
+        aria-hidden="true"
+      >
+      </div>
+      <Container size="sm" class="relative">
+        <Breadcrumbs items={crumbs} />
+        <div class="flex flex-wrap gap-2">
+          {data.tags.map((tag) => <Badge>{tag}</Badge>)}
+        </div>
+        <h1 class="mt-5 text-3xl leading-tight font-bold text-balance sm:text-5xl">{data.title}</h1>
+        <p class="mt-5 text-lg text-muted sm:text-xl">{data.description}</p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+          <span>{copy.byLabel} <span class="font-medium text-fg">{data.author}</span></span>
+          <span class="inline-flex items-center gap-1.5">
+            <Icon name="calendar" class="size-4" />
+            <time datetime={data.publishDate.toISOString()}>{formatDate(data.publishDate)}</time>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <Icon name="clock" class="size-4" />
+            {readingTime(post.body)} {copy.minRead}
+          </span>
+          {
+            data.updatedDate && (
+              <span>
+                {copy.updatedLabel} <time datetime={data.updatedDate.toISOString()}>{formatDate(data.updatedDate)}</time>
+              </span>
+            )
+          }
+        </div>
+      </Container>
+    </header>
+
+    <Container size="md" class="pt-12">
+      <div class="overflow-hidden rounded-2xl border border-border">
+        <ProjectArt accent={data.accent} icon={data.icon} cover={data.cover} coverAlt={data.coverAlt} class="aspect-[21/9]" eager />
+      </div>
+    </Container>
+
+    <Container size="sm" class="py-12 sm:py-16">
+      <div class="prose">
+        <Content />
+      </div>
+      <div class="mt-12 border-t border-border pt-8">
+        <Button href="/blog" variant="ghost">
+          <Icon name="arrowLeft" class="size-4" />
+          {copy.backLabel}
+        </Button>
+      </div>
+    </Container>
+  </article>
+
+  {
+    related.length > 0 && (
+      <Section variant="muted" title={copy.moreTitle}>
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {related.map((p, i) => (
+            <div data-reveal style={`--reveal-delay: ${i * 100}ms`}>
+              <PostCard post={p} />
+            </div>
+          ))}
+        </div>
+      </Section>
+    )
+  }
+
+  <CtaBanner />
+</PageLayout>

@@ -8,12 +8,12 @@ import FeaturedWork from '@/components/sections/FeaturedWork.astro';
 import TestimonialsPreview from '@/components/sections/TestimonialsPreview.astro';
 import CtaBanner from '@/components/sections/CtaBanner.astro';
 import { pages } from '@/data/pages';
-import { organizationSchema } from '@/lib/seo';
+import { organizationSchema, websiteSchema } from '@/lib/seo';
 
 const page = pages.home;
 ---
 
-<PageLayout title={page.title} description={page.description} jsonLd={organizationSchema(Astro.site)}>
+<PageLayout title={page.title} description={page.description} jsonLd={[organizationSchema(Astro.site), websiteSchema(Astro.site)]}>
   <Hero />
   <ServicesOverview />
   <ProcessSection />

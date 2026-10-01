@@ -1,11 +1,96 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
+import StatsStrip from '@/components/sections/StatsStrip.astro';
+import ProcessSteps from '@/components/sections/ProcessSteps.astro';
+import CtaBanner from '@/components/sections/CtaBanner.astro';
+import Section from '@/components/ui/Section.astro';
+import Card from '@/components/ui/Card.astro';
+import Icon from '@/components/ui/Icon.astro';
 import { pages } from '@/data/pages';
+import { story, missionVision, valuesSection, values, aboutProcess } from '@/data/about';
 
 const page = pages.about;
 ---
 
 <PageLayout title={page.title} description={page.description}>
   <PageHeader eyebrow={page.eyebrow} title={page.heading} description={page.intro} />
+
+  <!-- Story + differentiators -->
+  <Section id="story">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
+      <div data-reveal>
+        <p class="mb-3 text-sm font-semibold tracking-[0.18em] text-primary uppercase dark:text-cyan-brand">{story.eyebrow}</p>
+        <h2 class="text-3xl font-semibold sm:text-4xl">{story.title}</h2>
+        <div class="mt-6 space-y-5 text-lg text-muted">
+          {story.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+      <div data-reveal style="--reveal-delay: 120ms">
+        <Card variant="gradient" class="h-full">
+          <h3 class="text-xl font-semibold">{story.highlightsTitle}</h3>
+          <ul class="mt-6 space-y-4">
+            {
+              story.highlights.map((h) => (
+                <li class="flex items-start gap-3">
+                  <span class="bg-action-gradient mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full text-white">
+                    <Icon name="check" class="size-3.5" />
+                  </span>
+                  <span class="text-fg">{h}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </Card>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Mission & vision -->
+  <Section variant="muted">
+    <div class="grid gap-6 md:grid-cols-2">
+      {
+        missionVision.map((item, i) => (
+          <div data-reveal style={`--reveal-delay: ${i * 120}ms`}>
+            <Card variant="glass" class="h-full">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex size-11 items-center justify-center rounded-xl border border-border bg-surface-2 text-primary dark:text-cyan-brand">
+                  <Icon name={item.icon} class="size-5" />
+                </span>
+                <h2 class="text-xl font-semibold">{item.label}</h2>
+              </div>
+              <p class="mt-5 font-display text-xl leading-relaxed text-fg sm:text-2xl">{item.text}</p>
+            </Card>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <StatsStrip />
+
+  <!-- Values -->
+  <Section id="values" eyebrow={valuesSection.eyebrow} title={valuesSection.title} description={valuesSection.description}>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        values.map((v, i) => (
+          <div data-reveal style={`--reveal-delay: ${i * 80}ms`}>
+            <Card interactive class="h-full">
+              <span class="bg-action-gradient shadow-glow inline-flex size-12 items-center justify-center rounded-xl text-white">
+                <Icon name={v.icon} class="size-6" />
+              </span>
+              <h3 class="mt-6 text-lg font-semibold">{v.title}</h3>
+              <p class="mt-2 text-sm text-muted">{v.text}</p>
+            </Card>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section id="process" variant="muted" eyebrow={aboutProcess.eyebrow} title={aboutProcess.title} description={aboutProcess.description}>
+    <ProcessSteps />
+  </Section>
+
+  <CtaBanner />
 </PageLayout>

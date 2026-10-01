@@ -6,9 +6,10 @@ Premium agency website for **Digital X**, a digital technology and growth agency
 
 - **Astro** (static-first) + **TypeScript** (strict)
 - **Tailwind CSS v4** for all styling (via `@tailwindcss/vite`; config lives in `src/styles/global.css`, there is no `tailwind.config`)
-- **React islands** only for interactive parts (theme toggle, mobile nav, contact form, filters). Everything else is plain `.astro`.
-- **Cloudflare Pages** (free tier) for hosting
-- **Contact form backend:** Cloudflare Pages Function → validate → verify **Turnstile** → store in **D1** → send email via **Resend**
+- **React islands** only where state is complex: the process timeline (Home) and contact form. Simple interactivity (theme toggle, mobile menu, portfolio filter, category tabs) uses small plain `<script>`s in `.astro` components, which keeps React off every other page. Prefer that for new small widgets.
+- **Cloudflare Workers** (free tier) via `@astrojs/cloudflare` (v14). All pages are prerendered to static assets. Only `src/pages/api/contact.ts` (`prerender = false`) runs on demand in the Worker.
+- **Contact form backend:** Worker API route → validate → verify **Turnstile** → store in **D1** → send email via **Resend** (REST, no SDK)
+- Bindings and secrets are read with `import { env } from 'cloudflare:workers'` (not `Astro.locals.runtime`, which was removed). `astro dev` runs in `workerd`.
 
 ## Project structure
 
@@ -16,9 +17,7 @@ Premium agency website for **Digital X**, a digital technology and growth agency
 /
 ├── logo.png                 # source logo (copy optimized versions into src/assets or public)
 ├── public/                  # favicons, robots.txt, static files
-├── functions/
-│   └── api/contact.ts       # Cloudflare Pages Function for the lead form
-├── migrations/              # D1 SQL migrations
+├── migrations/              # D1 SQL migrations (wrangler d1 migrations apply)
 ├── src/
 │   ├── assets/              # images processed by astro:assets
 │   ├── components/
@@ -29,22 +28,30 @@ Premium agency website for **Digital X**, a digital technology and growth agency
 │   ├── data/                # ALL site content lives here
 │   ├── layouts/             # BaseLayout (SEO head, theme script), PageLayout
 │   ├── lib/                 # small helpers (seo, validation, formatting)
-│   ├── pages/               # routes
+│   ├── pages/               # routes (+ api/contact.ts, the only on-demand route)
+│   ├── lib/server/          # server-only helpers (Turnstile, Resend); never import from islands
 │   └── styles/global.css    # Tailwind layers + CSS variables for theme
-├── wrangler.toml            # Cloudflare config (D1 binding, no secrets)
-└── .env.example             # names of required env vars, no values
+├── wrangler.jsonc           # Worker config: D1 binding, non-secret vars (no secrets!)
+├── .env.example             # build-time public vars → copy to .env
+└── .dev.vars.example        # Worker runtime secrets → copy to .dev.vars
 ```
 
 ## Pages
 
-`/` Home · `/about` · `/services` (+ `/services/[slug]`) · `/portfolio` · `/case-studies` (+ `/case-studies/[slug]`) · `/testimonials` · `/blog` (+ `/blog/[slug]`) · `/contact` · `404`
+`/` Home · `/about` · `/services` (+ `/services/[slug]`) · `/portfolio` (+ `/portfolio/[slug]`) · `/case-studies` (+ `/case-studies/[slug]`) · `/testimonials` · `/blog` (+ `/blog/[slug]`) · `/contact` · `/privacy` · `404`
 
 ## Layouts & SEO
 
 - Pages use `PageLayout` (Header, `<main id="main">`, Footer, floating WhatsApp button), which wraps `BaseLayout` (html shell, theme script, `SEO`).
 - Pass SEO via layout props: `title`, `description`, `image`, `type`, `noindex`, `jsonLd`. `SEO.astro` builds canonical + OG/Twitter URLs from `site` in `astro.config.mjs`.
+- **Content collections** (Markdown, schemas in `src/content.config.ts`) hold long-form content: `src/content/blog`, `src/content/case-studies`, `src/content/portfolio`. Each file name is its URL slug. Query them through the helpers in `src/lib/content.ts`. Portfolio items can link to a case study with `caseStudy: <slug>`. `services` must be valid service slugs, or the build fails. Add a `cover` image to replace the gradient placeholder art.
+- Everything else (About, testimonials, UI labels in `contentCopy.ts`) lives in `src/data/`.
+- `src/data/services.ts` is the single source for services. It drives `/services`, `/services/[slug]` (via `getStaticPaths`), the home overview and the footer. Adding a service there creates its page automatically.
 - Page titles, descriptions and header copy live in `src/data/pages.ts`. Home section copy lives in `src/data/home.ts`. Nav links and CTA live in `src/data/navigation.ts`. Contact, WhatsApp and socials live in `src/data/site.ts`.
-- Desktop nav shows at `xl` (1280px+). Below that, the `MobileMenu` island is used (portaled to `<body>`, focus-trapped, Esc closes).
+- Desktop nav shows at `xl` (1280px+). Below that, `MobileMenu.astro` is used (plain script; its panel is moved to `<body>`, focus-trapped, Esc closes).
+- SEO titles: `SEO.astro` drops the ` | Digital X` suffix when the full title would exceed 60 characters. Aim for meta descriptions of 70–160 characters.
+- `sitemap-index.xml` comes from `@astrojs/sitemap` (the filter in `astro.config.mjs` excludes noindex pages). `robots.txt` is generated by `src/pages/robots.txt.ts`. The custom 404 is `src/pages/404.astro`, and the Worker returns it with a 404 status.
+- The privacy policy is Markdown in `src/content/legal/privacy.md` (a template to review with the client).
 
 ## Content rules
 
@@ -102,35 +109,40 @@ Research → Strategy → Launch → Optimize → Scale
 
 ## Contact form backend
 
-`functions/api/contact.ts`:
-1. Accept `POST` JSON only; reject others.
-2. Validate and sanitize fields (name, email, phone optional, service, message; length limits).
-3. Verify Turnstile token server-side.
-4. Insert into D1 (`leads` table, see `migrations/`).
-5. Send notification email via Resend.
-6. Return `{ ok: true }` or `{ ok: false, error }` with proper status codes. If email fails after the DB insert, still return success and log the error.
+- Form: `src/components/islands/ContactForm.tsx` (React island). Copy and select options (countries, services, budgets) live in `src/data/contact.ts`.
+- Validation: `src/lib/lead.ts` is shared by the browser and the server. It's dependency-free, and the allowed select values are passed in as `LeadChoices` so the services data isn't bundled into the island.
+- Endpoint: `src/pages/api/contact.ts`. Same-origin JSON `POST` only (≤ 20 KB) → honeypot (`website`) → sanitize + validate → Turnstile siteverify → insert into D1 `leads` → Resend email (`Idempotency-Key: lead-<id>`). Returns `{ ok: true }` or `{ ok: false, error, fieldErrors? }`. If the email fails after the insert, it still succeeds and logs the error. It only fails if the lead was neither saved nor emailed.
+- Turnstile loads lazily, when the widget nears the viewport or on first focus. Tokens are single-use, so the widget resets after every submit.
+- Links to `/contact?service=<slug>` preselect the service.
+- Full setup and deploy steps: `README.md`.
 
 ## Secrets & security
 
-- Secrets (`RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`, etc.) live **only** in `.dev.vars` / `.env` locally and in Cloudflare secrets (`wrangler secret put`) in production.
-- **Never** put secrets in frontend code, `src/data`, `wrangler.toml`, or Git. Only public values (e.g. Turnstile site key) may use `PUBLIC_` env vars.
+- Secrets (`RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`) live **only** in `.dev.vars` locally and in Cloudflare secrets (`wrangler secret put`) in production.
+- **Never** put secrets in frontend code, `src/data`, `wrangler.jsonc`, or Git. Only public values may use `PUBLIC_` vars. `PUBLIC_TURNSTILE_SITE_KEY` is declared in `astro.config.mjs` → `env.schema` and read via `astro:env/client`.
+- The build copies `.dev.vars` to `dist/server/` for local `wrangler dev`. It isn't part of the deploy upload, but never publish `dist/server` anywhere else.
 - `.gitignore` must include `.env`, `.env.*` (except `.env.example`), `.dev.vars`, `.wrangler/`, `node_modules/`, `dist/`.
 
 ## Commands
 
 ```bash
-npm run dev        # Astro dev server (Astro 7 runs it detached; see below)
+npm run dev        # wrangler types + Astro dev server in workerd (Astro 7 runs it detached; see below)
 npx astro dev stop | status | logs   # manage the detached dev server
-npm run build      # astro check (types) + production build
-npm run preview    # preview build
-npx wrangler pages dev dist   # run with Pages Functions + D1 locally
-npx wrangler d1 migrations apply <db-name> --local   # apply migrations locally
+npm run build      # wrangler types + astro check + production build (dist/client + dist/server)
+npm run preview    # run the built Worker locally with wrangler dev (port 8787)
+npm run deploy     # build + wrangler deploy
+npm run db:migrate:local | db:migrate:remote   # apply D1 migrations
 ```
 
 Gotchas:
 - TypeScript is pinned to **6.x**. `astro check` does not support TS 7 yet.
 - Don't run `npm run build` while the dev server is running. It overwrites the Vite deps cache with production React and hydration breaks (`_jsxDEV is not a function`). If that happens: `npx astro dev stop && rm -rf node_modules/.vite && npm run dev -- --force`.
 - Import alias: `@/` → `src/`.
+- Two-column layouts that collapse on mobile: use `grid grid-cols-1 lg:grid-cols-[...]`, not just `grid`. The implicit auto column grows to fit non-wrapping content and overflows at 320px.
+- `worker-configuration.d.ts` overrides some DOM types in client scripts (e.g. `el.hidden` is `string | boolean`, `body.append` has a Workers signature). Use `hasAttribute('hidden')` and `appendChild`.
+- URLs have no trailing slash: `trailingSlash: 'never'` + `build.format: 'file'` (outputs `contact.html`). This is so Cloudflare serves `/contact` without redirecting. During prerender, `Astro.url.pathname` ends in `.html`, so always pass it through `cleanPath()` from `src/lib/nav.ts`.
+- `worker-configuration.d.ts` is generated (git-ignored). Run `npm run cf-typegen` after editing `wrangler.jsonc`.
+- After creating or changing `src/content.config.ts`, restart the dev server. Otherwise collections silently come back empty and every `[slug]` page returns 404.
 
 ## Phase 2 — AI features (later)
 

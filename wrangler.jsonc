@@ -1,0 +1,29 @@
+{
+  // Cloudflare Worker config. Secrets do NOT go here: use .dev.vars locally and
+  // `npx wrangler secret put <NAME>` in production. See README.md → "Contact form setup".
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "digital-x",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-09-26",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // Non-secret settings for the contact form.
+  "vars": {
+    // Where new lead notifications are sent.
+    "CONTACT_TO_EMAIL": "Digitalx01@gmail.com",
+    // Must be an address on a domain verified in Resend. onboarding@resend.dev only
+    // works for sending to the Resend account owner's own email address (testing).
+    "CONTACT_FROM_EMAIL": "Digital X Website <onboarding@resend.dev>"
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "digital-x-leads",
+      // Replace with the id printed by `npx wrangler d1 create digital-x-leads`.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

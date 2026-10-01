@@ -21,7 +21,8 @@ export const pages = {
     description: 'Meet Digital X: the team, values and approach behind our marketing and technology work.',
     eyebrow: 'About',
     heading: 'About Digital X',
-    intro: 'Who we are and how we work.',
+    intro:
+      'We’re a digital technology and growth agency that brings marketers, designers and engineers together to help ambitious businesses grow.',
   },
   services: {
     title: 'Services',
@@ -29,35 +30,38 @@ export const pages = {
       'Marketing & Growth and Technology & Development services: performance marketing, SEO, social, content, PR, web, app, SaaS and software development.',
     eyebrow: 'Services',
     heading: 'Our Services',
-    intro: 'Marketing & Growth and Technology & Development.',
+    intro:
+      'From the first click to the finished product: marketing that grows demand and technology that turns it into revenue. Explore what we do across both disciplines.',
   },
   portfolio: {
     title: 'Portfolio',
-    description: 'Selected websites, apps, campaigns and creative work by Digital X.',
+    description:
+      'Selected websites, apps, marketing campaigns and creative work by Digital X, a digital technology and growth agency.',
     eyebrow: 'Portfolio',
     heading: 'Our Work',
-    intro: 'A selection of projects we’re proud of.',
+    intro: 'A selection of marketing campaigns, websites, apps and platforms we’ve delivered for clients across industries.',
   },
   caseStudies: {
     title: 'Case Studies',
     description: 'In-depth case studies showing the strategy and results behind Digital X projects.',
     eyebrow: 'Case Studies',
     heading: 'Case Studies',
-    intro: 'The strategy, execution and results behind our work.',
+    intro: 'A closer look at the challenges our clients faced, the approach we took, and the results that followed.',
   },
   testimonials: {
     title: 'Testimonials',
-    description: 'What clients say about working with Digital X.',
+    description:
+      'What clients say about working with Digital X on performance marketing, SEO, social media, web and app development.',
     eyebrow: 'Testimonials',
     heading: 'Client Testimonials',
-    intro: 'Hear it from the people we work with.',
+    intro: 'Don’t just take our word for it. Here’s what the teams we work with say about partnering with Digital X.',
   },
   blog: {
     title: 'Blog',
     description: 'Insights on growth marketing, SEO, content and building digital products from the Digital X team.',
     eyebrow: 'Blog',
     heading: 'Insights & Ideas',
-    intro: 'Notes on marketing, growth and technology.',
+    intro: 'Practical advice on marketing, SEO, web development and building digital products that grow.',
   },
   contact: {
     title: 'Contact',
@@ -65,5 +69,19 @@ export const pages = {
     eyebrow: 'Contact',
     heading: 'Let’s Talk',
     intro: 'Tell us about your project and get a free consultation.',
+  },
+  notFound: {
+    title: 'Page Not Found',
+    description: 'The page you’re looking for doesn’t exist or has moved. Explore Digital X services, work and insights instead.',
+    eyebrow: 'Error 404',
+    heading: 'This page took a wrong turn',
+    intro: 'The page you’re looking for doesn’t exist or may have moved. Here are some good places to continue.',
+  },
+  privacy: {
+    title: 'Privacy Policy',
+    description: 'How Digital X collects, uses and protects the personal information you share through this website and its contact form.',
+    eyebrow: 'Legal',
+    heading: 'Privacy Policy',
+    intro: 'How we collect, use and protect your personal information.',
   },
 } satisfies Record<string, PageMeta>;

@@ -1,0 +1,130 @@
+---
+import type { GetStaticPaths } from 'astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import ServiceCard from '@/components/sections/ServiceCard.astro';
+import CtaBanner from '@/components/sections/CtaBanner.astro';
+import ProcessSteps from '@/components/sections/ProcessSteps.astro';
+import Section from '@/components/ui/Section.astro';
+import Button from '@/components/ui/Button.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { allServices, serviceCategories, servicesPageCopy } from '@/data/services';
+import { breadcrumbSchema, serviceSchema } from '@/lib/seo';
+import { cleanPath } from '@/lib/nav';
+
+export const getStaticPaths = (() =>
+  allServices.map(({ service, category }) => ({
+    params: { slug: service.slug },
+    props: { service, category },
+  }))) satisfies GetStaticPaths;
+
+const { service, category } = Astro.props;
+const copy = servicesPageCopy.detail;
+const related = category.services.filter((s) => s.slug !== service.slug);
+const otherCategory = serviceCategories.find((c) => c.id !== category.id);
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services' },
+  { label: category.title, href: `/services#${category.id}` },
+  { label: service.title, href: `/services/${service.slug}` },
+];
+const pageUrl = new URL(cleanPath(Astro.url.pathname), Astro.site ?? Astro.url).href;
+---
+
+<PageLayout
+  title={`${service.title} Services`}
+  description={`${service.summary} ${copy.metaSuffix}`}
+  jsonLd={[serviceSchema(service, category.title, pageUrl, Astro.site), breadcrumbSchema(crumbs, Astro.site)]}
+>
+  <PageHeader eyebrow={category.title} title={service.title} description={service.summary}>
+    <Breadcrumbs slot="top" items={crumbs} />
+    <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+      <Button href={`${copy.primaryCtaHref}?service=${service.slug}`} size="lg">
+        {copy.primaryCtaLabel}
+        <Icon name="arrowRight" class="size-4" />
+      </Button>
+      <Button href="/services" variant="secondary" size="lg">{copy.secondaryCtaLabel}</Button>
+    </div>
+  </PageHeader>
+
+  <Section id="overview">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+      <div data-reveal>
+        <p class="mb-3 text-sm font-semibold tracking-[0.18em] text-primary uppercase dark:text-cyan-brand">{copy.overviewEyebrow}</p>
+        <p class="font-display text-2xl leading-relaxed text-fg sm:text-3xl sm:leading-snug">{service.description}</p>
+      </div>
+      <div data-reveal style="--reveal-delay: 120ms">
+        <div class="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+          <h2 class="text-lg font-semibold">{copy.outcomesTitle}</h2>
+          <ul class="mt-5 space-y-4">
+            {
+              service.outcomes.map((outcome) => (
+                <li class="flex items-start gap-3">
+                  <span class="bg-action-gradient mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full text-white">
+                    <Icon name="check" class="size-3.5" />
+                  </span>
+                  <span class="text-fg">{outcome}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="included" variant="muted" eyebrow={copy.includedEyebrow} title={copy.includedTitle}>
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        service.features.map((feature, i) => (
+          <li
+            data-reveal
+            style={`--reveal-delay: ${(i % 3) * 80}ms`}
+            class="flex items-start gap-4 rounded-2xl border border-border bg-surface p-6"
+          >
+            <span class="bg-action-gradient inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-white">
+              <Icon name="check" class="size-5" />
+            </span>
+            <div>
+              <h3 class="font-display font-semibold text-fg">{feature.title}</h3>
+              <p class="mt-1.5 text-sm text-muted">{feature.description}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section id="process" eyebrow={copy.processEyebrow} title={copy.processTitle} description={copy.processDescription}>
+    <ProcessSteps />
+  </Section>
+
+  <Section id="related" variant="muted" eyebrow={copy.relatedEyebrow} title={`${copy.relatedTitlePrefix} ${category.title}`}>
+    <div class:list={['grid gap-6 md:grid-cols-2', related.length % 4 === 0 ? 'lg:grid-cols-4' : 'lg:grid-cols-3']}>
+      {
+        related.map((s, i) => (
+          <div data-reveal style={`--reveal-delay: ${i * 80}ms`}>
+            <ServiceCard service={s} showFeatures={false} />
+          </div>
+        ))
+      }
+    </div>
+    {
+      otherCategory && (
+        <p class="mt-10 text-center" data-reveal>
+          <a
+            href={`/services#${otherCategory.id}`}
+            class="group inline-flex items-center gap-2 font-medium text-fg transition hover:text-primary"
+          >
+            {copy.otherCategoryPrefix} {otherCategory.title}
+            <Icon name="arrowRight" class="size-4 transition group-hover:translate-x-1" />
+          </a>
+        </p>
+      )
+    }
+  </Section>
+
+  <CtaBanner />
+</PageLayout>

@@ -1,11 +1,42 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
+import TestimonialCard from '@/components/sections/TestimonialCard.astro';
+import CtaBanner from '@/components/sections/CtaBanner.astro';
+import Container from '@/components/ui/Container.astro';
 import { pages } from '@/data/pages';
+import { testimonials, testimonialsPage } from '@/data/testimonials';
 
 const page = pages.testimonials;
+const [highlight, ...rest] = testimonials;
+const label = (t: (typeof testimonials)[number]) => testimonialsPage.categoryLabels[t.category];
 ---
 
 <PageLayout title={page.title} description={page.description}>
   <PageHeader eyebrow={page.eyebrow} title={page.heading} description={page.intro} />
+
+  <section class="py-16 sm:py-24" aria-label={page.heading}>
+    <Container>
+      {
+        highlight && (
+          <div data-reveal class="mx-auto max-w-4xl">
+            <TestimonialCard testimonial={highlight} large label={label(highlight)} />
+          </div>
+        )
+      }
+
+      <!-- Masonry-style columns so quotes of different lengths pack neatly -->
+      <div class="mt-6 gap-6 sm:columns-2 lg:columns-3">
+        {
+          rest.map((t, i) => (
+            <div data-reveal class="mb-6 break-inside-avoid" style={`--reveal-delay: ${(i % 3) * 100}ms`}>
+              <TestimonialCard testimonial={t} label={label(t)} />
+            </div>
+          ))
+        }
+      </div>
+    </Container>
+  </section>
+
+  <CtaBanner />
 </PageLayout>

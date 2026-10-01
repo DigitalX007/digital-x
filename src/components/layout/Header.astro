@@ -2,12 +2,12 @@
 import Container from '@/components/ui/Container.astro';
 import Button from '@/components/ui/Button.astro';
 import Logo from './Logo.astro';
-import ThemeToggle from '@/components/islands/ThemeToggle';
-import MobileMenu from '@/components/islands/MobileMenu';
+import ThemeToggle from './ThemeToggle.astro';
+import MobileMenu from './MobileMenu.astro';
 import { mainNav, headerCta } from '@/data/navigation';
-import { isActive } from '@/lib/nav';
+import { cleanPath, isActive } from '@/lib/nav';
 
-const pathname = Astro.url.pathname;
+const pathname = cleanPath(Astro.url.pathname);
 ---
 
 <header class="sticky top-0 z-50 border-b border-border/60 bg-bg/75 backdrop-blur-xl">
@@ -45,9 +45,9 @@ const pathname = Astro.url.pathname;
       <div class="hidden sm:block">
         <Button href={headerCta.href} size="sm">{headerCta.label}</Button>
       </div>
-      <ThemeToggle client:load />
+      <ThemeToggle />
       <div class="xl:hidden">
-        <MobileMenu client:media="(max-width: 79.99rem)" links={mainNav} cta={headerCta} pathname={pathname} />
+        <MobileMenu links={mainNav} cta={headerCta} pathname={pathname} />
       </div>
     </div>
   </Container>

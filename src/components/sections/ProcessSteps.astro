@@ -1,0 +1,22 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { processSteps } from '@/data/home';
+---
+
+<!-- Static, compact version of the process (the home page uses the interactive timeline). -->
+<ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+  {
+    processSteps.map((step, i) => (
+      <li data-reveal style={`--reveal-delay: ${i * 80}ms`} class="rounded-2xl border border-border bg-surface p-6">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex size-11 items-center justify-center rounded-full border border-border bg-surface-2 text-primary dark:text-cyan-brand">
+            <Icon name={step.icon} class="size-5" />
+          </span>
+          <span class="font-display text-sm font-semibold text-muted">{String(i + 1).padStart(2, '0')}</span>
+        </div>
+        <h3 class="mt-5 text-lg font-semibold">{step.title}</h3>
+        <p class="mt-2 text-sm text-muted">{step.summary}</p>
+      </li>
+    ))
+  }
+</ol>

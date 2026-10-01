@@ -1,5 +1,6 @@
 ---
 import { site } from '@/data/site';
+import { cleanPath } from '@/lib/nav';
 
 interface Props {
   title?: string;
@@ -9,6 +10,9 @@ interface Props {
   imageAlt?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
+  /** For articles */
+  publishedTime?: Date;
+  modifiedTime?: Date;
   /** One or more JSON-LD objects */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
@@ -20,12 +24,18 @@ const {
   imageAlt = site.name,
   type = 'website',
   noindex = false,
+  publishedTime,
+  modifiedTime,
   jsonLd,
 } = Astro.props;
 
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+// Keep titles within ~60 characters so search results don't truncate them:
+// long page titles drop the " | Digital X" suffix.
+const TITLE_MAX = 60;
+const suffixed = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+const fullTitle = title && suffixed.length > TITLE_MAX ? title : suffixed;
 const base = Astro.site ?? Astro.url;
-const canonical = new URL(Astro.url.pathname, base).href;
+const canonical = new URL(cleanPath(Astro.url.pathname), base).href;
 const imageUrl = new URL(image, base).href;
 const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
@@ -44,6 +54,8 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={imageUrl} />
 <meta property="og:image:alt" content={imageAlt} />
+{publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+{modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />

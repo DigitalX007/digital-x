@@ -1,0 +1,52 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import type { Service } from '@/data/services';
+import { servicesPageCopy } from '@/data/services';
+import { cn } from '@/lib/cn';
+
+interface Props {
+  service: Service;
+  /** Show the feature list (Services page) or just the summary (related services). */
+  showFeatures?: boolean;
+  headingLevel?: 'h3' | 'h4';
+  class?: string;
+}
+
+const { service, showFeatures = true, headingLevel: Heading = 'h3', class: className } = Astro.props;
+const href = `/services/${service.slug}`;
+---
+
+<article
+  class={cn(
+    'group relative flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-glow sm:p-8',
+    className,
+  )}
+>
+  <div class="inline-flex size-12 items-center justify-center rounded-xl border border-border bg-surface-2 text-primary transition group-hover:border-transparent group-hover:bg-action-gradient group-hover:text-white dark:text-cyan-brand dark:group-hover:text-white">
+    <Icon name={service.icon} class="size-6" />
+  </div>
+
+  <Heading class="mt-6 text-xl font-semibold">
+    <!-- Stretched link: the whole card is clickable, but only the title is announced as the link. -->
+    <a href={href} class="after:absolute after:inset-0 after:rounded-2xl">{service.title}</a>
+  </Heading>
+  <p class="mt-2 text-muted">{service.summary}</p>
+
+  {
+    showFeatures && (
+      <ul class="mt-6 space-y-2.5 border-t border-border pt-6">
+        {service.features.map((feature) => (
+          <li class="flex items-start gap-3 text-sm text-muted">
+            <Icon name="check" class="mt-0.5 size-4 shrink-0 text-primary dark:text-cyan-brand" />
+            <span>{feature.title}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  <span class="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium text-fg" aria-hidden="true">
+    {servicesPageCopy.cardLinkLabel}
+    <Icon name="arrowRight" class="size-4 transition group-hover:translate-x-1" />
+  </span>
+</article>

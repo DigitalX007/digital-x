@@ -1,0 +1,78 @@
+---
+import PortfolioCard from './PortfolioCard.astro';
+import { portfolioCopy } from '@/data/contentCopy';
+import { serviceCategories } from '@/data/services';
+import type { PortfolioEntry } from '@/lib/content';
+
+interface Props {
+  projects: PortfolioEntry[];
+}
+
+const { projects } = Astro.props;
+// Only offer categories that actually have projects.
+const categories = serviceCategories.filter((c) => projects.some((p) => p.data.category === c.id));
+const countLabel = (n: number) => `${n} ${n === 1 ? portfolioCopy.countSingular : portfolioCopy.countPlural}`;
+const chip =
+  'h-10 rounded-full border px-5 text-sm font-medium transition border-border bg-surface/60 text-muted hover:border-primary/60 hover:text-fg aria-pressed:border-transparent aria-pressed:bg-action-gradient aria-pressed:text-white';
+---
+
+<div data-portfolio-filter>
+  <!-- Filter chips need JS, so they only appear once the .js class is set; without JS every project is listed. -->
+  <div class="mb-10 hidden flex-wrap items-center justify-between gap-4 [.js_&]:flex">
+    <div role="group" aria-label={portfolioCopy.filterLabel} class="flex flex-wrap gap-2">
+      <button type="button" class={chip} data-filter="all" aria-pressed="true">{portfolioCopy.allLabel}</button>
+      {
+        categories.map((c) => (
+          <button type="button" class={chip} data-filter={c.id} aria-pressed="false">
+            {c.title}
+          </button>
+        ))
+      }
+    </div>
+    <p class="text-sm text-muted" aria-live="polite" data-filter-count>{countLabel(projects.length)}</p>
+  </div>
+
+  <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {
+      projects.map((project, i) => (
+        <li data-category={project.data.category}>
+          <div data-reveal class="h-full" style={`--reveal-delay: ${(i % 3) * 100}ms`}>
+            <PortfolioCard project={project} headingLevel="h2" />
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script define:vars={{ singular: portfolioCopy.countSingular, plural: portfolioCopy.countPlural }}>
+  const root = document.querySelector('[data-portfolio-filter]');
+  const buttons = root.querySelectorAll('[data-filter]');
+  const items = root.querySelectorAll('[data-category]');
+  const count = root.querySelector('[data-filter-count]');
+  const valid = new Set([...buttons].map((b) => b.dataset.filter));
+
+  function apply(filter, updateUrl) {
+    let shown = 0;
+    items.forEach((item) => {
+      const match = filter === 'all' || item.dataset.category === filter;
+      item.hidden = !match;
+      if (match) shown++;
+    });
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+    count.textContent = `${shown} ${shown === 1 ? singular : plural}`;
+
+    if (updateUrl) {
+      const url = new URL(location.href);
+      if (filter === 'all') url.searchParams.delete('category');
+      else url.searchParams.set('category', filter);
+      history.replaceState(null, '', url);
+    }
+  }
+
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter, true)));
+
+  // Deep link support: /portfolio?category=technology
+  const initial = new URLSearchParams(location.search).get('category');
+  if (initial && valid.has(initial)) apply(initial, false);
+</script>

@@ -1,0 +1,10 @@
+# Local runtime secrets for the Cloudflare Worker. Copy to `.dev.vars` (git-ignored).
+# In production, set each one with: npx wrangler secret put <NAME>
+
+# Turnstile secret key. The value below is Cloudflare's test secret (always passes);
+# it only accepts tokens from the test site key 1x00000000000000000000AA.
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+
+# Resend API key (https://resend.com/api-keys). Leave empty to skip sending emails locally;
+# leads are still saved to the local D1 database.
+RESEND_API_KEY=

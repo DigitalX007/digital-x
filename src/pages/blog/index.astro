@@ -1,0 +1,47 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import PageHeader from '@/components/sections/PageHeader.astro';
+import PostCard from '@/components/sections/PostCard.astro';
+import CtaBanner from '@/components/sections/CtaBanner.astro';
+import Container from '@/components/ui/Container.astro';
+import { pages } from '@/data/pages';
+import { blogCopy } from '@/data/contentCopy';
+import { getPosts } from '@/lib/content';
+
+const page = pages.blog;
+const posts = await getPosts();
+const featured = posts.find((p) => p.data.featured) ?? posts[0];
+const rest = posts.filter((p) => p !== featured);
+---
+
+<PageLayout title={page.title} description={page.description}>
+  <PageHeader eyebrow={page.eyebrow} title={page.heading} description={page.intro} />
+  <section class="py-16 sm:py-24" aria-label={page.heading}>
+    <Container>
+      {
+        featured && (
+          <div data-reveal>
+            <PostCard post={featured} wide headingLevel="h2" />
+          </div>
+        )
+      }
+      {
+        rest.length > 0 && (
+          <>
+            <h2 class="mt-16 mb-8 text-2xl font-semibold" data-reveal>
+              {blogCopy.latestTitle}
+            </h2>
+            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {rest.map((post, i) => (
+                <div data-reveal style={`--reveal-delay: ${(i % 3) * 100}ms`}>
+                  <PostCard post={post} />
+                </div>
+              ))}
+            </div>
+          </>
+        )
+      }
+    </Container>
+  </section>
+  <CtaBanner />
+</PageLayout>

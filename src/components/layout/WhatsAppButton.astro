@@ -3,6 +3,8 @@ import Icon from '@/components/ui/Icon.astro';
 import { site, whatsappUrl } from '@/data/site';
 ---
 
+<!-- Wrapped in a labelled landmark so all page content sits inside landmarks. -->
+<aside aria-label={site.whatsapp.label}>
 <a
   href={whatsappUrl}
   target="_blank"
@@ -14,3 +16,4 @@ import { site, whatsappUrl } from '@/data/site';
 >
   <Icon name="whatsapp" class="size-7" />
 </a>
+</aside>

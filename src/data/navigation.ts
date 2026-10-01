@@ -22,4 +22,5 @@ export const footer = {
   contactHeading: 'Get in touch',
   socialHeading: 'Follow us',
   rights: 'All rights reserved.',
+  legalLinks: [{ label: 'Privacy Policy', href: '/privacy' }] satisfies NavLink[],
 };

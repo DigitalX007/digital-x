@@ -1,6 +1,9 @@
 ---
 import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
+// Same files the @font-face rules above resolve to, so the preload is reused (not downloaded twice).
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import groteskLatin from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 import '@/styles/global.css';
 import SEO from '@/components/layout/SEO.astro';
 import { site } from '@/data/site';
@@ -16,6 +19,8 @@ const seo = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={groteskLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <meta name="theme-color" content="#050816" />

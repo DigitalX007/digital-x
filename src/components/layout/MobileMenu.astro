@@ -1,0 +1,105 @@
+---
+import type { NavLink } from '@/data/navigation';
+import { isActive } from '@/lib/nav';
+
+interface Props {
+  links: NavLink[];
+  cta: NavLink;
+  pathname: string;
+}
+
+const { links, cta, pathname } = Astro.props;
+---
+
+<!-- Plain-script mobile menu (no React). The panel is moved to <body> on load, because the
+     header's backdrop-filter would otherwise trap this fixed panel inside the header. -->
+<button
+  type="button"
+  data-menu-button
+  aria-expanded="false"
+  aria-controls="mobile-menu"
+  aria-label="Open menu"
+  class="inline-flex size-10 items-center justify-center rounded-full border border-border bg-surface/60 text-fg backdrop-blur transition hover:border-primary/60 hover:bg-surface"
+>
+  <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <path data-icon-open d="M4 7h16M4 12h16M4 17h16"></path>
+    <path data-icon-close class="hidden" d="M6 6l12 12M18 6L6 18"></path>
+  </svg>
+</button>
+
+<div
+  id="mobile-menu"
+  hidden
+  class="animate-menu-in fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-border bg-bg/95 backdrop-blur-xl xl:hidden"
+>
+  <nav aria-label="Mobile" class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-6 sm:px-6">
+    {
+      links.map((link) => {
+        const active = isActive(link.href, pathname);
+        return (
+          <a
+            href={link.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'rounded-xl px-4 py-3 font-display text-xl font-medium transition hover:bg-surface-2',
+              active ? 'bg-surface-2 text-fg' : 'text-muted hover:text-fg',
+            ]}
+          >
+            {link.label}
+          </a>
+        );
+      })
+    }
+    <a
+      href={cta.href}
+      class="bg-action-gradient shadow-glow mt-6 inline-flex h-13 items-center justify-center rounded-full px-8 font-medium text-white"
+    >
+      {cta.label}
+    </a>
+  </nav>
+</div>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const panel = document.getElementById('mobile-menu');
+
+  if (button && panel) {
+    document.body.appendChild(panel);
+    const FOCUSABLE = 'a[href], button:not([disabled])';
+    const desktop = window.matchMedia('(min-width: 80rem)');
+
+    const setOpen = (open: boolean, { returnFocus = false } = {}) => {
+      panel.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      button.querySelector('[data-icon-open]')?.classList.toggle('hidden', open);
+      button.querySelector('[data-icon-close]')?.classList.toggle('hidden', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) panel.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+      else if (returnFocus) button.focus();
+    };
+
+    button.addEventListener('click', () => setOpen(panel.hasAttribute('hidden')));
+    panel.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (panel.hasAttribute('hidden')) return;
+      if (event.key === 'Escape') {
+        setOpen(false, { returnFocus: true });
+        return;
+      }
+      // Cycle Tab through the menu button + panel links only.
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        const items = [button, ...panel.querySelectorAll<HTMLElement>(FOCUSABLE)];
+        const index = items.indexOf(document.activeElement as HTMLElement);
+        const step = event.shiftKey ? -1 : 1;
+        items[(index + step + items.length) % items.length].focus();
+      }
+    });
+
+    desktop.addEventListener('change', () => desktop.matches && setOpen(false));
+  }
+</script>

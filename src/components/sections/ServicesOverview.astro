@@ -28,7 +28,7 @@ import { servicesSection } from '@/data/home';
               {category.services.map((service) => (
                 <li>
                   <a
-                    href={`/services#${service.slug}`}
+                    href={`/services/${service.slug}`}
                     class="group flex items-start gap-3 rounded-xl p-3 -mx-3 transition hover:bg-surface-2"
                   >
                     <Icon name="check" class="mt-0.5 size-5 shrink-0 text-primary dark:text-cyan-brand" />

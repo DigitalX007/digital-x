@@ -1,11 +1,97 @@
 ---
+import { PUBLIC_TURNSTILE_SITE_KEY } from 'astro:env/client';
 import PageLayout from '@/layouts/PageLayout.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
+import SocialLinks from '@/components/layout/SocialLinks.astro';
+import ContactForm from '@/components/islands/ContactForm';
+import Container from '@/components/ui/Container.astro';
+import Icon from '@/components/ui/Icon.astro';
 import { pages } from '@/data/pages';
+import { site, whatsappUrl } from '@/data/site';
+import { budgetOptions, contactForm, contactSidebar, countries, serviceOptions } from '@/data/contact';
 
 const page = pages.contact;
+const channels = [
+  { icon: 'mail', label: contactSidebar.emailLabel, value: site.contact.email, href: `mailto:${site.contact.email}` },
+  { icon: 'phone', label: contactSidebar.phoneLabel, value: site.contact.phone, href: `tel:${site.contact.phoneHref}` },
+  { icon: 'whatsapp', label: contactSidebar.whatsappLabel, value: site.contact.phone, href: whatsappUrl, external: true },
+] as const;
 ---
 
 <PageLayout title={page.title} description={page.description}>
   <PageHeader eyebrow={page.eyebrow} title={page.heading} description={page.intro} />
+
+  <section class="py-16 sm:py-24">
+    <Container>
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
+        <div class="rounded-2xl border border-border bg-surface p-6 shadow-glow sm:p-10">
+          <h2 class="text-2xl font-semibold sm:text-3xl">{contactForm.title}</h2>
+          <p class="mt-2 mb-8 text-muted">{contactForm.description}</p>
+          <noscript>
+            <p class="mb-6 rounded-xl border border-border bg-surface-2 px-4 py-3 text-sm">
+              {contactForm.noscript}
+              <a href={`mailto:${site.contact.email}`} class="underline">{site.contact.email}</a>
+            </p>
+          </noscript>
+          <ContactForm
+            client:load
+            siteKey={PUBLIC_TURNSTILE_SITE_KEY}
+            copy={contactForm}
+            countries={countries}
+            serviceGroups={serviceOptions}
+            budgets={budgetOptions}
+            fallback={{ email: site.contact.email, whatsappUrl }}
+          />
+        </div>
+
+        <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start">
+          <div class="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+            <h2 class="text-lg font-semibold">{contactSidebar.title}</h2>
+            <ul class="mt-5 space-y-3">
+              {
+                channels.map((c) => (
+                  <li>
+                    <a
+                      href={c.href}
+                      {...('external' in c ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      class="group flex items-center gap-4 rounded-xl border border-border p-4 transition hover:border-primary/60 hover:bg-surface-2"
+                    >
+                      <span class="bg-action-gradient inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-white">
+                        <Icon name={c.icon} class="size-5" />
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block text-sm text-muted">{c.label}</span>
+                        <span class="block truncate font-medium text-fg">{c.value}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+            <h2 class="text-lg font-semibold">{contactSidebar.nextTitle}</h2>
+            <ol class="mt-5 space-y-4">
+              {
+                contactSidebar.nextSteps.map((step, i) => (
+                  <li class="flex gap-4">
+                    <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface-2 font-display text-sm font-semibold text-primary dark:text-cyan-brand">
+                      {i + 1}
+                    </span>
+                    <span class="pt-1 text-sm text-muted">{step}</span>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+
+          <div class="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+            <h2 class="text-lg font-semibold">{contactSidebar.socialTitle}</h2>
+            <SocialLinks class="mt-4" />
+          </div>
+        </aside>
+      </div>
+    </Container>
+  </section>
 </PageLayout>
