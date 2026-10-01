@@ -42,7 +42,7 @@ export const site: SiteConfig = {
   ogLocale: 'en_US',
   defaultOgImage: '/og-default.jpg',
   contact: {
-    email: 'Digitalx01@gmail.com',
+    email: 'digitalxai01@gmail.com',
     phone: '+92 324 4966450',
     phoneHref: '+923244966450',
   },

@@ -4,7 +4,7 @@ title: Privacy Policy
 updatedDate: 2026-10-01
 ---
 
-This policy explains what personal information Digital X ("we", "us") collects through this website, how we use it, and the choices you have. If you have any questions, contact us at [Digitalx01@gmail.com](mailto:Digitalx01@gmail.com).
+This policy explains what personal information Digital X ("we", "us") collects through this website, how we use it, and the choices you have. If you have any questions, contact us at [digitalxai01@gmail.com](mailto:digitalxai01@gmail.com).
 
 ## Information we collect
 
@@ -44,7 +44,7 @@ We keep enquiries for as long as needed to respond and to manage any resulting b
 
 ## Your rights
 
-Depending on where you live, you may have the right to access, correct, delete or restrict the use of your personal information, and to object to how we process it. To make a request, email [Digitalx01@gmail.com](mailto:Digitalx01@gmail.com). We'll respond as soon as possible.
+Depending on where you live, you may have the right to access, correct, delete or restrict the use of your personal information, and to object to how we process it. To make a request, email [digitalxai01@gmail.com](mailto:digitalxai01@gmail.com). We'll respond as soon as possible.
 
 ## Security
 
