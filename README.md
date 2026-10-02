@@ -129,7 +129,7 @@ If you connect the repository with Cloudflare Workers Builds (or another CI), se
 | Domain | Registered at Hostinger, with nameservers pointed to Cloudflare (`bradley`/`nena.ns.cloudflare.com`) |
 | Custom domains | `digitalx-ai.com` and `www.digitalx-ai.com`, attached under Worker → Settings → Domains & Routes |
 | Database | D1 `digital-x-leads` (`2fa4a3ed-63e1-493c-a41e-5226db7ddadc`) |
-| Lead emails | sent to `digitalxai01@gmail.com` via Resend |
+| Lead emails | sent from `website@digitalx-ai.com` (domain verified in Resend) to `digitalxai01@gmail.com` |
 
 ### Viewing leads in production
 
