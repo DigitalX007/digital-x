@@ -119,6 +119,18 @@ Then add your custom domain under **Workers & Pages → digital-x → Settings �
 
 If you connect the repository with Cloudflare Workers Builds (or another CI), set `PUBLIC_TURNSTILE_SITE_KEY` as a **build variable** there. It's needed at build time. The runtime secrets from steps 3–4 stay in the Worker settings.
 
+### Live setup (current)
+
+| Item | Value |
+| --- | --- |
+| Live site | https://digitalx-ai.com (`www` redirects here) |
+| Worker | `digital-x` on account `digitalxai01@gmail.com` (also at https://digital-x.digitalxai01.workers.dev) |
+| Deploys | Workers Builds: every push to `main` on `DigitalX007/digital-x` |
+| Domain | Registered at Hostinger, with nameservers pointed to Cloudflare (`bradley`/`nena.ns.cloudflare.com`) |
+| Custom domains | `digitalx-ai.com` and `www.digitalx-ai.com`, attached under Worker → Settings → Domains & Routes |
+| Database | D1 `digital-x-leads` (`2fa4a3ed-63e1-493c-a41e-5226db7ddadc`) |
+| Lead emails | sent to `digitalxai01@gmail.com` via Resend |
+
 ### Viewing leads in production
 
 ```bash
