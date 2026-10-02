@@ -131,6 +131,23 @@ If you connect the repository with Cloudflare Workers Builds (or another CI), se
 | Database | D1 `digital-x-leads` (`2fa4a3ed-63e1-493c-a41e-5226db7ddadc`) |
 | Lead emails | sent from `website@digitalx-ai.com` (domain verified in Resend) to `digitalxai01@gmail.com` |
 
+### Accounts & handover
+
+Everything that keeps the site running belongs to these accounts. The owner needs the login and 2-step verification for each:
+
+| Account | Used for |
+| --- | --- |
+| GitHub `DigitalX007` | Website code. Pushing to `main` deploys automatically. |
+| Cloudflare `digitalxai01@gmail.com` | Hosting (Worker), D1 database, DNS for `digitalx-ai.com`, Turnstile |
+| Resend `digitalxai01` | Sending lead emails (domain `digitalx-ai.com` verified) |
+| Hostinger | Domain registration. Renews 18 Sep 2027; keep auto-renew on. |
+| Gmail `digitalxai01@gmail.com` | Receives lead emails; login for Cloudflare and Resend |
+
+**Making changes:**
+- Small content edits can be done on github.com: open a file, click the pencil, then **Commit changes**. Cloudflare deploys in about a minute.
+- To push from a computer, use an SSH key (never expires) or sign in through GitHub Desktop or VS Code. Avoid personal access tokens, which expire.
+- Deploys use Cloudflare's GitHub App and don't depend on anyone's personal token.
+
 ### Viewing leads in production
 
 ```bash
