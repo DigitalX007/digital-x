@@ -8,7 +8,7 @@ import { mainNav, footer } from '@/data/navigation';
 import { serviceCategories } from '@/data/services';
 
 const year = new Date().getFullYear();
-const linkClass = 'text-sm text-muted transition hover:text-fg';
+const linkClass = 'text-sm text-muted transition hover:text-highlight';
 ---
 
 <footer class="border-t border-border bg-surface-2/40">
@@ -39,7 +39,7 @@ const linkClass = 'text-sm text-muted transition hover:text-fg';
         {
           serviceCategories.map((category) => (
             <div>
-              <a href={`/services#${category.id}`} class="text-sm font-medium text-fg transition hover:text-primary">
+              <a href={`/services#${category.id}`} class="text-sm font-medium text-fg transition hover:text-highlight">
                 {category.title}
               </a>
               <ul class="mt-3 space-y-3">
@@ -85,7 +85,7 @@ const linkClass = 'text-sm text-muted transition hover:text-fg';
           {
             footer.legalLinks.map((link) => (
               <li>
-                <a href={link.href} class="transition hover:text-fg">{link.label}</a>
+                <a href={link.href} class="transition hover:text-highlight">{link.label}</a>
               </li>
             ))
           }

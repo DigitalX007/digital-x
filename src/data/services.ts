@@ -1,23 +1,27 @@
 import type { IconName } from '@/lib/icons';
 
 export interface ServiceFeature {
-  /** Client-provided item name */
+  /** Sub-service name */
   title: string;
-  /** Short explanation (draft copy) */
+  /** Short explanation */
   description: string;
+  /** Optional detail list, e.g. Graphic Design → brand identity, social creative, collateral */
+  items?: string[];
 }
 
 export interface Service {
   slug: string;
   title: string;
-  /** One-line summary for cards and the detail page header */
+  /** Short qualifier shown next to the title, e.g. "GEO / AEO" */
+  badge?: string;
+  /** One-line summary for cards, the orbit panel and the detail page header */
   summary: string;
   /** Longer overview paragraph for the detail page */
   description: string;
   icon: IconName;
-  /** What's included, shown on Services page cards and the detail page */
+  /** Sub-services: shown in the orbit panel, cards and the detail page */
   features: ServiceFeature[];
-  /** What the client can expect, shown on the detail page */
+  /** What the client can expect, shown on the detail page (qualitative, no statistics) */
   outcomes: string[];
 }
 
@@ -31,9 +35,11 @@ export interface ServiceCategory {
 }
 
 /*
- * Service names, categories and feature titles come from the client's service list.
- * Summaries, descriptions, feature descriptions and outcomes are DRAFT copy to be
- * reviewed and replaced with the client's final wording.
+ * Service structure (categories, services, sub-services) is the client's.
+ * Summaries, descriptions and outcomes are draft copy for the client to review.
+ * Technology & Development sub-services come from the client's earlier service list.
+ * Adding a service here creates its /services/<slug> page and updates the nav,
+ * footer, home overview, contact form and sitemap automatically.
  */
 export const serviceCategories: ServiceCategory[] = [
   {
@@ -41,116 +47,134 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'Marketing & Growth',
     tagline: 'Reach the right people. Turn attention into revenue.',
     description:
-      'Data-driven campaigns, search visibility and creative that compound over time, all measured against the numbers that matter to your business.',
+      'Paid media, search, AI visibility, social, content and PR planned together and measured against the numbers that matter to your business.',
     icon: 'trendingUp',
     services: [
       {
         slug: 'performance-marketing',
         title: 'Performance Marketing',
-        summary: 'Meta, TikTok and Google Ads campaigns built to generate leads and sales at a profitable cost.',
+        summary: 'Paid campaigns across Meta, Google, TikTok, LinkedIn and Snapchat, built to generate leads and sales.',
         description:
-          'We plan, launch and manage paid campaigns across Meta, TikTok and Google with one goal: measurable growth. Every campaign is built on accurate tracking, sharp targeting and constant creative testing, so your budget goes to what actually converts.',
+          'We plan, launch and manage paid campaigns on the platforms where your customers spend their time. Every campaign starts with accurate tracking and clear goals, then improves through ongoing testing of audiences, creative and budgets.',
         icon: 'megaphone',
         features: [
-          { title: 'Meta Ads', description: 'Facebook and Instagram campaigns that reach high-intent audiences with thumb-stopping creative.' },
-          { title: 'TikTok Ads', description: 'Native, short-form ad campaigns that capture attention and drive action on the fastest-growing platform.' },
-          { title: 'Google Ads', description: 'Search, Shopping, Display and YouTube campaigns that capture customers already looking for what you offer.' },
-          { title: 'Audience targeting & retargeting', description: 'Precise audiences and retargeting sequences that bring warm prospects back to convert.' },
-          { title: 'Budget optimization', description: 'Continuous reallocation of spend toward the campaigns, audiences and ads delivering the best return.' },
-          { title: 'Conversion tracking', description: 'Pixel, Conversions API and analytics set-up so every lead and sale is measured accurately.' },
-          { title: 'Creative testing', description: 'Structured tests of hooks, formats and messages to find winning ads and scale them.' },
-          { title: 'Lead & sales campaigns', description: 'Campaigns built around your real goal, whether that is qualified leads, bookings or online sales.' },
+          { title: 'Meta Ads', description: 'Facebook and Instagram campaigns that reach the right audiences with creative made for each placement.' },
+          { title: 'Google Ads', description: 'Search, Performance Max, Display and YouTube campaigns that capture people already looking for what you offer.' },
+          { title: 'TikTok Ads', description: 'Native short-form video campaigns that earn attention and drive action.' },
+          { title: 'LinkedIn Ads', description: 'B2B campaigns that reach decision-makers by role, industry and company.' },
+          { title: 'Snapchat Ads', description: 'Full-screen, mobile-first campaigns for younger, highly engaged audiences.' },
         ],
         outcomes: [
-          'Lower cost per lead and cost per acquisition',
-          'Clear reporting on what every dollar returns',
-          'A repeatable system for scaling winning campaigns',
+          'Campaigns tied to clear, measurable goals',
+          'Transparent reporting on spend and results',
+          'A repeatable process for testing and scaling what works',
         ],
       },
       {
         slug: 'seo',
         title: 'SEO',
-        summary: 'Strategic, technical and content SEO that earns sustainable organic traffic and leads.',
+        summary: 'Technical, on-page and local SEO that helps the right customers find you in search.',
         description:
-          'We help your business get found by the people searching for it. From technical foundations to content and local visibility, our SEO work builds long-term organic growth that keeps paying off, without paying for every click.',
+          'We make your website easy for search engines to crawl and understand, and genuinely useful for the people searching. The result is organic visibility that keeps working without paying for every click.',
         icon: 'search',
         features: [
-          { title: 'SEO strategy', description: 'A clear roadmap based on your goals, competitors and the biggest opportunities for growth.' },
-          { title: 'Keyword research', description: 'Finding the search terms your customers actually use, prioritised by intent and value.' },
-          { title: 'On-page SEO', description: 'Optimizing titles, headings, content and internal links so every page ranks for the right terms.' },
-          { title: 'Technical SEO', description: 'Fixing crawl, indexing, speed and structured data issues that hold your site back.' },
-          { title: 'Content optimization', description: 'Improving existing content and planning new pages that answer searchers’ questions better than competitors.' },
-          { title: 'Local SEO', description: 'Google Business Profile, local pages and citations that put you on the map in your area.' },
-          { title: 'Performance tracking', description: 'Rankings, traffic and conversions reported in plain language, tied to business results.' },
+          { title: 'Technical SEO', description: 'Fixing crawl, indexing, speed and structured-data issues that hold your site back.' },
+          { title: 'On-page SEO', description: 'Optimizing titles, headings, content and internal links around what your customers search for.' },
+          { title: 'Local SEO', description: 'Google Business Profile, location pages and local listings that put you on the map in your area.' },
         ],
         outcomes: [
-          'More qualified organic traffic month over month',
-          'Higher rankings for high-intent keywords',
-          'A healthier, faster, search-friendly website',
+          'A faster, search-friendly website',
+          'Better visibility for high-intent searches',
+          'Clear reporting on rankings, traffic and enquiries',
+        ],
+      },
+      {
+        slug: 'ai-search-visibility',
+        title: 'AI Search Visibility',
+        badge: 'GEO / AEO',
+        summary: 'Helping your brand get mentioned and cited in AI answers from ChatGPT, Gemini, Perplexity and Google AI Overviews.',
+        description:
+          'More people now ask AI assistants instead of scrolling search results. Generative and answer engine optimization (GEO and AEO) structures your content and brand information so AI tools can understand it, trust it and reference it when it’s relevant.',
+        icon: 'sparkles',
+        features: [
+          {
+            title: 'ChatGPT, Gemini & Perplexity visibility',
+            description: 'Reviewing how AI assistants describe your brand and strengthening the content and sources they draw on.',
+          },
+          {
+            title: 'AI Overview optimization',
+            description: 'Structuring pages with clear answers and structured data so they are eligible for Google’s AI Overviews.',
+          },
+          {
+            title: 'Citation tracking',
+            description: 'Monitoring when and where AI tools mention or cite your brand, and how that changes over time.',
+          },
+        ],
+        outcomes: [
+          'A clear picture of how AI tools describe your brand',
+          'Content structured for AI answers and search alike',
+          'Ongoing monitoring of mentions and citations',
         ],
       },
       {
         slug: 'social-media-management',
         title: 'Social Media Management',
-        summary: 'Consistent, on-brand social channels that build community and drive action.',
+        summary: 'Planned, consistent social channels that build community and support your business goals.',
         description:
-          'We take the day-to-day work of social media off your plate, from strategy and content to community and reporting. Your brand shows up consistently, engages the right audience and turns followers into customers.',
+          'We take the day-to-day work of social media off your plate, from strategy and planning to publishing and community care, so your brand shows up consistently and engages the right audience.',
         icon: 'users',
         features: [
-          { title: 'Social media strategy', description: 'Defining your audience, channels, voice and goals so every post has a purpose.' },
-          { title: 'Content planning', description: 'Monthly content calendars aligned with your campaigns, launches and key dates.' },
-          { title: 'Social content', description: 'Posts, carousels, stories and reels designed and written to stop the scroll.' },
-          { title: 'Community management', description: 'Timely, on-brand replies to comments and messages that build trust and loyalty.' },
-          { title: 'Platform management', description: 'Profile optimization, scheduling and day-to-day management across your channels.' },
-          { title: 'Audience growth', description: 'Organic tactics, collaborations and campaigns that grow a relevant, engaged following.' },
-          { title: 'Social media reporting', description: 'Monthly insights on reach, engagement and growth, with clear next steps.' },
+          { title: 'Content calendars', description: 'Monthly plans aligned with your campaigns, launches and key dates.' },
+          { title: 'Community management', description: 'Timely, on-brand replies to comments and messages that build trust.' },
+          { title: 'Platform strategy', description: 'Choosing the right channels, formats and tone for your audience and goals.' },
         ],
         outcomes: [
-          'A consistent, professional brand presence',
-          'Growing engagement and a loyal community',
-          'More enquiries and sales from social channels',
+          'A consistent, professional presence on social',
+          'Content planned ahead instead of last-minute',
+          'An engaged community around your brand',
         ],
       },
       {
-        slug: 'content-creative',
-        title: 'Content & Creative',
-        summary: 'Ideas, scripts and creative direction that make your brand impossible to scroll past.',
+        slug: 'content-design',
+        title: 'Content & Design',
+        summary: 'Creative direction, scripts and graphic design that make your brand clear, consistent and memorable.',
         description:
-          'Great marketing starts with great creative. We develop the concepts, scripts and creative direction behind scroll-stopping videos, ads and social content, so your campaigns look sharp, sound like you and perform.',
+          'Strong marketing needs strong creative. We develop the ideas, scripts and visual identity behind your content, so every post, ad and asset looks and sounds like your brand.',
         icon: 'palette',
         features: [
-          { title: 'Short-form video ideas', description: 'Trend-aware video concepts for Reels, TikTok and Shorts tailored to your brand.' },
-          { title: 'Ad creative direction', description: 'Clear creative direction for ads that grab attention in the first seconds and drive action.' },
-          { title: 'Video ad scripts', description: 'Persuasive scripts with strong hooks, clear messaging and a compelling call to action.' },
-          { title: 'Creative briefs', description: 'Detailed briefs that keep designers, editors and creators aligned and on-brand.' },
-          { title: 'Social content planning', description: 'Content themes and formats mapped out so your channels always have something worth posting.' },
-          { title: 'Marketing creatives', description: 'Ad visuals, social graphics and campaign assets designed to perform across platforms.' },
+          {
+            title: 'Content & Creative',
+            description: 'Concepts and scripts for video and social content, with direction that keeps production on-brand.',
+            items: ['Scripts', 'Video direction'],
+          },
+          {
+            title: 'Graphic Design',
+            description: 'Visual design for your brand and marketing across every channel.',
+            items: ['Brand identity', 'Social creative', 'Collateral'],
+          },
         ],
         outcomes: [
-          'Creative that stands out and converts',
-          'A steady pipeline of on-brand content ideas',
-          'Faster production with clear briefs and direction',
+          'A recognizable, consistent visual identity',
+          'Creative made for each platform',
+          'Clear briefs and direction that speed up production',
         ],
       },
       {
         slug: 'pr-brand-visibility',
         title: 'PR & Brand Visibility',
-        summary: 'Announcements, outreach and social proof that grow awareness, trust and authority.',
+        summary: 'Media outreach, press releases and reputation management that grow awareness and trust.',
         description:
-          'We help your brand get noticed and trusted. From launch announcements to influencer and media outreach, we build the visibility and credibility that make every other marketing channel work harder.',
+          'We help your brand get noticed and trusted, from sharing your news with the right journalists to protecting how your brand is seen online.',
         icon: 'award',
         features: [
-          { title: 'Brand announcements', description: 'Crafting and distributing news about launches, milestones and partnerships.' },
-          { title: 'Influencer outreach', description: 'Finding and partnering with creators whose audiences match your ideal customers.' },
           { title: 'Media outreach', description: 'Pitching your story to relevant journalists, publications and platforms.' },
-          { title: 'Social proof building', description: 'Gathering reviews, testimonials and success stories that reassure new customers.' },
-          { title: 'Launch visibility', description: 'Coordinated campaigns that make new products and openings impossible to miss.' },
-          { title: 'Reputation growth', description: 'Strengthening how your brand is perceived online through consistent, positive visibility.' },
+          { title: 'Press releases', description: 'Writing and distributing announcements for launches, milestones and partnerships.' },
+          { title: 'Reputation management', description: 'Monitoring reviews and mentions, and responding in a way that builds trust.' },
         ],
         outcomes: [
-          'Greater brand awareness in your market',
-          'Stronger trust and credibility with customers',
-          'More impact from every launch and announcement',
+          'Your story in front of the right audiences',
+          'Announcements that are clear and newsworthy',
+          'A stronger, well-managed online reputation',
         ],
       },
     ],
@@ -160,46 +184,46 @@ export const serviceCategories: ServiceCategory[] = [
     title: 'Technology & Development',
     tagline: 'Build fast, reliable products your customers love.',
     description:
-      'Modern websites, apps and software engineered for performance, security and scale, designed to support growth rather than hold it back.',
+      'Websites, apps and software engineered for performance, security and scale, designed to support growth rather than hold it back.',
     icon: 'code',
     services: [
       {
         slug: 'web-development',
         title: 'Web Development',
-        summary: 'Fast, responsive websites and web applications that turn visitors into customers.',
+        summary: 'Fast, responsive websites and web applications built to turn visitors into customers.',
         description:
-          'Your website is often your hardest-working salesperson. We design and build fast, modern websites and web applications that look great on every device, load in a blink and are built to convert.',
+          'We design and build modern websites and web applications that load quickly, work on every device and make it easy for visitors to take the next step, with search-friendliness and accessibility built in from the start.',
         icon: 'monitor',
         features: [
-          { title: 'Business websites', description: 'Professional, conversion-focused websites that clearly explain what you do and why it matters.' },
-          { title: 'Interactive websites', description: 'Engaging experiences with animation and interactivity that make your brand memorable.' },
-          { title: 'Landing pages', description: 'High-converting pages built for campaigns, launches and lead generation.' },
-          { title: 'Custom web applications', description: 'Tailored web apps and portals that power your business processes and customer experiences.' },
-          { title: 'Responsive development', description: 'Pixel-perfect layouts that work beautifully on phones, tablets and desktops.' },
-          { title: 'Performance optimization', description: 'Faster load times, better Core Web Vitals and smoother experiences that help SEO and conversions.' },
+          { title: 'Business websites', description: 'Professional, conversion-focused websites that clearly explain what you do.' },
+          { title: 'Interactive websites', description: 'Engaging experiences with thoughtful animation and interactivity.' },
+          { title: 'Landing pages', description: 'Focused pages built for campaigns, launches and lead generation.' },
+          { title: 'Custom web applications', description: 'Tailored web apps and portals that power your processes and customer experiences.' },
+          { title: 'Responsive development', description: 'Layouts that work well on phones, tablets and desktops.' },
+          { title: 'Performance optimization', description: 'Faster load times and smoother experiences that help search visibility and conversions.' },
         ],
         outcomes: [
           'A fast, modern website you’re proud to share',
-          'More enquiries and conversions from your traffic',
+          'A clear path from visit to enquiry',
           'A solid foundation for SEO and future growth',
         ],
       },
       {
         slug: 'app-development',
         title: 'App Development',
-        summary: 'Mobile and business applications with polished, intuitive user experiences.',
+        summary: 'Mobile and business applications with polished, intuitive experiences.',
         description:
-          'We turn ideas into reliable mobile and business applications. From planning and design to development and integration, we build apps that your customers and teams genuinely enjoy using.',
+          'We turn ideas into reliable mobile and business applications, from planning and design through development, integration and launch, so customers and teams genuinely enjoy using them.',
         icon: 'smartphone',
         features: [
-          { title: 'Mobile applications', description: 'iOS and Android apps designed for smooth performance and great user experience.' },
+          { title: 'Mobile applications', description: 'iOS and Android apps designed for smooth performance and ease of use.' },
           { title: 'Business apps', description: 'Apps that help your team work faster, from field tools to internal workflows.' },
-          { title: 'Custom application development', description: 'Tailored applications built around your exact requirements and users.' },
+          { title: 'Custom application development', description: 'Applications built around your exact requirements and users.' },
           { title: 'API/backend integration', description: 'Secure connections to your existing systems, databases and third-party services.' },
         ],
         outcomes: [
-          'An app your users enjoy and keep coming back to',
-          'Streamlined processes and less manual work',
+          'An app built around real user needs',
+          'Less manual work for your team',
           'Secure, scalable technology that grows with you',
         ],
       },
@@ -208,19 +232,19 @@ export const serviceCategories: ServiceCategory[] = [
         title: 'SaaS & Dashboards',
         summary: 'SaaS products, dashboards and internal tools that turn data into decisions.',
         description:
-          'Whether you’re launching a SaaS product or need clearer visibility into your business, we design and build platforms and dashboards that are fast, secure and easy to use, turning complex data into clear decisions.',
+          'Whether you’re launching a software product or need clearer visibility into your business, we design and build platforms and dashboards that are fast, secure and easy to use.',
         icon: 'dashboard',
         features: [
-          { title: 'SaaS products', description: 'Subscription software products taken from idea and MVP through to launch and scale.' },
-          { title: 'Admin dashboards', description: 'Powerful back-office panels to manage users, content, orders and operations.' },
-          { title: 'Business dashboards', description: 'Live views of the metrics that matter, all in one place for your team.' },
-          { title: 'Analytics dashboards', description: 'Clear charts and reports that make trends and insights easy to act on.' },
+          { title: 'SaaS products', description: 'Subscription software taken from idea and MVP through to launch.' },
+          { title: 'Admin dashboards', description: 'Back-office panels to manage users, content, orders and operations.' },
+          { title: 'Business dashboards', description: 'Live views of the metrics that matter, in one place.' },
+          { title: 'Analytics dashboards', description: 'Clear charts and reports that make trends easy to act on.' },
           { title: 'Custom internal tools', description: 'Purpose-built tools that replace spreadsheets and manual processes.' },
         ],
         outcomes: [
-          'One reliable source of truth for your data',
+          'One reliable place for your data',
           'Faster, better-informed decisions',
-          'Hours saved every week on manual reporting',
+          'Less time spent on manual reporting',
         ],
       },
       {
@@ -228,17 +252,17 @@ export const serviceCategories: ServiceCategory[] = [
         title: 'Software Development',
         summary: 'Custom software, automation and integrations that remove bottlenecks.',
         description:
-          'Off-the-shelf software rarely fits perfectly. We build custom software, automations and integrations tailored to how your business actually works, so your team spends less time on repetitive tasks and more on growth.',
+          'We build custom software, automations and integrations around how your business actually works, so your team spends less time on repetitive tasks and more on growth.',
         icon: 'cpu',
         features: [
-          { title: 'Custom software', description: 'Software designed and built around your specific processes and goals.' },
+          { title: 'Custom software', description: 'Software designed around your specific processes and goals.' },
           { title: 'Business automation', description: 'Automating repetitive tasks and workflows to save time and reduce errors.' },
-          { title: 'API integrations', description: 'Connecting your tools and platforms so data flows automatically between them.' },
+          { title: 'API integrations', description: 'Connecting your tools so data flows automatically between them.' },
           { title: 'Internal systems', description: 'Reliable internal platforms for operations, inventory, HR, finance and more.' },
-          { title: 'Tailored software solutions', description: 'Flexible solutions that adapt as your business and requirements evolve.' },
+          { title: 'Tailored software solutions', description: 'Flexible solutions that adapt as your requirements evolve.' },
         ],
         outcomes: [
-          'Less manual work and fewer errors',
+          'Fewer manual steps and errors',
           'Systems that fit how your team works',
           'Technology that scales with your business',
         ],
@@ -256,11 +280,18 @@ export const allServices = serviceCategories.flatMap((category) =>
 export const servicesPageCopy = {
   cardLinkLabel: 'Learn more',
   categoryNavLabel: 'Service categories',
+  orbit: {
+    hint: 'Hover or select a service to see what’s included.',
+    servicesLabel: 'Services in',
+    includedLabel: 'What’s included',
+    exploreLabel: 'Explore',
+    hubLabel: 'Digital X services',
+  },
   detail: {
     /** Appended to each service summary for the meta description */
-    metaSuffix: 'Get a free consultation with Digital X.',
-    primaryCtaLabel: 'Get a Free Consultation',
-    primaryCtaHref: '/contact',
+    metaSuffix: 'Book a free strategy call with Digital X.',
+    primaryCtaLabel: 'Book a Free Strategy Call',
+    primaryCtaHref: '/book',
     secondaryCtaLabel: 'All services',
     overviewEyebrow: 'Overview',
     outcomesTitle: 'What you can expect',

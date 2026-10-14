@@ -8,7 +8,7 @@
   data-theme-toggle
   aria-label="Switch to light theme"
   title="Switch to light theme"
-  class="inline-flex size-10 items-center justify-center rounded-full border border-border bg-surface/60 text-fg backdrop-blur transition hover:border-primary/60 hover:bg-surface"
+  class="inline-flex size-10 items-center justify-center rounded-full border border-border bg-surface/60 text-fg backdrop-blur transition hover:border-highlight/70 hover:bg-surface"
 >
   <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
     <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
@@ -20,7 +20,7 @@
 </button>
 
 <script>
-  import { THEME_STORAGE_KEY, type Theme } from '@/lib/theme';
+  import { THEME_STORAGE_KEY, syncThemeColor, type Theme } from '@/lib/theme';
 
   const root = document.documentElement;
   const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
@@ -42,6 +42,7 @@
       // Storage unavailable (private mode): the theme still switches for this visit.
     }
     syncLabel();
+    syncThemeColor();
   });
 
   syncLabel();

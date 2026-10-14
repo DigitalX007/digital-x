@@ -1,13 +1,9 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
-import ServiceCategoryNav from '@/components/sections/ServiceCategoryNav.astro';
-import ServiceCard from '@/components/sections/ServiceCard.astro';
+import ServicesExplorer from '@/components/sections/ServicesExplorer.astro';
 import CtaBanner from '@/components/sections/CtaBanner.astro';
-import Container from '@/components/ui/Container.astro';
-import Icon from '@/components/ui/Icon.astro';
 import { pages } from '@/data/pages';
-import { serviceCategories } from '@/data/services';
 import { breadcrumbSchema } from '@/lib/seo';
 
 const page = pages.services;
@@ -19,44 +15,6 @@ const crumbs = [
 
 <PageLayout title={page.title} description={page.description} jsonLd={breadcrumbSchema(crumbs, Astro.site)}>
   <PageHeader eyebrow={page.eyebrow} title={page.heading} description={page.intro} />
-  <ServiceCategoryNav />
-
-  {
-    serviceCategories.map((category, i) => (
-      <section
-        id={category.id}
-        aria-labelledby={`${category.id}-title`}
-        class:list={['scroll-mt-36 py-16 sm:py-24', i % 2 === 1 && 'bg-surface-2/50']}
-      >
-        <Container>
-          <header data-reveal class="mb-10 grid gap-6 sm:mb-14 lg:grid-cols-[auto_1fr] lg:items-start lg:gap-10">
-            <div class="bg-action-gradient shadow-glow inline-flex size-14 items-center justify-center rounded-2xl text-white">
-              <Icon name={category.icon} class="size-7" />
-            </div>
-            <div class="max-w-3xl">
-              <h2 id={`${category.id}-title`} class="text-3xl font-semibold sm:text-4xl">
-                {category.title}
-              </h2>
-              <p class="mt-2 text-lg font-medium text-primary dark:text-cyan-brand">{category.tagline}</p>
-              <p class="mt-4 text-lg text-muted">{category.description}</p>
-            </div>
-          </header>
-
-          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {category.services.map((service, j) => (
-              // Anchor target (/services#slug) sits on a wrapper that is never transformed,
-              // so the reveal animation can't shift where the browser scrolls to.
-              <div id={service.slug} class="scroll-mt-36">
-                <div data-reveal class="h-full" style={`--reveal-delay: ${(j % 3) * 100}ms`}>
-                  <ServiceCard service={service} />
-                </div>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-    ))
-  }
-
+  <ServicesExplorer />
   <CtaBanner />
 </PageLayout>

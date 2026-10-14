@@ -4,108 +4,147 @@ import Button from '@/components/ui/Button.astro';
 import GradientText from '@/components/ui/GradientText.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { hero } from '@/data/home';
+
+// Headline: each sentence of `before` gets its own line on large screens; the last one
+// runs into the highlighted word ("Real growth.").
+const sentences = hero.heading.before.split(/(?<=[.!?])\s+/);
+const leading = sentences.slice(0, -1);
+const lastSentence = sentences.at(-1) ?? '';
 ---
 
-<section class="relative isolate overflow-hidden">
-  <!-- Decorative background: masked grid + slowly drifting gradient orbs (transform-only, GPU friendly) -->
+<section class="hero relative isolate overflow-hidden" data-hero>
+  <!-- Decorative background. Layers move at different depths with the mouse and on scroll. -->
   <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-    <div class="hero-grid absolute inset-0"></div>
-    <div class="orb orb-cyan"></div>
-    <div class="orb orb-blue"></div>
-    <div class="orb orb-violet"></div>
+    <div class="hero-layer" style="--depth: 0.3"><div class="hero-grid absolute inset-0"></div></div>
+    <div class="hero-layer" style="--depth: 1">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="hero-noise absolute inset-0"></div>
+    <div class="hero-fade absolute inset-x-0 bottom-0 h-40"></div>
   </div>
 
-  <Container class="flex flex-col items-center py-24 text-center sm:py-32 lg:py-40">
-    <p
-      class="animate-fade-up inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-4 py-1.5 text-xs font-medium text-muted backdrop-blur sm:text-sm"
-    >
-      <span class="bg-brand-gradient size-2 rounded-full" aria-hidden="true"></span>
-      {hero.eyebrow}
-    </p>
+  <Container class="flex flex-col items-center pt-20 pb-24 text-center sm:pt-28 sm:pb-32 lg:pt-36 lg:pb-36">
+    <div class="flex flex-col items-center">
+      <p
+        class="animate-fade-up inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-4 py-1.5 text-xs font-medium text-muted backdrop-blur sm:text-sm"
+      >
+        <span class="relative flex size-2" aria-hidden="true">
+          <span class="bg-brand-gradient absolute inset-0 animate-ping rounded-full opacity-60"></span>
+          <span class="bg-brand-gradient relative size-2 rounded-full"></span>
+        </span>
+        {hero.eyebrow}
+      </p>
 
-    <h1
-      class="animate-fade-up mt-6 max-w-4xl text-4xl leading-[1.08] font-bold text-balance sm:text-6xl lg:text-7xl"
-      style="animation-delay: 80ms"
-    >
-      {hero.heading.before} <GradientText>{hero.heading.highlight}</GradientText>{hero.heading.after}
-    </h1>
+      <h1 class="animate-fade-up mt-6 text-5xl sm:text-6xl lg:text-7xl" style="animation-delay: 80ms">
+        {leading.map((line) => <span class="lg:block">{line} </span>)}
+        <span class="lg:block">
+          {lastSentence}{' '}<GradientText class="animate-gradient">{hero.heading.highlight}</GradientText>{hero.heading.after}
+        </span>
+      </h1>
 
-    <p class="animate-fade-up mt-6 max-w-2xl text-lg text-pretty text-muted sm:text-xl" style="animation-delay: 160ms">
-      {hero.subtext}
-    </p>
+      <p
+        class="animate-fade-up mx-auto mt-6 max-w-2xl text-lg text-muted sm:text-xl"
+        style="animation-delay: 160ms"
+      >
+        {hero.subtext}
+      </p>
 
-    <div class="animate-fade-up mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row" style="animation-delay: 240ms">
-      <Button href={hero.primaryCta.href} size="lg">
-        {hero.primaryCta.label}
-        <Icon name="arrowRight" class="size-4" />
-      </Button>
-      <Button href={hero.secondaryCta.href} variant="secondary" size="lg">{hero.secondaryCta.label}</Button>
+      <div
+        class="animate-fade-up mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:justify-center"
+        style="animation-delay: 240ms"
+      >
+        <Button href={hero.primaryCta.href} size="lg">
+          {hero.primaryCta.label}
+          <Icon name="arrowRight" class="size-4" />
+        </Button>
+        <Button href={hero.secondaryCta.href} variant="secondary" size="lg">{hero.secondaryCta.label}</Button>
+      </div>
     </div>
+
   </Container>
 </section>
 
 <style>
+  /* ---------- Background ---------- */
+  .hero {
+    --hx: 0;
+    --hy: 0;
+    --hs: 0;
+  }
+  .hero-layer {
+    position: absolute;
+    inset: 0;
+    transform: translate3d(
+      calc(var(--hx) * var(--depth) * 18px),
+      calc(var(--hy) * var(--depth) * 18px + var(--hs) * var(--depth) * 0.25px),
+      0
+    );
+    transition: transform 900ms var(--ease-brand);
+    will-change: transform;
+  }
   .hero-grid {
     background-image:
       linear-gradient(to right, color-mix(in srgb, var(--fg) 7%, transparent) 1px, transparent 1px),
       linear-gradient(to bottom, color-mix(in srgb, var(--fg) 7%, transparent) 1px, transparent 1px);
     background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+    /* alpha mask only (fades the grid out); the color is not visible */
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 10%, black 35%, transparent 100%);
   }
-
+  .hero-noise {
+    /* Fine grain from an SVG turbulence filter (grayscale, no color) */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+  }
+  .hero-fade {
+    background: linear-gradient(to bottom, transparent, var(--bg));
+  }
   .orb {
     position: absolute;
     border-radius: 9999px;
     filter: blur(90px);
-    opacity: 0.45;
+    opacity: var(--orb-opacity);
     will-change: transform;
-    animation: drift 18s ease-in-out infinite alternate;
+    animation: drift 18s var(--ease-in-out-brand) infinite alternate;
   }
-
-  :global(:root:not(.dark)) .orb {
-    opacity: 0.22;
-  }
-
-  .orb-cyan {
+  .orb-1 {
     top: -10rem;
-    left: 8%;
-    width: 28rem;
-    height: 28rem;
-    background: var(--color-cyan-brand);
-  }
-
-  .orb-blue {
-    top: -4rem;
-    left: 38%;
+    left: -4%;
     width: 30rem;
     height: 30rem;
-    background: var(--color-blue-brand);
+    background: var(--orb-1);
+  }
+  .orb-2 {
+    top: 6rem;
+    left: 34%;
+    width: 26rem;
+    height: 26rem;
+    background: var(--orb-2);
     animation-duration: 22s;
     animation-delay: -6s;
   }
-
-  .orb-violet {
-    top: -8rem;
-    right: 4%;
-    width: 26rem;
-    height: 26rem;
-    background: var(--color-violet-brand);
+  .orb-3 {
+    top: -6rem;
+    right: -6%;
+    width: 32rem;
+    height: 32rem;
+    background: var(--orb-3);
     animation-duration: 20s;
     animation-delay: -12s;
   }
-
   @keyframes drift {
     0% {
       transform: translate3d(0, 0, 0) scale(1);
     }
     50% {
-      transform: translate3d(6%, 8%, 0) scale(1.08);
+      transform: translate3d(7%, 9%, 0) scale(1.1);
     }
     100% {
-      transform: translate3d(-6%, 4%, 0) scale(0.95);
+      transform: translate3d(-6%, 4%, 0) scale(0.94);
     }
   }
-
   @media (max-width: 640px) {
     .orb {
       filter: blur(70px);
@@ -113,4 +152,36 @@ import { hero } from '@/data/home';
       height: 18rem;
     }
   }
+
 </style>
+
+<script>
+  // Light parallax: background layers follow the mouse and drift on scroll.
+  // Desktop pointer + motion allowed only; one rAF per frame, transforms only.
+  const heroEl = document.querySelector<HTMLElement>('[data-hero]');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (heroEl && !calm) {
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    let frame = 0;
+    let hx = 0;
+    let hy = 0;
+    const apply = () => {
+      frame = 0;
+      heroEl.style.setProperty('--hx', hx.toFixed(3));
+      heroEl.style.setProperty('--hy', hy.toFixed(3));
+      heroEl.style.setProperty('--hs', Math.min(window.scrollY, 800).toFixed(0));
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(apply);
+    };
+    if (fine) {
+      heroEl.addEventListener('pointermove', (e) => {
+        hx = (e.clientX / window.innerWidth - 0.5) * 2;
+        hy = (e.clientY / window.innerHeight - 0.5) * 2;
+        schedule();
+      });
+    }
+    window.addEventListener('scroll', () => window.scrollY < 1000 && schedule(), { passive: true });
+  }
+</script>

@@ -1,11 +1,8 @@
 ---
-import '@fontsource-variable/inter';
-import '@fontsource-variable/space-grotesk';
-// Same files the @font-face rules above resolve to, so the preload is reused (not downloaded twice).
-import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import groteskLatin from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import { fonts } from '@/styles/fonts';
 import '@/styles/global.css';
 import SEO from '@/components/layout/SEO.astro';
+import Cursor from '@/components/layout/Cursor.astro';
 import { site } from '@/data/site';
 import { THEME_STORAGE_KEY, DEFAULT_THEME } from '@/lib/theme';
 
@@ -19,11 +16,12 @@ const seo = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={groteskLatin} as="font" type="font/woff2" crossorigin />
+    {fonts.preload.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <style is:inline set:html={`:root{--font-heading:${fonts.heading};--font-body:${fonts.body}}`}></style>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
-    <meta name="theme-color" content="#050816" />
+    <!-- Filled from the theme's --bg token (see the script below and ThemeToggle). -->
+    <meta name="theme-color" content="" />
     <SEO {...seo} />
 
     <!-- Runs before first paint so the saved theme is applied without a flash. -->
@@ -45,8 +43,11 @@ const seo = Astro.props;
       Skip to content
     </a>
     <slot />
+    <Cursor />
     <script>
       import '@/scripts/reveal';
+      import { syncThemeColor } from '@/lib/theme';
+      syncThemeColor();
     </script>
   </body>
 </html>

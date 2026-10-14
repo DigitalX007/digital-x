@@ -1,0 +1,176 @@
+/* ==========================================================================
+   THEME — the single source of truth for colors, type and motion.
+
+   HOW TO RETHEME (e.g. when the final logo colors arrive):
+   1. Change the five brand colors in "1. Brand palette" below (--brand-1 … --brand-5)
+      and the dark ink color (--brand-ink). Everything else derives from these.
+   2. Check "2. Light theme" and "3. Dark theme": backgrounds, text, borders,
+      gradients and glows for each mode. Tweak only if the new palette needs it.
+   3. Fonts: change the families in src/styles/fonts.ts (one file).
+   No component contains raw color values. Components only use these tokens via
+   Tailwind classes (bg-surface, text-highlight, bg-brand-gradient, …) or var(--…).
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   1. Brand palette (same in both themes)
+   --------------------------------------------------------------------------- */
+:root {
+  --brand-1: #00e5ff; /* electric cyan */
+  --brand-2: #0a6cff; /* blue */
+  --brand-3: #0433d6; /* deep blue */
+  --brand-4: #7b2cf5; /* violet */
+  --brand-5: #d14bf7; /* magenta */
+  --brand-ink: #060b24; /* darkest navy, used for text on light buttons */
+  --whatsapp: #14a44d; /* WhatsApp green, darkened so the white icon meets 3:1 */
+  --on-accent: #ffffff; /* text/icons placed on brand gradients */
+  --scrim: #000000; /* base for drop shadows */
+}
+
+/* ---------------------------------------------------------------------------
+   2. Light theme
+   --------------------------------------------------------------------------- */
+:root {
+  --bg: #f7f8fc;
+  --surface: #ffffff;
+  --surface-2: #eef1fa;
+  --border: #dde2f0;
+  --fg: #0b1030;
+  --muted: #4b5375;
+  --primary: #0a55e0; /* darker blue for AA contrast on white */
+  --primary-fg: var(--on-accent);
+  --accent: #6a1fe0;
+  --highlight: var(--primary); /* eyebrows, icons, small accents */
+  --ring: #0a55e0;
+  --danger: #c81e1e;
+  --success: #0f7a3d;
+
+  /* Gradient stops: deeper in light mode so gradient text stays readable */
+  --grad-from: #0086c9;
+  --grad-via: #0a55e0;
+  --grad-to: var(--brand-4);
+
+  /* Buttons and banners with white text: stays >= 4.5:1 in both themes */
+  --action-from: var(--brand-3);
+  --action-via: var(--brand-2);
+  --action-to: var(--brand-4);
+
+  --orb-1: var(--brand-1);
+  --orb-2: var(--brand-2);
+  --orb-3: var(--brand-4);
+  --orb-opacity: 0.22;
+
+  --glow: 0 10px 40px -12px color-mix(in srgb, var(--primary) 35%, transparent);
+  --glow-strong: 0 18px 60px -12px color-mix(in srgb, var(--primary) 45%, transparent);
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------------
+   3. Dark theme (default)
+   --------------------------------------------------------------------------- */
+.dark {
+  --bg: #050816;
+  --surface: #0b1130;
+  --surface-2: #111a45;
+  --border: #1d2757;
+  --fg: #eef1ff;
+  --muted: #a3acd6;
+  --primary: var(--brand-2);
+  --accent: #a56bff;
+  --highlight: var(--brand-1);
+  --ring: var(--brand-1);
+  --danger: #ff7a7a;
+  --success: #4ade80;
+
+  --grad-from: var(--brand-1);
+  --grad-via: var(--brand-2);
+  --grad-to: #b14ef7;
+
+  --orb-opacity: 0.45;
+
+  --glow: 0 10px 50px -10px color-mix(in srgb, var(--brand-1) 35%, transparent);
+  --glow-strong: 0 18px 70px -10px color-mix(in srgb, var(--brand-1) 45%, transparent);
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------------------
+   4. Tailwind tokens (exposes the variables above as utility classes)
+   --------------------------------------------------------------------------- */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-highlight: var(--highlight);
+  --color-ring: var(--ring);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+
+  --color-brand-1: var(--brand-1);
+  --color-brand-2: var(--brand-2);
+  --color-brand-3: var(--brand-3);
+  --color-brand-4: var(--brand-4);
+  --color-brand-5: var(--brand-5);
+  --color-ink: var(--brand-ink);
+  --color-whatsapp: var(--whatsapp);
+  --color-on-accent: var(--on-accent);
+  --color-scrim: var(--scrim);
+
+  /* Font families come from src/styles/fonts.ts (injected as --font-heading / --font-body) */
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------------------------------------------------------------------------
+   5. Type scale: fluid sizes (mobile → desktop) with matching line height and
+   tracking. Overrides Tailwind's text-* steps, so every heading scales smoothly.
+   --------------------------------------------------------------------------- */
+@theme {
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1rem;
+  --text-base--line-height: 1.65;
+  --text-lg: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-lg--line-height: 1.6;
+  --text-xl: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-xl--line-height: 1.45;
+  --text-2xl: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem);
+  --text-2xl--line-height: 1.3;
+  --text-2xl--letter-spacing: -0.01em;
+  --text-3xl: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem);
+  --text-3xl--line-height: 1.2;
+  --text-3xl--letter-spacing: -0.015em;
+  --text-4xl: clamp(1.9rem, 1.45rem + 1.9vw, 2.6rem);
+  --text-4xl--line-height: 1.15;
+  --text-4xl--letter-spacing: -0.02em;
+  --text-5xl: clamp(2.2rem, 1.6rem + 2.7vw, 3.35rem);
+  --text-5xl--line-height: 1.08;
+  --text-5xl--letter-spacing: -0.025em;
+  --text-6xl: clamp(2.5rem, 1.7rem + 3.7vw, 4rem);
+  --text-6xl--line-height: 1.05;
+  --text-6xl--letter-spacing: -0.03em;
+  --text-7xl: clamp(2.8rem, 1.8rem + 4.6vw, 4.75rem);
+  --text-7xl--line-height: 1.02;
+  --text-7xl--letter-spacing: -0.035em;
+
+  /* ------------------------------------------------------------------------
+     6. Motion: one set of durations and easings used everywhere
+     ------------------------------------------------------------------------ */
+  --ease-brand: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out-brand: cubic-bezier(0.65, 0, 0.35, 1);
+  --default-transition-duration: 250ms;
+  --default-transition-timing-function: var(--ease-brand);
+}
+
+:root {
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 700ms;
+  --stagger: 80ms;
+}

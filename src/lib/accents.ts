@@ -1,8 +1,8 @@
 /** Placeholder-artwork gradients, keyed by name so Markdown frontmatter stays simple. */
 export const accents = {
-  cyan: ['var(--color-cyan-brand)', 'var(--color-blue-deep)'],
-  blue: ['var(--color-blue-brand)', 'var(--color-violet-brand)'],
-  violet: ['var(--color-violet-brand)', 'var(--color-magenta-brand)'],
+  cyan: ['var(--brand-1)', 'var(--brand-3)'],
+  blue: ['var(--brand-2)', 'var(--brand-4)'],
+  violet: ['var(--brand-4)', 'var(--brand-5)'],
 } as const;
 
 export type Accent = keyof typeof accents;

@@ -27,19 +27,21 @@ const {
 } = Astro.props;
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition duration-200 ' +
+  'btn inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap ' +
+  // Micro-interactions: press-in on click, trailing icon nudges right on hover.
+  'active:scale-[0.97] [&>svg:last-child]:transition-transform hover:[&>svg:last-child]:translate-x-0.5 ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ' +
   'disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50';
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-action-gradient text-white shadow-glow hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0',
+    'bg-action-gradient gradient-shift text-on-accent shadow-glow hover:-translate-y-0.5 hover:shadow-glow-strong active:translate-y-0',
   secondary:
-    'border border-border bg-surface/60 text-fg backdrop-blur hover:-translate-y-0.5 hover:border-primary/60 hover:bg-surface active:translate-y-0',
-  ghost: 'text-fg hover:bg-surface-2',
+    'transition border border-border bg-surface/60 text-fg backdrop-blur hover:-translate-y-0.5 hover:border-highlight/70 hover:bg-surface hover:text-highlight active:translate-y-0',
+  ghost: 'transition text-fg hover:bg-surface-2 hover:text-highlight',
   // For use on gradient / dark-colored surfaces
-  light: 'bg-white text-navy shadow-lg shadow-black/20 hover:-translate-y-0.5 hover:bg-white/90 active:translate-y-0',
-  'outline-light': 'border border-white/50 text-white hover:-translate-y-0.5 hover:bg-white/10 active:translate-y-0',
+  light: 'transition bg-on-accent text-ink shadow-lg shadow-scrim/20 hover:-translate-y-0.5 hover:bg-on-accent/90 active:translate-y-0',
+  'outline-light': 'transition border border-on-accent/50 text-on-accent hover:-translate-y-0.5 hover:bg-on-accent/10 active:translate-y-0',
 };
 
 const sizes: Record<Size, string> = {

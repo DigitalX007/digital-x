@@ -233,7 +233,7 @@ export default function ContactForm({ siteKey, copy, countries, serviceGroups, b
   if (status === 'success') {
     return (
       <div role="status" className="animate-fade-in flex flex-col items-center py-10 text-center">
-        <span className="bg-action-gradient shadow-glow inline-flex size-16 items-center justify-center rounded-full text-white">
+        <span className="bg-action-gradient shadow-glow inline-flex size-16 items-center justify-center rounded-full text-on-accent">
           <svg className="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M20 6 9 17l-5-5" />
           </svg>
@@ -248,7 +248,7 @@ export default function ContactForm({ siteKey, copy, countries, serviceGroups, b
             setStatus('idle');
             setTurnstileWanted(true);
           }}
-          className="mt-8 inline-flex h-11 items-center rounded-full border border-border bg-surface/60 px-6 text-sm font-medium text-fg transition hover:border-primary/60"
+          className="mt-8 inline-flex h-11 items-center rounded-full border border-border bg-surface/60 px-6 text-sm font-medium text-fg transition hover:border-highlight/70"
         >
           {copy.success.again}
         </button>
@@ -278,11 +278,11 @@ export default function ContactForm({ siteKey, copy, countries, serviceGroups, b
           <p className="font-medium">{formError}</p>
           {formError !== copy.errorSummary && (
             <p className="mt-1 text-muted">
-              <a href={`mailto:${fallback.email}`} className="underline underline-offset-2 hover:text-fg">
+              <a href={`mailto:${fallback.email}`} className="underline underline-offset-2 hover:text-highlight">
                 {fallback.email}
               </a>
               {' · '}
-              <a href={fallback.whatsappUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-fg">
+              <a href={fallback.whatsappUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-highlight">
                 WhatsApp
               </a>
             </p>
@@ -384,14 +384,14 @@ export default function ContactForm({ siteKey, copy, countries, serviceGroups, b
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted">
           {copy.privacy}{' '}
-          <a href={copy.privacyLink.href} className="underline underline-offset-2 hover:text-fg">
+          <a href={copy.privacyLink.href} className="underline underline-offset-2 hover:text-highlight">
             {copy.privacyLink.label}
           </a>
         </p>
         <button
           type="submit"
           disabled={submitting}
-          className="bg-action-gradient shadow-glow inline-flex h-13 shrink-0 items-center justify-center gap-2 rounded-full px-8 font-medium text-white transition hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-wait disabled:opacity-70 disabled:hover:translate-y-0"
+          className="btn bg-action-gradient gradient-shift shadow-glow inline-flex h-13 shrink-0 items-center justify-center gap-2 rounded-full px-8 font-medium text-on-accent hover:-translate-y-0.5 hover:shadow-glow-strong active:scale-[0.97] disabled:cursor-wait disabled:opacity-70 disabled:hover:translate-y-0"
         >
           {submitting && (
             <svg className="size-5 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">

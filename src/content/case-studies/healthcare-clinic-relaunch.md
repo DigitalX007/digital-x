@@ -4,7 +4,7 @@ title: Relaunching a multi-location healthcare clinic online
 client: Private healthcare clinic group
 industry: Healthcare
 category: technology
-services: [web-development, seo, content-creative]
+services: [web-development, seo, content-design]
 summary: A fast, accessible new website and local SEO program that made it easier for patients to find the clinic and book appointments.
 duration: 3 months
 results:

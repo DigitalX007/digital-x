@@ -13,7 +13,7 @@ const { projects } = Astro.props;
 const categories = serviceCategories.filter((c) => projects.some((p) => p.data.category === c.id));
 const countLabel = (n: number) => `${n} ${n === 1 ? portfolioCopy.countSingular : portfolioCopy.countPlural}`;
 const chip =
-  'h-10 rounded-full border px-5 text-sm font-medium transition border-border bg-surface/60 text-muted hover:border-primary/60 hover:text-fg aria-pressed:border-transparent aria-pressed:bg-action-gradient aria-pressed:text-white';
+  'h-10 rounded-full border px-5 text-sm font-medium transition border-border bg-surface/60 text-muted hover:border-highlight/70 hover:text-highlight aria-pressed:border-transparent aria-pressed:bg-action-gradient aria-pressed:text-on-accent';
 ---
 
 <div data-portfolio-filter>

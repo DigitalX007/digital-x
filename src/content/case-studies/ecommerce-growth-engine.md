@@ -4,7 +4,7 @@ title: Rebuilding the growth engine for a fashion e-commerce brand
 client: Direct-to-consumer fashion brand
 industry: Retail & E-commerce
 category: marketing
-services: [performance-marketing, content-creative, seo]
+services: [performance-marketing, content-design, seo]
 summary: A full-funnel paid media and creative testing program that turned an unprofitable ad account into the brand's most reliable growth channel.
 duration: 6 months
 results:

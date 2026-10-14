@@ -27,7 +27,7 @@ export const pages = {
   services: {
     title: 'Services',
     description:
-      'Marketing & Growth and Technology & Development services: performance marketing, SEO, social, content, PR, web, app, SaaS and software development.',
+      'Performance marketing, SEO, AI search visibility, social media, content & design, PR, and web, app, SaaS and software development from Digital X.',
     eyebrow: 'Services',
     heading: 'Our Services',
     intro:
@@ -69,6 +69,13 @@ export const pages = {
     eyebrow: 'Contact',
     heading: 'Let’s Talk',
     intro: 'Tell us about your project and get a free consultation.',
+  },
+  book: {
+    title: 'Book a Free Strategy Call',
+    description: 'Book a free 30-minute strategy call with Digital X on Google Meet. Pick a time that suits you and tell us about your goals.',
+    eyebrow: 'Free strategy call',
+    heading: 'Book a free strategy call',
+    intro: 'Pick a time that suits you. In 30 minutes on Google Meet we’ll talk through your goals and suggest practical next steps, with no obligation.',
   },
   notFound: {
     title: 'Page Not Found',

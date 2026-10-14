@@ -6,13 +6,14 @@ import Button from '@/components/ui/Button.astro';
 import Card from '@/components/ui/Card.astro';
 import GradientText from '@/components/ui/GradientText.astro';
 
+// Values live in src/styles/theme.css; this page only reads the tokens.
 const swatches = [
-  { name: 'Cyan', token: 'cyan-brand', hex: '#00E5FF' },
-  { name: 'Blue', token: 'blue-brand', hex: '#0A6CFF' },
-  { name: 'Deep blue', token: 'blue-deep', hex: '#0433D6' },
-  { name: 'Violet', token: 'violet-brand', hex: '#7B2CF5' },
-  { name: 'Magenta', token: 'magenta-brand', hex: '#D14BF7' },
-  { name: 'Navy', token: 'navy', hex: '#060B24' },
+  { name: 'Brand 1', token: 'brand-1' },
+  { name: 'Brand 2', token: 'brand-2' },
+  { name: 'Brand 3', token: 'brand-3' },
+  { name: 'Brand 4', token: 'brand-4' },
+  { name: 'Brand 5', token: 'brand-5' },
+  { name: 'Ink', token: 'brand-ink' },
 ];
 
 const semantic = ['bg', 'surface', 'surface-2', 'border', 'fg', 'muted', 'primary', 'accent'];
@@ -40,10 +41,9 @@ const semantic = ['bg', 'surface', 'surface-2', 'border', 'fg', 'muted', 'primar
         {
           swatches.map((s) => (
             <div class="overflow-hidden rounded-xl border border-border bg-surface">
-              <div class="h-20" style={`background:${s.hex}`} />
+              <div class="h-20" style={`background:var(--${s.token})`} />
               <div class="p-3 text-sm">
                 <p class="font-medium">{s.name}</p>
-                <p class="text-muted">{s.hex}</p>
                 <code class="text-xs text-muted">{s.token}</code>
               </div>
             </div>

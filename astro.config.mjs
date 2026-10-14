@@ -10,6 +10,10 @@ export default defineConfig({
   // URLs have no trailing slash (/contact). Output contact.html instead of contact/index.html
   // so Cloudflare serves /contact directly instead of redirecting to /contact/.
   trailingSlash: 'never',
+  // Old service URL kept working after the rename to Content & Design.
+  redirects: {
+    '/services/content-creative': '/services/content-design',
+  },
   build: { format: 'file' },
   // Pages are prerendered (static) by default. Only routes with `export const prerender = false`
   // (the contact form API) run on demand in the Cloudflare Worker.
@@ -32,5 +36,8 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    // Separate dependency cache for the dev server, so running `astro build`/`astro check`
+    // while it's running can't swap in production React (the "_jsxDEV is not a function" bug).
+    cacheDir: process.argv.includes('dev') ? 'node_modules/.vite-dev' : 'node_modules/.vite',
   },
 });

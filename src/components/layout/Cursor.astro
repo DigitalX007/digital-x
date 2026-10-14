@@ -1,0 +1,79 @@
+---
+// Cursor accent: a small dot that follows the pointer exactly, and a thin ring that glides
+// after it and grows over clickable elements. The native cursor stays visible.
+// Desktop with a fine pointer only; off for touch and for prefers-reduced-motion.
+// Styles live in src/styles/global.css (".cursor").
+---
+
+<div class="cursor" aria-hidden="true" data-cursor-root>
+  <div class="cursor-ring" data-cursor-ring></div>
+  <div class="cursor-dot" data-cursor-dot></div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-cursor-root]');
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (root && fine.matches && !calm.matches) {
+    const dot = root.querySelector<HTMLElement>('[data-cursor-dot]')!;
+    const ring = root.querySelector<HTMLElement>('[data-cursor-ring]')!;
+
+    const HIDE_OVER = 'input, textarea, select, [contenteditable="true"], iframe';
+    const INTERACTIVE = 'a[href], button, [role="button"], [role="tab"], label, summary, select, [data-cursor]';
+    // Time constant of the ring's glide (ms). Time-based, so it feels the same at 60 Hz and 120 Hz.
+    const FOLLOW_MS = 75;
+
+    let x = -100;
+    let y = -100;
+    let rx = x;
+    let ry = y;
+    let last = 0;
+    let frame = 0;
+
+    function tick(now: number) {
+      const dt = last ? Math.min(now - last, 64) : 16;
+      last = now;
+      const k = 1 - Math.exp(-dt / FOLLOW_MS);
+      rx += (x - rx) * k;
+      ry += (y - ry) * k;
+      dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+      if (Math.abs(x - rx) + Math.abs(y - ry) > 0.2) frame = requestAnimationFrame(tick);
+      else {
+        frame = 0;
+        last = 0;
+      }
+    }
+
+    window.addEventListener(
+      'pointermove',
+      (event) => {
+        if (event.pointerType !== 'mouse') return;
+        x = event.clientX;
+        y = event.clientY;
+        if (!root.classList.contains('is-active') && !root.dataset.seen) {
+          // First movement: start the ring on the pointer instead of flying in from a corner.
+          rx = x;
+          ry = y;
+          root.dataset.seen = '1';
+        }
+        if (!frame) frame = requestAnimationFrame(tick);
+      },
+      { passive: true },
+    );
+
+    document.addEventListener('pointerover', (event) => {
+      const el = event.target instanceof Element ? event.target : null;
+      // Over text fields and embedded frames only the native cursor shows.
+      root.classList.toggle('is-active', !el?.closest(HIDE_OVER));
+      root.classList.toggle('is-hover', Boolean(el?.closest(INTERACTIVE)));
+    });
+    document.addEventListener('pointerdown', () => root.classList.add('is-down'));
+    document.addEventListener('pointerup', () => root.classList.remove('is-down'));
+    document.documentElement.addEventListener('mouseleave', () => root.classList.remove('is-active'));
+    window.addEventListener('blur', () => root.classList.remove('is-active'));
+
+    calm.addEventListener('change', () => calm.matches && root.remove());
+  }
+</script>

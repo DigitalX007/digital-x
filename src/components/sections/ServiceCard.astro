@@ -22,7 +22,7 @@ const href = `/services/${service.slug}`;
     className,
   )}
 >
-  <div class="inline-flex size-12 items-center justify-center rounded-xl border border-border bg-surface-2 text-primary transition group-hover:border-transparent group-hover:bg-action-gradient group-hover:text-white dark:text-cyan-brand dark:group-hover:text-white">
+  <div class="inline-flex size-12 items-center justify-center rounded-xl border border-border bg-surface-2 text-highlight transition group-hover:border-transparent group-hover:bg-action-gradient group-hover:text-on-accent dark:group-hover:text-on-accent">
     <Icon name={service.icon} class="size-6" />
   </div>
 
@@ -37,7 +37,7 @@ const href = `/services/${service.slug}`;
       <ul class="mt-6 space-y-2.5 border-t border-border pt-6">
         {service.features.map((feature) => (
           <li class="flex items-start gap-3 text-sm text-muted">
-            <Icon name="check" class="mt-0.5 size-4 shrink-0 text-primary dark:text-cyan-brand" />
+            <Icon name="check" class="mt-0.5 size-4 shrink-0 text-highlight" />
             <span>{feature.title}</span>
           </li>
         ))}

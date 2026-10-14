@@ -14,7 +14,7 @@ export const mainNav: NavLink[] = [
   { label: 'Contact', href: '/contact' },
 ];
 
-export const headerCta: NavLink = { label: 'Get a Free Consultation', href: '/contact' };
+export const headerCta: NavLink = { label: 'Get a Free Consultation', href: '/book' };
 
 export const footer = {
   companyHeading: 'Company',

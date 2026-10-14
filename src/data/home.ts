@@ -10,22 +10,27 @@ export interface SectionCopy {
 export const hero = {
   eyebrow: 'Marketing & Growth · Technology & Development',
   heading: {
-    before: 'Growth marketing and technology that',
-    highlight: 'move your business forward',
+    before: 'Smarter marketing. Stronger technology. Real',
+    highlight: 'growth.',
     after: '',
   },
   subtext:
-    'Digital X brings performance marketing, SEO and creative together with custom web, app and software development, so strategy and execution work as one team toward the results you care about.',
-  primaryCta: { label: 'Get a Free Consultation', href: '/contact' } satisfies NavLink,
-  secondaryCta: { label: 'Explore Our Services', href: '/services' } satisfies NavLink,
+    'One team for performance marketing, SEO, creative and custom web, app and software development, focused on results you can measure.',
+  primaryCta: { label: 'Book a Free Strategy Call', href: '/book' } satisfies NavLink,
+  secondaryCta: { label: 'View Our Services', href: '/services' } satisfies NavLink,
 };
 
-export const servicesSection: SectionCopy & { linkLabel: string } = {
-  eyebrow: 'What we do',
-  title: 'Two disciplines. One growth partner.',
+export const servicesSection = {
+  eyebrow: 'Our services',
+  title: { before: 'End-to-End', highlight: 'Digital Solutions' },
   description:
-    'Most brands juggle a marketing agency and a development shop. We bring both together, so campaigns, content and technology are planned and built side by side.',
-  linkLabel: 'Explore',
+    'From marketing and growth to technology and development, we help businesses build, scale and stay ahead in the digital world.',
+  flow: ['Strategy', 'Execution', 'Growth'],
+  cta: { label: 'View All Services', href: '/services' } satisfies NavLink,
+  /** Decorative card next to the visual. Labels only: no figures until real results exist. */
+  growthCard: { title: 'Digital Growth', labels: ['Traffic', 'Leads', 'Revenue'] },
+  /** Floating icon tiles around the logo (icons from src/lib/icons.ts) */
+  tiles: ['megaphone', 'search', 'code', 'palette', 'cloud', 'trendingUp', 'smartphone'] satisfies IconName[],
 };
 
 export interface ProcessStep {
@@ -127,6 +132,6 @@ export const finalCta = {
   title: 'Ready to grow what’s next?',
   description:
     'Tell us where you want to be. We’ll show you how to get there with a free, no-obligation consultation and a clear plan of action.',
-  primary: { label: 'Get a Free Consultation', href: '/contact' } satisfies NavLink,
+  primary: { label: 'Book a Free Strategy Call', href: '/book' } satisfies NavLink,
   secondaryLabel: 'Chat on WhatsApp',
 };

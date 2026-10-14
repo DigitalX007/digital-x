@@ -30,7 +30,7 @@ const { data } = post;
   />
   <div class="flex flex-col p-6 sm:p-8">
     <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
-      {wide && <span class="bg-action-gradient rounded-full px-2.5 py-0.5 font-semibold text-white">{blogCopy.featuredLabel}</span>}
+      {wide && <span class="bg-action-gradient rounded-full px-2.5 py-0.5 font-semibold text-on-accent">{blogCopy.featuredLabel}</span>}
       <span class="font-semibold tracking-[0.14em] uppercase">{data.tags.slice(0, 2).join(' · ')}</span>
     </div>
     <Heading class={cn('mt-3 font-semibold', wide ? 'text-2xl sm:text-3xl' : 'text-xl')}>

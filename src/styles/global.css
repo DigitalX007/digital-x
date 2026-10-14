@@ -1,29 +1,16 @@
 @import 'tailwindcss';
+/* All colors, fonts, type scale and motion tokens live in theme.css. */
+@import './theme.css';
 
 /* Dark mode is driven by a `.dark` class on <html> (set before paint in BaseLayout). */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ------------------------------------------------------------------
-   Brand palette — sampled from the Digital X logo (cyan → blue → violet → magenta).
-   Fixed values; they don't change with the theme.
-   ------------------------------------------------------------------ */
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-
-  --color-cyan-brand: #00e5ff;
-  --color-blue-brand: #0a6cff;
-  --color-blue-deep: #0433d6;
-  --color-navy: #060b24;
-  --color-violet-brand: #7b2cf5;
-  --color-magenta-brand: #d14bf7;
-
-  /* WhatsApp green, slightly darkened so the white icon meets 3:1 contrast */
-  --color-whatsapp: #14a44d;
-
-  --animate-menu-in: menu-in 0.2s ease-out;
-  --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  --animate-fade-in: fade-in 0.4s ease-out both;
+  --animate-menu-in: menu-in var(--dur-base) var(--ease-brand);
+  --animate-fade-up: fade-up var(--dur-slow) var(--ease-brand) both;
+  --animate-fade-in: fade-in 400ms var(--ease-brand) both;
+  --animate-gradient: gradient-pan 14s var(--ease-in-out-brand) infinite alternate;
+  --animate-glow: glow-pulse 9s var(--ease-in-out-brand) infinite alternate;
 
   @keyframes fade-up {
     from {
@@ -55,72 +42,26 @@
       transform: translateY(0);
     }
   }
-}
 
-/* ------------------------------------------------------------------
-   Semantic tokens — components use these (bg-bg, text-fg, border-border…),
-   so switching theme only means swapping the variables below.
-   ------------------------------------------------------------------ */
-@theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-border: var(--border);
-  --color-fg: var(--fg);
-  --color-muted: var(--muted);
-  --color-primary: var(--primary);
-  --color-primary-fg: var(--primary-fg);
-  --color-accent: var(--accent);
-  --color-ring: var(--ring);
-  --color-danger: var(--danger);
-  --color-success: var(--success);
-}
+  @keyframes gradient-pan {
+    from {
+      background-position: 0% 50%;
+    }
+    to {
+      background-position: 100% 50%;
+    }
+  }
 
-/* Light theme */
-:root {
-  --bg: #f7f8fc;
-  --surface: #ffffff;
-  --surface-2: #eef1fa;
-  --border: #dde2f0;
-  --fg: #0b1030;
-  --muted: #4b5375;
-  --primary: #0a55e0; /* darker blue for AA contrast on white */
-  --primary-fg: #ffffff;
-  --accent: #6a1fe0;
-  --ring: #0a55e0;
-  --danger: #c81e1e;
-  --success: #0f7a3d;
-
-  /* Gradient stops — deeper in light mode so gradient text stays readable */
-  --grad-from: #0086c9;
-  --grad-via: #0a55e0;
-  --grad-to: #7b2cf5;
-
-  --glow: 0 10px 40px -12px rgb(10 85 224 / 0.35);
-  color-scheme: light;
-}
-
-/* Dark theme (default) */
-.dark {
-  --bg: #050816;
-  --surface: #0b1130;
-  --surface-2: #111a45;
-  --border: #1d2757;
-  --fg: #eef1ff;
-  --muted: #a3acd6;
-  --primary: #0a6cff;
-  --primary-fg: #ffffff;
-  --accent: #a56bff;
-  --ring: #00e5ff;
-  --danger: #ff7a7a;
-  --success: #4ade80;
-
-  --grad-from: #00e5ff;
-  --grad-via: #0a6cff;
-  --grad-to: #b14ef7;
-
-  --glow: 0 10px 50px -10px rgb(0 229 255 / 0.35);
-  color-scheme: dark;
+  @keyframes glow-pulse {
+    from {
+      opacity: 0.6;
+      transform: translate3d(-4%, 0, 0) scale(1);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(4%, 6%, 0) scale(1.1);
+    }
+  }
 }
 
 /* ------------------------------------------------------------------
@@ -130,14 +71,39 @@
   html {
     @apply bg-bg text-fg font-sans antialiased;
     text-rendering: optimizeLegibility;
+    font-size: 100%;
   }
 
   body {
     @apply min-h-dvh bg-bg;
+    /* Side-entering reveal animations must never cause sideways scrolling.
+       `clip` (unlike `hidden`) keeps position: sticky working. */
+    overflow-x: clip;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
   }
 
-  h1, h2, h3, h4 {
-    @apply font-display tracking-tight text-fg;
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-fg;
+    font-weight: 650;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-weight: 700;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Buttons and nav: slightly tighter tracking, medium weight */
+  button,
+  .btn {
+    letter-spacing: 0.005em;
   }
 
   :focus-visible {
@@ -156,13 +122,43 @@
   background-image: linear-gradient(120deg, var(--grad-from), var(--grad-via) 50%, var(--grad-to));
 }
 
-/* Deeper gradient for surfaces with white text (buttons, banners): white stays >= 4.5:1 across it. */
+/* Deeper gradient for surfaces with white text (buttons, banners): white stays >= 4.5:1 across it.
+   Twice as wide as its box so it can shift on hover or drift with animate-gradient. */
 @utility bg-action-gradient {
-  background-image: linear-gradient(120deg, var(--color-blue-deep), var(--color-blue-brand) 45%, var(--color-violet-brand));
+  background-image: linear-gradient(
+    120deg,
+    var(--action-from),
+    var(--action-via) 35%,
+    var(--action-to) 70%,
+    var(--action-via)
+  );
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+}
+
+/* Hover: slide the action gradient (pair with bg-action-gradient). */
+@utility gradient-shift {
+  transition-property: background-position, translate, scale, transform, box-shadow, filter;
+  transition-duration: var(--dur-slow), var(--dur-base), var(--dur-fast), var(--dur-base), var(--dur-base), var(--dur-base);
+  transition-timing-function: var(--ease-brand);
+
+  &:hover,
+  &:focus-visible {
+    background-position: 100% 50%;
+  }
 }
 
 @utility text-gradient {
-  background-image: linear-gradient(120deg, var(--grad-from), var(--grad-via) 50%, var(--grad-to));
+  /* 200% wide (from → via → to → via → from) so animate-gradient can pan it seamlessly */
+  background-image: linear-gradient(
+    120deg,
+    var(--grad-from),
+    var(--grad-via) 25%,
+    var(--grad-to) 50%,
+    var(--grad-via) 75%,
+    var(--grad-from)
+  );
+  background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -170,6 +166,10 @@
 
 @utility shadow-glow {
   box-shadow: var(--glow);
+}
+
+@utility shadow-glow-strong {
+  box-shadow: var(--glow-strong);
 }
 
 /* Long-form Markdown content (blog posts, case studies, portfolio). */
@@ -183,15 +183,14 @@
   }
   & h2 {
     margin-top: 2.25em;
-    font-size: 1.75rem;
-    line-height: 1.25;
-    font-weight: 600;
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl--line-height);
+    letter-spacing: var(--text-3xl--letter-spacing);
   }
   & h3 {
     margin-top: 1.75em;
-    font-size: 1.3rem;
+    font-size: var(--text-xl);
     line-height: 1.35;
-    font-weight: 600;
   }
   & h2 + *,
   & h3 + * {
@@ -202,13 +201,10 @@
     font-weight: 600;
   }
   & a {
-    color: var(--primary);
+    color: var(--highlight);
     font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 3px;
-  }
-  .dark & a {
-    color: var(--color-cyan-brand);
   }
   & ul,
   & ol {
@@ -224,7 +220,7 @@
     margin-top: 0.5em;
   }
   & li::marker {
-    color: var(--primary);
+    color: var(--highlight);
   }
   & blockquote {
     border-left: 3px solid var(--primary);
@@ -262,28 +258,134 @@
   }
 }
 
-/* Scroll reveal: [data-reveal] elements fade up when they enter the viewport (src/scripts/reveal.ts).
-   Only hidden when JS is running (.js on <html>) and the user hasn't asked for reduced motion. */
+/* ------------------------------------------------------------------
+   Motion. Everything below is skipped when the visitor prefers reduced motion.
+   ------------------------------------------------------------------ */
 @media (prefers-reduced-motion: no-preference) {
+  /* Scroll reveal: [data-reveal] (optionally ="left" | "right" | "scale" | "fade").
+     Handled by src/scripts/reveal.ts. Only hidden while JS runs (.js on <html>). */
   .js [data-reveal] {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translate3d(0, 28px, 0);
     transition:
-      opacity 0.7s ease,
-      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+      opacity var(--dur-slow) var(--ease-brand),
+      transform var(--dur-slow) var(--ease-brand);
     transition-delay: var(--reveal-delay, 0ms);
   }
-
+  .js [data-reveal='left'] {
+    transform: translate3d(-32px, 0, 0);
+  }
+  .js [data-reveal='right'] {
+    transform: translate3d(32px, 0, 0);
+  }
+  .js [data-reveal='scale'] {
+    transform: scale(0.96);
+  }
+  .js [data-reveal='fade'] {
+    transform: none;
+  }
   .js [data-reveal].is-visible {
     opacity: 1;
     transform: none;
   }
+
+  /* Smooth page-to-page transitions (cross-document View Transitions; no JS).
+     Browsers without support simply navigate normally. */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: 200ms var(--ease-in-out-brand) both vt-out;
+  }
+  ::view-transition-new(root) {
+    animation: 380ms var(--ease-brand) both vt-in;
+  }
+  @keyframes vt-out {
+    to {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+  @keyframes vt-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
+
+/* The header stays put while the page underneath transitions. */
+.site-header {
+  view-transition-name: site-header;
+}
+
+/* ------------------------------------------------------------------
+   Cursor accent (src/components/layout/Cursor.astro): a dot that tracks the
+   pointer exactly and a thin ring that glides after it. The native cursor stays.
+   Only on devices with a fine pointer and when motion is allowed.
+   ------------------------------------------------------------------ */
+.cursor {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-brand);
+}
+.cursor.is-active {
+  opacity: 1;
+}
+.cursor-dot,
+.cursor-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+/* Size changes happen on ::before so they never fight the position transform */
+.cursor-dot::before,
+.cursor-ring::before {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  translate: -50% -50%;
+}
+.cursor-dot::before {
+  width: 6px;
+  height: 6px;
+  background: var(--highlight);
+}
+.cursor-ring::before {
+  width: 28px;
+  height: 28px;
+  border: 1px solid color-mix(in srgb, var(--highlight) 75%, transparent);
+  transition:
+    width 160ms var(--ease-brand),
+    height 160ms var(--ease-brand),
+    border-color 160ms var(--ease-brand);
+}
+/* Over links, buttons and other clickable elements the ring grows */
+.cursor.is-hover .cursor-ring::before {
+  width: 48px;
+  height: 48px;
+  border-color: var(--highlight);
+}
+.cursor.is-down .cursor-ring::before {
+  width: 22px;
+  height: 22px;
+}
+.cursor.is-hover.is-down .cursor-ring::before {
+  width: 40px;
+  height: 40px;
 }
 
 /* Smooth theme transition, only while toggling (class added by ThemeToggle). */
 .theme-transition,
 .theme-transition * {
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease !important;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

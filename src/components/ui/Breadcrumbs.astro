@@ -21,7 +21,7 @@ const { items } = Astro.props;
               <span aria-current="page" class="text-fg">{item.label}</span>
             ) : (
               <>
-                <a href={item.href} class="transition hover:text-fg">{item.label}</a>
+                <a href={item.href} class="transition hover:text-highlight">{item.label}</a>
                 <Icon name="chevronRight" class="size-3.5" />
               </>
             )}

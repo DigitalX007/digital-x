@@ -1,0 +1,443 @@
+---
+import { Image } from 'astro:assets';
+import Container from '@/components/ui/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import logo from '@/assets/logo.png';
+import { serviceCategories, servicesPageCopy, type Service } from '@/data/services';
+import { site } from '@/data/site';
+
+const copy = servicesPageCopy.orbit;
+const detail = servicesPageCopy.detail;
+const angleFor = (i: number, n: number) => (360 / n) * i;
+---
+
+<!--
+  Desktop (lg+): category tabs + rotating orbit around a Digital X hub + detail panel.
+  Mobile: stacked accordion per category. Both are rendered; CSS shows one.
+  Reduced motion: the orbit stays still. Without JS: the first service of each category is shown.
+-->
+<section class="py-16 sm:py-24" aria-label={copy.hubLabel} data-services-explorer>
+  <Container>
+    <!-- ================= Desktop orbit ================= -->
+    <div class="hidden lg:block">
+      <div role="tablist" aria-label={servicesPageCopy.categoryNavLabel} class="mx-auto mb-12 flex w-fit gap-1 rounded-full border border-border bg-surface/60 p-1 backdrop-blur" data-cat-tabs>
+        {
+          serviceCategories.map((category, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`orbit-tab-${category.id}`}
+              aria-controls={`orbit-tabpanel-${category.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              data-cat={category.id}
+              class="btn flex h-11 items-center gap-2 rounded-full px-6 text-sm font-medium text-muted transition hover:text-highlight aria-selected:bg-action-gradient aria-selected:text-on-accent"
+            >
+              <Icon name={category.icon} class="size-4" />
+              {category.title}
+            </button>
+          ))
+        }
+      </div>
+
+      {
+        serviceCategories.map((category, ci) => (
+          <div
+            role="tabpanel"
+            id={`orbit-tabpanel-${category.id}`}
+            aria-labelledby={`orbit-tab-${category.id}`}
+            hidden={ci !== 0}
+            data-cat-panel={category.id}
+            class="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]"
+          >
+            <h2 class="sr-only">{category.title}</h2>
+            <!-- Orbit -->
+            <div class="orbit-stage" data-orbit>
+              <div class="orbit-track orbit-track-outer" aria-hidden="true" />
+              <div class="orbit-track orbit-track-inner" aria-hidden="true" />
+
+              <div class="orbit-hub">
+                <div class="orbit-hub-glow bg-action-gradient animate-gradient" aria-hidden="true" />
+                <div class="orbit-hub-face">
+                  <Image src={logo} alt="" width={72} height={72} densities={[1, 2]} class="size-16" />
+                  <span class="font-display text-sm font-semibold text-fg">{site.name}</span>
+                  <span class="text-xs text-muted">{category.title}</span>
+                </div>
+              </div>
+
+              <ul class="orbit-ring" data-ring aria-label={`${copy.servicesLabel} ${category.title}`}>
+                {category.services.map((service, i) => (
+                  <li class="orbit-slot" style={`--angle:${angleFor(i, category.services.length)}deg`}>
+                    <button
+                      type="button"
+                      class="orbit-item"
+                      data-service={service.slug}
+                      aria-pressed={i === 0 ? 'true' : 'false'}
+                      aria-controls={`orbit-detail-${service.slug}`}
+                      tabindex={i === 0 ? 0 : -1}
+                    >
+                      <span class="orbit-face" data-face>
+                        <span class="orbit-bubble">
+                          <Icon name={service.icon} class="size-6" />
+                        </span>
+                        <span class="orbit-label">{service.title}</span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <!-- Detail panel -->
+            <div class="relative" aria-live="polite">
+              <p class="mb-4 text-sm text-muted">{copy.hint}</p>
+              {category.services.map((service, i) => (
+                <article
+                  id={`orbit-detail-${service.slug}`}
+                  class="detail-card rounded-3xl border border-border bg-surface/80 p-8 shadow-glow backdrop-blur"
+                  hidden={i !== 0}
+                  data-detail={service.slug}
+                >
+                  <div class="flex items-center gap-4">
+                    <span class="bg-action-gradient inline-flex size-12 shrink-0 items-center justify-center rounded-2xl text-on-accent">
+                      <Icon name={service.icon} class="size-6" />
+                    </span>
+                    <div>
+                      <h3 class="text-2xl font-semibold">{service.title}</h3>
+                      {service.badge && <p class="text-xs font-semibold tracking-[0.14em] text-highlight uppercase">{service.badge}</p>}
+                    </div>
+                  </div>
+                  <p class="mt-4 text-muted">{service.summary}</p>
+                  <h4 class="mt-6 text-sm font-semibold tracking-[0.14em] text-muted uppercase">{copy.includedLabel}</h4>
+                  <ul class="mt-3 space-y-3">
+                    {service.features.map((f) => (
+                      <li class="flex items-start gap-3">
+                        <Icon name="check" class="mt-1 size-4 shrink-0 text-highlight" />
+                        <span>
+                          <span class="font-medium text-fg">{f.title}</span>
+                          {f.items && <span class="text-muted"> ({f.items.join(', ')})</span>}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div class="mt-8 flex flex-wrap gap-3">
+                    <Button href={`/services/${service.slug}`} size="md">
+                      {`${copy.exploreLabel} ${service.title}`}
+                      <Icon name="arrowRight" class="size-4" />
+                    </Button>
+                    <Button href={`${detail.primaryCtaHref}?service=${service.slug}`} variant="secondary" size="md">
+                      {detail.primaryCtaLabel}
+                    </Button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- ================= Mobile / tablet: accordion ================= -->
+    <div class="space-y-14 lg:hidden">
+      {
+        serviceCategories.map((category) => (
+          <section id={category.id} aria-labelledby={`${category.id}-title`} class="scroll-mt-24">
+            <div class="flex items-center gap-3" data-reveal>
+              <span class="bg-action-gradient inline-flex size-11 items-center justify-center rounded-xl text-on-accent">
+                <Icon name={category.icon} class="size-5" />
+              </span>
+              <h2 id={`${category.id}-title`} class="text-2xl font-semibold">{category.title}</h2>
+            </div>
+            <p class="mt-3 text-muted">{category.description}</p>
+            <div class="mt-6 space-y-3">
+              {category.services.map((service: Service) => (
+                <details id={service.slug} name={`services-${category.id}`} class="acc group scroll-mt-24 rounded-2xl border border-border bg-surface" data-reveal>
+                  <summary class="flex cursor-pointer list-none items-center gap-4 p-5">
+                    <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-2 text-highlight">
+                      <Icon name={service.icon} class="size-5" />
+                    </span>
+                    <span class="min-w-0 flex-1">
+                      <span class="block font-display font-semibold text-fg">{service.title}</span>
+                      {service.badge && <span class="text-xs font-semibold tracking-[0.12em] text-highlight uppercase">{service.badge}</span>}
+                    </span>
+                    <Icon name="chevronDown" class="size-5 shrink-0 text-muted transition group-open:rotate-180" />
+                  </summary>
+                  <div class="border-t border-border px-5 pt-4 pb-5">
+                    <p class="text-sm text-muted">{service.summary}</p>
+                    <ul class="mt-4 space-y-2.5">
+                      {service.features.map((f) => (
+                        <li class="flex items-start gap-3 text-sm">
+                          <Icon name="check" class="mt-0.5 size-4 shrink-0 text-highlight" />
+                          <span>
+                            <span class="font-medium text-fg">{f.title}</span>
+                            {f.items && <span class="text-muted"> ({f.items.join(', ')})</span>}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    <a href={`/services/${service.slug}`} class="group/link mt-5 inline-flex items-center gap-2 text-sm font-medium text-fg hover:text-highlight">
+                      {`${copy.exploreLabel} ${service.title}`}
+                      <Icon name="arrowRight" class="size-4 transition group-hover/link:translate-x-1" />
+                    </a>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </Container>
+</section>
+
+<style>
+  .orbit-stage {
+    --radius: 39cqi;
+    position: relative;
+    container-type: inline-size;
+    width: min(100%, 36rem);
+    aspect-ratio: 1;
+    margin-inline: auto;
+  }
+  .orbit-track {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+  }
+  .orbit-track-outer {
+    inset: calc(50% - var(--radius));
+    border: 1px dashed color-mix(in srgb, var(--fg) 16%, transparent);
+  }
+  .orbit-track-inner {
+    inset: 30%;
+    border: 1px solid color-mix(in srgb, var(--highlight) 22%, transparent);
+  }
+
+  /* Hub */
+  .orbit-hub {
+    position: absolute;
+    inset: 33%;
+    display: grid;
+    place-items: center;
+  }
+  .orbit-hub-glow {
+    position: absolute;
+    inset: -14%;
+    border-radius: 9999px;
+    filter: blur(30px);
+    opacity: 0.5;
+  }
+  .orbit-hub-face {
+    position: relative;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0.15rem;
+    width: 100%;
+    height: 100%;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    backdrop-filter: blur(12px);
+    text-align: center;
+  }
+
+  /* Ring + items (the ring rotates; each face counter-rotates to stay upright) */
+  .orbit-ring {
+    position: absolute;
+    inset: 0;
+  }
+  .orbit-slot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    transform: rotate(var(--angle)) translateY(calc(var(--radius) * -1)) rotate(calc(var(--angle) * -1));
+  }
+  .orbit-item {
+    position: absolute;
+    translate: -50% -50%;
+    border-radius: 1.25rem;
+    padding: 0.25rem;
+  }
+  .orbit-face {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    width: 9rem;
+  }
+  .orbit-bubble {
+    display: grid;
+    place-items: center;
+    width: 3.75rem;
+    height: 3.75rem;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--highlight);
+    box-shadow: 0 10px 30px -16px color-mix(in srgb, var(--scrim) 70%, transparent);
+    transition:
+      scale var(--dur-base) var(--ease-brand),
+      background-color var(--dur-base) var(--ease-brand),
+      color var(--dur-base) var(--ease-brand),
+      box-shadow var(--dur-base) var(--ease-brand);
+  }
+  .orbit-label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    color: var(--muted);
+    transition: color var(--dur-base) var(--ease-brand);
+  }
+  .orbit-item:hover .orbit-bubble {
+    scale: 1.08;
+  }
+  .orbit-item[aria-pressed='true'] .orbit-bubble {
+    scale: 1.18;
+    border-color: transparent;
+    background-image: linear-gradient(120deg, var(--action-from), var(--action-to));
+    color: var(--on-accent);
+    box-shadow: var(--glow-strong);
+  }
+  .orbit-item[aria-pressed='true'] .orbit-label,
+  .orbit-item:hover .orbit-label {
+    color: var(--fg);
+  }
+
+  .detail-card:not([hidden]) {
+    animation: var(--animate-fade-in);
+  }
+
+  /* Accordion */
+  .acc summary::-webkit-details-marker {
+    display: none;
+  }
+  .acc[open] {
+    border-color: color-mix(in srgb, var(--highlight) 45%, transparent);
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-services-explorer]');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ROTATION_MS = 90_000;
+  const SLOW_RATE = 0.2;
+
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-cat-tabs] [role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-cat-panel]')];
+    const animations: Animation[] = [];
+
+    // ---- Orbit per category ----
+    panels.forEach((panel) => {
+      const stage = panel.querySelector<HTMLElement>('[data-orbit]')!;
+      const ring = stage.querySelector<HTMLElement>('[data-ring]')!;
+      const items = [...ring.querySelectorAll<HTMLButtonElement>('[data-service]')];
+      const details = [...panel.querySelectorAll<HTMLElement>('[data-detail]')];
+
+      const select = (item: HTMLButtonElement, focus = false) => {
+        items.forEach((b) => {
+          const on = b === item;
+          b.setAttribute('aria-pressed', String(on));
+          b.tabIndex = on ? 0 : -1;
+        });
+        details.forEach((d) => (d.hidden = d.dataset.detail !== item.dataset.service));
+        if (focus) item.focus();
+      };
+
+      items.forEach((item, i) => {
+        item.addEventListener('click', () => select(item));
+        item.addEventListener('focus', () => select(item));
+        item.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && select(item));
+        item.addEventListener('keydown', (e) => {
+          const n = items.length;
+          const next: Record<string, number> = {
+            ArrowRight: (i + 1) % n,
+            ArrowDown: (i + 1) % n,
+            ArrowLeft: (i - 1 + n) % n,
+            ArrowUp: (i - 1 + n) % n,
+            Home: 0,
+            End: n - 1,
+          };
+          if (e.key in next) {
+            e.preventDefault();
+            select(items[next[e.key]], true);
+          }
+        });
+      });
+
+      if (!calm) {
+        // Rotate the ring; counter-rotate each face so labels stay upright.
+        const opts: KeyframeAnimationOptions = { duration: ROTATION_MS, iterations: Infinity, easing: 'linear' };
+        const anims = [
+          ring.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], opts),
+          ...items.map((b) =>
+            b.querySelector('[data-face]')!.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(-360deg)' }], opts),
+          ),
+        ];
+        animations.push(...anims);
+        // Slow down while the visitor is exploring (hover or keyboard focus).
+        const setRate = (rate: number) => anims.forEach((a) => a.updatePlaybackRate(rate));
+        stage.addEventListener('pointerenter', () => setRate(SLOW_RATE));
+        stage.addEventListener('pointerleave', () => !stage.contains(document.activeElement) && setRate(1));
+        stage.addEventListener('focusin', () => setRate(SLOW_RATE));
+        stage.addEventListener('focusout', (e) => !stage.contains(e.relatedTarget as Node) && setRate(1));
+      }
+
+      (panel as HTMLElement & { selectService?: (slug: string) => boolean }).selectService = (slug: string) => {
+        const item = items.find((b) => b.dataset.service === slug);
+        if (item) select(item);
+        return Boolean(item);
+      };
+    });
+
+    // ---- Category tabs ----
+    const showCategory = (id: string, focus = false) => {
+      tabs.forEach((t) => {
+        const on = t.dataset.cat === id;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      });
+      panels.forEach((p) => (p.hidden = p.dataset.catPanel !== id));
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => showCategory(tab.dataset.cat!));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        showCategory(next.dataset.cat!, true);
+      });
+    });
+
+    // Pause rotation while the orbit is off screen.
+    if ('IntersectionObserver' in window && animations.length) {
+      new IntersectionObserver(([entry]) => animations.forEach((a) => (entry.isIntersecting ? a.play() : a.pause()))).observe(
+        root,
+      );
+    }
+
+    // Deep links: /services#marketing or /services#seo open the right category/service
+    // (on load and when the hash changes on the same page, e.g. from the nav dropdown).
+    const openHash = () => {
+      const hash = decodeURIComponent(location.hash.slice(1));
+      if (!hash) return;
+      const acc = document.getElementById(hash);
+      if (acc instanceof HTMLDetailsElement) acc.open = true;
+      for (const p of panels) {
+        const sel = (p as HTMLElement & { selectService?: (s: string) => boolean }).selectService;
+        if (p.dataset.catPanel === hash || sel?.(hash)) {
+          showCategory(p.dataset.catPanel!);
+          break;
+        }
+      }
+    };
+    openHash();
+    window.addEventListener('hashchange', openHash);
+  }
+</script>

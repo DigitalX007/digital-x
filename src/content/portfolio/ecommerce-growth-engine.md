@@ -4,7 +4,7 @@ title: E-commerce growth engine
 client: Direct-to-consumer fashion brand
 industry: Retail & E-commerce
 category: marketing
-services: [performance-marketing, content-creative]
+services: [performance-marketing, content-design]
 summary: Full-funnel paid social and search strategy with a rebuilt product feed and a bi-weekly creative testing program.
 result: '+180% online revenue'
 year: 2026

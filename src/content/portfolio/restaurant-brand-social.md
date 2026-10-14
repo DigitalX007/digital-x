@@ -4,7 +4,7 @@ title: Brand refresh and social launch for a restaurant group
 client: Independent restaurant group
 industry: Hospitality
 category: marketing
-services: [social-media-management, content-creative, pr-brand-visibility]
+services: [social-media-management, content-design, pr-brand-visibility]
 summary: A refreshed visual identity, content system and always-on social presence for a growing group of neighborhood restaurants.
 result: '4x social engagement'
 year: 2025

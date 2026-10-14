@@ -97,3 +97,22 @@ export const contactSidebar = {
   ],
   socialTitle: 'Follow us',
 };
+
+/** Copy for the /book page (Cal.com embed). */
+export const bookingPage = {
+  expectTitle: 'What to expect',
+  expect: [
+    'A relaxed 30-minute video call on Google Meet',
+    'A look at your goals, challenges and current setup',
+    'Honest advice on where marketing or technology can help',
+    'Clear next steps, with no obligation',
+  ],
+  detailsDuration: 'minutes',
+  timezoneNote: 'Times are shown in your local time zone.',
+  loading: 'Loading available times…',
+  fallbackTitle: 'The booking calendar isn’t available right now',
+  fallbackText: 'You can still reach us: send a message through the contact form and we’ll suggest a time, or chat with us on WhatsApp.',
+  fallbackCta: 'Use the contact form',
+  fallbackWhatsapp: 'Chat on WhatsApp',
+  calendarLabel: 'Booking calendar',
+};
