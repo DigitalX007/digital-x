@@ -5,17 +5,20 @@ import PortfolioFilter from '@/components/sections/PortfolioFilter.astro';
 import CtaBanner from '@/components/sections/CtaBanner.astro';
 import Container from '@/components/ui/Container.astro';
 import { pages } from '@/data/pages';
+import EmptyState from '@/components/sections/EmptyState.astro';
 import { getPortfolio } from '@/lib/content';
+import { emptyStates } from '@/data/contentCopy';
 
 const page = pages.portfolio;
 const projects = await getPortfolio();
+const empty = projects.length === 0;
 ---
 
-<PageLayout title={page.title} description={page.description}>
-  <PageHeader eyebrow={page.eyebrow} title={page.heading} description={page.intro} />
+<PageLayout title={page.title} description={page.description} noindex={empty}>
+  <PageHeader eyebrow={page.eyebrow} title={page.heading} description={empty ? emptyStates.portfolio.intro : page.intro} />
   <section class="py-16 sm:py-24" aria-label={page.heading}>
     <Container>
-      <PortfolioFilter projects={projects} />
+      {empty ? <EmptyState section="portfolio" /> : <PortfolioFilter projects={projects} />}
     </Container>
   </section>
   <CtaBanner />

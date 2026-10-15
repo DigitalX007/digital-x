@@ -46,11 +46,12 @@ Premium agency website for **Digital X**, a digital technology and growth agency
 - Pass SEO via layout props: `title`, `description`, `image`, `type`, `noindex`, `jsonLd`. `SEO.astro` builds canonical + OG/Twitter URLs from `site` in `astro.config.mjs`.
 - **Content collections** (Markdown, schemas in `src/content.config.ts`) hold long-form content: `src/content/blog`, `src/content/case-studies`, `src/content/portfolio`. Each file name is its URL slug. Query them through the helpers in `src/lib/content.ts`. Portfolio items can link to a case study with `caseStudy: <slug>`. `services` must be valid service slugs, or the build fails. Add a `cover` image to replace the gradient placeholder art.
 - Everything else (About, testimonials, UI labels in `contentCopy.ts`) lives in `src/data/`.
-- **Services page** (`ServicesExplorer.astro`): desktop = category tabs + rotating orbit (Web Animations API, slows to 0.2× on hover/focus, paused off screen, static with reduced motion) + detail panel. Below `lg` it's an accordion (`<details>`, ids = service slugs). `#marketing`/`#<slug>` deep links work, including same-page hash changes. The header has a Services dropdown generated from the services data.
+- **Services page** (`ServicesExplorer.astro`): category tabs (all sizes) → per category a service selector + one detail panel per service, rendered once (no duplicate content). The selector is the rotating orbit on `lg+` (Web Animations API, slows to 0.2× on hover/focus, paused off screen, static with reduced motion; click/arrow keys select, hover doesn't) and chips (`aria-pressed`) below `lg`. Each panel shows what's included and the service's own five stages. `#marketing`/`#technology`/`#<slug>` deep links work, including same-page hash changes. The header has a Services dropdown generated from the services data.
+- **Per-service process:** every service in `services.ts` has its own `process` (5 stages: title + description), shown in its Services page panel and in full on `/services/[slug]`. The agency-wide stages (Research → Strategy → Launch → Optimize → Scale, `processSteps` in `home.ts`) are only for the home timeline and About page.
 - **Booking** (`/book`): Cal.com inline embed. Link in `site.booking.calLink` (`src/data/site.ts`). `embed.js` loads after first paint, is themed from tokens, and follows the theme toggle. It falls back to contact form + WhatsApp if the link is still the placeholder, fails, or times out. `/book?service=<slug>` passes the service as booking metadata. Every "Book a call / Free Consultation" CTA links to `/book`.
 - Renamed service slugs need an entry in `redirects` (`astro.config.mjs`), e.g. `content-creative` → `content-design`.
 - `src/data/services.ts` is the single source for services. It drives `/services`, `/services/[slug]` (via `getStaticPaths`), the home overview and the footer. Adding a service there creates its page automatically.
-- Page titles, descriptions and header copy live in `src/data/pages.ts`. Home section copy lives in `src/data/home.ts`. The home services overview is a minimal name-only index; descriptions belong on the Services pages only. (Hero headline: each sentence of `heading.before` gets its own line on desktop, and `highlight` gets the gradient).
+- Page titles, descriptions and header copy live in `src/data/pages.ts`. Home section copy lives in `src/data/home.ts`. The home services section (`ServicesOverview.astro`) introduces the two categories only: two balanced panels with the category tagline, service-name chips and a CTA (`ctaLabel` in `services.ts`) to `/services#<category>`, each with its own accent (marketing = violet/magenta, technology = cyan/blue) and decorative graphic (growth chart / connected nodes). Descriptions, deliverables and processes belong on the Services pages only. (Hero headline: each sentence of `heading.before` gets its own line on desktop, and `highlight` gets the gradient).
 - **Tools & platforms** (Home, sliding logo rows only, no visible heading): `src/data/tools.ts`, grouped by service. Logos come from `simple-icons` at build time (`src/lib/tools.ts`, never shipped to the browser). An unknown icon name fails the build. Tools without an official simple-icons logo are left out, not drawn. Nav links and CTA live in `src/data/navigation.ts`. Contact, WhatsApp and socials live in `src/data/site.ts`.
 - Desktop nav shows at `xl` (1280px+). Below that, `MobileMenu.astro` is used (plain script; its panel is moved to `<body>`, focus-trapped, Esc closes).
 - SEO titles: `SEO.astro` drops the ` | Digital X` suffix when the full title would exceed 60 characters. Aim for meta descriptions of 70–160 characters.
@@ -63,13 +64,21 @@ Premium agency website for **Digital X**, a digital technology and growth agency
 - Use typed TS files (e.g. `services.ts`, `site.ts`, `navigation.ts`, `testimonials.ts`, `portfolio.ts`, `caseStudies.ts`) with exported types. Blog posts may use an Astro content collection.
 - `src/data/site.ts` holds global info: name, tagline, email, phone, WhatsApp number, social URLs, default SEO.
 
+### No invented proof
+
+- Never show fabricated client names, logos, testimonials, case studies, results, stats, awards or partnerships. Only add what the client has confirmed.
+- `stats` (`home.ts`) and `testimonials` (`testimonials.ts`) are empty until real content exists; their sections hide themselves.
+- Portfolio and case study entries with `draft: true` are never published. The current entries are fictional examples kept as templates.
+- While Portfolio, Case Studies or Testimonials has nothing published, its page shows a neutral `EmptyState`, is noindex, is left out of the sitemap (`astro.config.mjs`) and its nav link is hidden (`requires` in `navigation.ts` → `getMainNav()` in `src/lib/content.ts`). Publishing the first entry brings it all back automatically.
+
 ### Services
 
 **Marketing & Growth**
 - Performance Marketing
-- SEO
+- SEO & Search Visibility
+- AI Search Visibility (GEO / AEO, its own service)
 - Social Media Management
-- Content & Creative
+- Content & Creative (slug `content-design`)
 - PR & Brand Visibility
 
 **Technology & Development**

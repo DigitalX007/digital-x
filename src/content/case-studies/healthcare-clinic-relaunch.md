@@ -1,4 +1,6 @@
 ---
+# Example content, not real client work. Set draft: false only once confirmed.
+draft: true
 # PLACEHOLDER: fictional example. Replace with a real client case study before launch.
 title: Relaunching a multi-location healthcare clinic online
 client: Private healthcare clinic group

@@ -4,11 +4,13 @@ import Icon from '@/components/ui/Icon.astro';
 import Logo from './Logo.astro';
 import SocialLinks from './SocialLinks.astro';
 import { site, whatsappUrl } from '@/data/site';
-import { mainNav, footer } from '@/data/navigation';
+import { footer } from '@/data/navigation';
+import { getMainNav } from '@/lib/content';
 import { serviceCategories } from '@/data/services';
 
 const year = new Date().getFullYear();
 const linkClass = 'text-sm text-muted transition hover:text-highlight';
+const mainNav = await getMainNav();
 ---
 
 <footer class="border-t border-border bg-surface-2/40">

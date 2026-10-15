@@ -1,0 +1,29 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { emptyStates } from '@/data/contentCopy';
+
+interface Props {
+  section: 'portfolio' | 'caseStudies' | 'testimonials';
+}
+
+const copy = emptyStates[Astro.props.section];
+const { primary, secondary } = emptyStates.actions;
+---
+
+<!-- Neutral placeholder for a proof section with nothing published yet (no invented content). -->
+<div data-reveal class="relative mx-auto max-w-2xl overflow-hidden rounded-3xl border border-border bg-surface p-8 text-center sm:p-12">
+  <div class="bg-brand-gradient pointer-events-none absolute -top-24 left-1/2 size-48 -translate-x-1/2 rounded-full opacity-25 blur-3xl" aria-hidden="true"></div>
+  <span class="bg-action-gradient relative mx-auto inline-flex size-12 items-center justify-center rounded-2xl text-on-accent">
+    <Icon name="sparkles" class="size-6" />
+  </span>
+  <h2 class="relative mt-6 text-2xl font-semibold sm:text-3xl">{copy.title}</h2>
+  <p class="relative mt-3 text-muted">{copy.text}</p>
+  <div class="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+    <Button href={primary.href}>
+      {primary.label}
+      <Icon name="arrowRight" class="size-4" />
+    </Button>
+    <Button href={secondary.href} variant="secondary">{secondary.label}</Button>
+  </div>
+</div>

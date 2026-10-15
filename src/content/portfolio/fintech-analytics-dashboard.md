@@ -1,4 +1,6 @@
 ---
+# Example content, not real client work. Set draft: false only once confirmed.
+draft: true
 # PLACEHOLDER: fictional example. Replace with real client work before launch.
 title: Analytics dashboard for a fintech
 client: B2B payments startup

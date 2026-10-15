@@ -4,13 +4,29 @@ import cloudflare from '@astrojs/cloudflare';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { readdirSync, readFileSync } from 'node:fs';
+import { testimonials } from './src/data/testimonials.ts';
+
+/** True if a content folder has at least one entry that isn't `draft: true`. */
+const hasPublished = (/** @type {string} */ dir) =>
+  readdirSync(new URL(dir, import.meta.url)).some(
+    (f) => f.endsWith('.md') && !/^draft:\s*true\s*$/m.test(readFileSync(new URL(dir + f, import.meta.url), 'utf8')),
+  );
+
+// Proof sections with nothing published yet are noindex and stay out of the sitemap.
+const emptySections = [
+  !hasPublished('./src/content/portfolio/') && 'portfolio',
+  !hasPublished('./src/content/case-studies/') && 'case-studies',
+  testimonials.length === 0 && 'testimonials',
+].filter(Boolean);
+const unlisted = new RegExp(`/(${['design-system', '404', ...emptySections].join('|')})$`);
 
 export default defineConfig({
   site: 'https://digitalx-ai.com/',
   // URLs have no trailing slash (/contact). Output contact.html instead of contact/index.html
   // so Cloudflare serves /contact directly instead of redirecting to /contact/.
   trailingSlash: 'never',
-  // Old service URL kept working after the rename to Content & Design.
+  // Old service URL keeps working (the page is /services/content-design, titled Content & Creative).
   redirects: {
     '/services/content-creative': '/services/content-design',
   },
@@ -25,8 +41,8 @@ export default defineConfig({
   session: false,
   integrations: [
     react(),
-    // Internal/utility pages stay out of the sitemap (they're also noindex).
-    sitemap({ filter: (page) => !/\/(design-system|404)$/.test(page.replace(/\/$/, '')) }),
+    // Internal/utility pages and empty proof sections stay out of the sitemap (they're also noindex).
+    sitemap({ filter: (page) => !unlisted.test(page.replace(/\/$/, '')) }),
   ],
   env: {
     schema: {

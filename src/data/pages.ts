@@ -27,7 +27,7 @@ export const pages = {
   services: {
     title: 'Services',
     description:
-      'Performance marketing, SEO, AI search visibility, social media, content & design, PR, and web, app, SaaS and software development from Digital X.',
+      'Performance marketing, SEO, AI search visibility, social media, content & creative, PR, and web, app, SaaS and software development from Digital X.',
     eyebrow: 'Services',
     heading: 'Our Services',
     intro:

@@ -1,4 +1,6 @@
 ---
+# Example content, not real client work. Set draft: false only once confirmed.
+draft: true
 # PLACEHOLDER: fictional example. Replace with real client work before launch.
 title: E-commerce growth engine
 client: Direct-to-consumer fashion brand

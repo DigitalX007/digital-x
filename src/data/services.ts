@@ -23,6 +23,13 @@ export interface Service {
   features: ServiceFeature[];
   /** What the client can expect, shown on the detail page (qualitative, no statistics) */
   outcomes: string[];
+  /** This service's own five-stage approach (Services page panel + detail page) */
+  process: ProcessStage[];
+}
+
+export interface ProcessStage {
+  title: string;
+  description: string;
 }
 
 export interface ServiceCategory {
@@ -31,6 +38,8 @@ export interface ServiceCategory {
   tagline: string;
   description: string;
   icon: IconName;
+  /** Label of the category's link to its Services page section */
+  ctaLabel: string;
   services: Service[];
 }
 
@@ -45,10 +54,11 @@ export const serviceCategories: ServiceCategory[] = [
   {
     id: 'marketing',
     title: 'Marketing & Growth',
-    tagline: 'Reach the right people. Turn attention into revenue.',
+    tagline: 'Get discovered. Build trust. Generate demand.',
     description:
       'Paid media, search, AI visibility, social, content and PR planned together and measured against the numbers that matter to your business.',
     icon: 'trendingUp',
+    ctaLabel: 'Explore Marketing Services',
     services: [
       {
         slug: 'performance-marketing',
@@ -69,10 +79,17 @@ export const serviceCategories: ServiceCategory[] = [
           'Transparent reporting on spend and results',
           'A repeatable process for testing and scaling what works',
         ],
+        process: [
+          { title: 'Audit', description: 'Review your ad accounts, tracking and past results to see what works and what wastes budget.' },
+          { title: 'Target', description: 'Define audiences, offers and budgets for each platform, tied to clear goals.' },
+          { title: 'Launch', description: 'Set up conversion tracking and go live with creative built for each placement.' },
+          { title: 'Test', description: 'Run structured tests on audiences, creative and landing pages.' },
+          { title: 'Optimize', description: 'Move budget toward what performs and report clearly on spend and results.' },
+        ],
       },
       {
         slug: 'seo',
-        title: 'SEO',
+        title: 'SEO & Search Visibility',
         summary: 'Technical, on-page and local SEO that helps the right customers find you in search.',
         description:
           'We make your website easy for search engines to crawl and understand, and genuinely useful for the people searching. The result is organic visibility that keeps working without paying for every click.',
@@ -86,6 +103,13 @@ export const serviceCategories: ServiceCategory[] = [
           'A faster, search-friendly website',
           'Better visibility for high-intent searches',
           'Clear reporting on rankings, traffic and enquiries',
+        ],
+        process: [
+          { title: 'Audit', description: 'Check crawling, indexing, speed and on-page basics to find what holds the site back.' },
+          { title: 'Research', description: 'Map the searches your customers make and the pages that should rank for them.' },
+          { title: 'Optimize', description: 'Fix technical issues and improve titles, content, structure and internal links.' },
+          { title: 'Publish', description: 'Create and update pages around priority topics and local searches.' },
+          { title: 'Measure', description: 'Track rankings, traffic and enquiries, and adjust priorities each month.' },
         ],
       },
       {
@@ -115,6 +139,13 @@ export const serviceCategories: ServiceCategory[] = [
           'Content structured for AI answers and search alike',
           'Ongoing monitoring of mentions and citations',
         ],
+        process: [
+          { title: 'Assess', description: 'See how AI assistants describe your brand today and which sources they rely on.' },
+          { title: 'Structure', description: 'Organize key pages with clear answers and structured data.' },
+          { title: 'Strengthen', description: 'Improve the trusted sources and mentions that AI tools draw on.' },
+          { title: 'Track', description: 'Monitor mentions and citations across ChatGPT, Gemini, Perplexity and AI Overviews.' },
+          { title: 'Refine', description: 'Update content and priorities as AI answers change.' },
+        ],
       },
       {
         slug: 'social-media-management',
@@ -133,17 +164,24 @@ export const serviceCategories: ServiceCategory[] = [
           'Content planned ahead instead of last-minute',
           'An engaged community around your brand',
         ],
+        process: [
+          { title: 'Discover', description: 'Learn your audience, competitors and brand voice, and review your current channels.' },
+          { title: 'Plan', description: 'Choose platforms and formats and build a monthly content calendar.' },
+          { title: 'Create', description: 'Produce posts, captions and visuals, ready for your approval.' },
+          { title: 'Engage', description: 'Publish on schedule and reply to comments and messages.' },
+          { title: 'Report', description: 'Share what resonated and plan the next month around it.' },
+        ],
       },
       {
         slug: 'content-design',
-        title: 'Content & Design',
+        title: 'Content & Creative',
         summary: 'Creative direction, scripts and graphic design that make your brand clear, consistent and memorable.',
         description:
           'Strong marketing needs strong creative. We develop the ideas, scripts and visual identity behind your content, so every post, ad and asset looks and sounds like your brand.',
         icon: 'palette',
         features: [
           {
-            title: 'Content & Creative',
+            title: 'Creative direction & scripts',
             description: 'Concepts and scripts for video and social content, with direction that keeps production on-brand.',
             items: ['Scripts', 'Video direction'],
           },
@@ -157,6 +195,13 @@ export const serviceCategories: ServiceCategory[] = [
           'A recognizable, consistent visual identity',
           'Creative made for each platform',
           'Clear briefs and direction that speed up production',
+        ],
+        process: [
+          { title: 'Brief', description: 'Agree on goals, audience, channels and brand guidelines.' },
+          { title: 'Concept', description: 'Develop ideas, scripts and visual directions to choose from.' },
+          { title: 'Produce', description: 'Design, write and direct the assets.' },
+          { title: 'Refine', description: 'Review together and polish based on your feedback.' },
+          { title: 'Deliver', description: 'Hand over final files, sized and formatted for every channel.' },
         ],
       },
       {
@@ -176,16 +221,24 @@ export const serviceCategories: ServiceCategory[] = [
           'Announcements that are clear and newsworthy',
           'A stronger, well-managed online reputation',
         ],
+        process: [
+          { title: 'Position', description: 'Define your story, key messages and the audiences that matter.' },
+          { title: 'Prepare', description: 'Write press releases, pitches and media materials.' },
+          { title: 'Outreach', description: 'Pitch relevant journalists, publications and platforms.' },
+          { title: 'Amplify', description: 'Share coverage across your website, social channels and campaigns.' },
+          { title: 'Evaluate', description: 'Review coverage, mentions and reputation, and plan next steps.' },
+        ],
       },
     ],
   },
   {
     id: 'technology',
     title: 'Technology & Development',
-    tagline: 'Build fast, reliable products your customers love.',
+    tagline: 'Build smarter. Automate work. Scale confidently.',
     description:
       'Websites, apps and software engineered for performance, security and scale, designed to support growth rather than hold it back.',
     icon: 'code',
+    ctaLabel: 'Explore Technology Services',
     services: [
       {
         slug: 'web-development',
@@ -207,6 +260,13 @@ export const serviceCategories: ServiceCategory[] = [
           'A clear path from visit to enquiry',
           'A solid foundation for SEO and future growth',
         ],
+        process: [
+          { title: 'Discover', description: 'Clarify goals, audience, content and features.' },
+          { title: 'Design', description: 'Plan the structure and design responsive page layouts.' },
+          { title: 'Develop', description: 'Build fast, accessible, search-friendly pages and features.' },
+          { title: 'Test', description: 'Check devices, browsers, speed, forms and accessibility.' },
+          { title: 'Deploy', description: 'Launch, set up analytics and hand over with support.' },
+        ],
       },
       {
         slug: 'app-development',
@@ -225,6 +285,13 @@ export const serviceCategories: ServiceCategory[] = [
           'An app built around real user needs',
           'Less manual work for your team',
           'Secure, scalable technology that grows with you',
+        ],
+        process: [
+          { title: 'Scope', description: 'Define users, core features and technical requirements.' },
+          { title: 'Prototype', description: 'Create clickable designs to test the flow before development.' },
+          { title: 'Build', description: 'Develop the app and connect it to your backend and services.' },
+          { title: 'Validate', description: 'Test on real devices and with real users, then fix what they find.' },
+          { title: 'Release', description: 'Publish to the app stores and plan the next updates.' },
         ],
       },
       {
@@ -246,6 +313,13 @@ export const serviceCategories: ServiceCategory[] = [
           'Faster, better-informed decisions',
           'Less time spent on manual reporting',
         ],
+        process: [
+          { title: 'Map', description: 'Map the users, workflows and decisions the product must support.' },
+          { title: 'Model', description: 'Design the data structure, metrics and permissions.' },
+          { title: 'Build', description: 'Develop the interface, integrations and reporting.' },
+          { title: 'Verify', description: 'Check data accuracy, security and performance.' },
+          { title: 'Iterate', description: 'Release improvements based on usage and feedback.' },
+        ],
       },
       {
         slug: 'software-development',
@@ -266,6 +340,13 @@ export const serviceCategories: ServiceCategory[] = [
           'Systems that fit how your team works',
           'Technology that scales with your business',
         ],
+        process: [
+          { title: 'Analyze', description: 'Study current processes, systems and bottlenecks.' },
+          { title: 'Architect', description: 'Design a secure, maintainable solution that fits your existing stack.' },
+          { title: 'Implement', description: 'Build the software in stages, with regular reviews.' },
+          { title: 'Integrate', description: 'Connect it to your existing tools and migrate data.' },
+          { title: 'Maintain', description: 'Monitor, support and improve the system after launch.' },
+        ],
       },
     ],
   },
@@ -281,9 +362,11 @@ export const servicesPageCopy = {
   cardLinkLabel: 'Learn more',
   categoryNavLabel: 'Service categories',
   orbit: {
-    hint: 'Hover or select a service to see what’s included.',
+    hint: 'Select a service to see what’s included and how it runs.',
     servicesLabel: 'Services in',
     includedLabel: 'What’s included',
+    processLabel: 'How it runs',
+    selectLabel: 'Choose a service',
     exploreLabel: 'Explore',
     hubLabel: 'Digital X services',
   },
@@ -298,8 +381,10 @@ export const servicesPageCopy = {
     includedEyebrow: 'What’s included',
     includedTitle: 'Everything you need, handled by one team',
     processEyebrow: 'How we deliver',
-    processTitle: 'A clear process from day one',
-    processDescription: 'Every engagement follows the same proven five-stage process, so you always know what comes next.',
+    processTitle: 'How this service runs',
+    /** Shown before the service name, e.g. "Five clear stages for SEO & Search Visibility, …" */
+    processDescriptionPrefix: 'Five clear stages for',
+    processDescriptionSuffix: 'so you always know what comes next.',
     relatedEyebrow: 'Related services',
     relatedTitlePrefix: 'More from',
     otherCategoryPrefix: 'Also explore',

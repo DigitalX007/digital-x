@@ -48,6 +48,8 @@ const caseStudies = defineCollection({
       coverAlt: z.string().optional(),
       featured: z.boolean().default(false),
       order: z.number().default(0),
+      /** Drafts are never published. Placeholder/example entries stay drafts until confirmed. */
+      draft: z.boolean().default(false),
     }),
 });
 
@@ -72,6 +74,8 @@ const portfolio = defineCollection({
       url: z.url().optional(),
       featured: z.boolean().default(false),
       order: z.number().default(0),
+      /** Drafts are never published. Placeholder/example entries stay drafts until confirmed. */
+      draft: z.boolean().default(false),
     }),
 });
 

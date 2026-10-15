@@ -5,16 +5,20 @@ import CaseStudyCard from '@/components/sections/CaseStudyCard.astro';
 import CtaBanner from '@/components/sections/CtaBanner.astro';
 import Container from '@/components/ui/Container.astro';
 import { pages } from '@/data/pages';
+import EmptyState from '@/components/sections/EmptyState.astro';
 import { getCaseStudies } from '@/lib/content';
+import { emptyStates } from '@/data/contentCopy';
 
 const page = pages.caseStudies;
 const [first, ...rest] = await getCaseStudies();
+const empty = !first;
 ---
 
-<PageLayout title={page.title} description={page.description}>
-  <PageHeader eyebrow={page.eyebrow} title={page.heading} description={page.intro} />
+<PageLayout title={page.title} description={page.description} noindex={empty}>
+  <PageHeader eyebrow={page.eyebrow} title={page.heading} description={empty ? emptyStates.caseStudies.intro : page.intro} />
   <section class="py-16 sm:py-24" aria-label={page.heading}>
     <Container class="space-y-6">
+      {empty && <EmptyState section="caseStudies" />}
       {
         first && (
           <div data-reveal>

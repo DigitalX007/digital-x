@@ -9,6 +9,8 @@ import { testimonials } from '@/data/testimonials';
 const featured = testimonials.filter((t) => t.featured).slice(0, 3);
 ---
 
+{
+  featured.length > 0 && (
 <Section
   id="testimonials"
   variant="muted"
@@ -34,3 +36,5 @@ const featured = testimonials.filter((t) => t.featured).slice(0, 3);
     </Button>
   </div>
 </Section>
+  )
+}

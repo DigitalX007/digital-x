@@ -104,8 +104,13 @@ const pageUrl = new URL(cleanPath(Astro.url.pathname), Astro.site ?? Astro.url).
     </ul>
   </Section>
 
-  <Section id="process" eyebrow={copy.processEyebrow} title={copy.processTitle} description={copy.processDescription}>
-    <ProcessSteps />
+  <Section
+    id="process"
+    eyebrow={copy.processEyebrow}
+    title={copy.processTitle}
+    description={`${copy.processDescriptionPrefix} ${service.title}, ${copy.processDescriptionSuffix}`}
+  >
+    <ProcessSteps steps={service.process.map((p) => ({ title: p.title, text: p.description }))} />
   </Section>
 
   <Section id="related" variant="muted" eyebrow={copy.relatedEyebrow} title={`${copy.relatedTitlePrefix} ${category.title}`}>

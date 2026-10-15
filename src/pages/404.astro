@@ -5,11 +5,12 @@ import Container from '@/components/ui/Container.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { pages } from '@/data/pages';
-import { mainNav, headerCta } from '@/data/navigation';
+import { headerCta } from '@/data/navigation';
+import { getMainNav } from '@/lib/content';
 
 const page = pages.notFound;
 // Everything except Home, which has its own button.
-const links = mainNav.filter((l) => l.href !== '/');
+const links = (await getMainNav()).filter((l) => l.href !== '/');
 ---
 
 <PageLayout title={page.title} description={page.description} noindex>

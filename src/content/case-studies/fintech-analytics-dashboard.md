@@ -1,4 +1,6 @@
 ---
+# Example content, not real client work. Set draft: false only once confirmed.
+draft: true
 # PLACEHOLDER: fictional example. Replace with a real client case study before launch.
 title: A real-time analytics dashboard for a growing fintech
 client: B2B payments startup

@@ -5,18 +5,22 @@ import TestimonialCard from '@/components/sections/TestimonialCard.astro';
 import CtaBanner from '@/components/sections/CtaBanner.astro';
 import Container from '@/components/ui/Container.astro';
 import { pages } from '@/data/pages';
+import EmptyState from '@/components/sections/EmptyState.astro';
 import { testimonials, testimonialsPage } from '@/data/testimonials';
+import { emptyStates } from '@/data/contentCopy';
 
 const page = pages.testimonials;
 const [highlight, ...rest] = testimonials;
+const empty = !highlight;
 const label = (t: (typeof testimonials)[number]) => testimonialsPage.categoryLabels[t.category];
 ---
 
-<PageLayout title={page.title} description={page.description}>
-  <PageHeader eyebrow={page.eyebrow} title={page.heading} description={page.intro} />
+<PageLayout title={page.title} description={page.description} noindex={empty}>
+  <PageHeader eyebrow={page.eyebrow} title={page.heading} description={empty ? emptyStates.testimonials.intro : page.intro} />
 
   <section class="py-16 sm:py-24" aria-label={page.heading}>
     <Container>
+      {empty && <EmptyState section="testimonials" />}
       {
         highlight && (
           <div data-reveal class="mx-auto max-w-4xl">

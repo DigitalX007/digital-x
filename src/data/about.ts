@@ -62,6 +62,6 @@ export const values: { title: string; icon: IconName; text: string }[] = [
 
 export const aboutProcess: SectionCopy = {
   eyebrow: 'How we work',
-  title: 'A proven five-stage process',
-  description: 'From first insight to sustained scale, every engagement follows the same clear path.',
+  title: 'Our five-stage approach',
+  description: 'From first insight to sustained scale. Each service adapts these stages to its own work.',
 };

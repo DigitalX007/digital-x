@@ -9,6 +9,8 @@ import { getPortfolio } from '@/lib/content';
 const projects = (await getPortfolio()).filter((p) => p.data.featured).slice(0, 3);
 ---
 
+{
+  projects.length > 0 && (
 <Section id="work" eyebrow={workSection.eyebrow} title={workSection.title} description={workSection.description}>
   <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
     {
@@ -27,3 +29,5 @@ const projects = (await getPortfolio()).filter((p) => p.data.featured).slice(0, 
     </Button>
   </div>
 </Section>
+  )
+}

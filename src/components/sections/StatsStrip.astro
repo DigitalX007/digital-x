@@ -5,6 +5,7 @@ import { stats } from '@/data/home';
 const format = (s: (typeof stats)[number]) => `${s.prefix ?? ''}${s.value.toFixed(s.decimals ?? 0)}${s.suffix ?? ''}`;
 ---
 
+{stats.length > 0 && (
 <section aria-label="Key results" class="py-16 sm:py-20">
   <Container>
     <dl
@@ -35,3 +36,4 @@ const format = (s: (typeof stats)[number]) => `${s.prefix ?? ''}${s.value.toFixe
     </dl>
   </Container>
 </section>
+)}

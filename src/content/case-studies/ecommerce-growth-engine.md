@@ -1,4 +1,6 @@
 ---
+# Example content, not real client work. Set draft: false only once confirmed.
+draft: true
 # PLACEHOLDER: fictional example. Replace with a real client case study before launch.
 title: Rebuilding the growth engine for a fashion e-commerce brand
 client: Direct-to-consumer fashion brand

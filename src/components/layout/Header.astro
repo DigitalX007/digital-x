@@ -4,12 +4,14 @@ import Button from '@/components/ui/Button.astro';
 import Logo from './Logo.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import MobileMenu from './MobileMenu.astro';
-import { mainNav, headerCta } from '@/data/navigation';
+import { headerCta } from '@/data/navigation';
+import { getMainNav } from '@/lib/content';
 import { cleanPath, isActive } from '@/lib/nav';
 import { serviceCategories } from '@/data/services';
 import Icon from '@/components/ui/Icon.astro';
 
 const pathname = cleanPath(Astro.url.pathname);
+const mainNav = await getMainNav();
 ---
 
 <header class="site-header sticky top-0 z-50 border-b border-border/60 bg-bg/75 backdrop-blur-xl">

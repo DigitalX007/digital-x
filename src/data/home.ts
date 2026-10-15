@@ -27,8 +27,6 @@ export const servicesSection = {
     'From marketing and growth to technology and development, we help businesses build, scale and stay ahead in the digital world.',
   flow: ['Strategy', 'Execution', 'Growth'],
   cta: { label: 'View All Services', href: '/services' } satisfies NavLink,
-  /** Decorative card next to the visual. Labels only: no figures until real results exist. */
-  growthCard: { title: 'Digital Growth', labels: ['Traffic', 'Leads', 'Revenue'] },
   /** Floating icon tiles around the logo (icons from src/lib/icons.ts) */
   tiles: ['megaphone', 'search', 'code', 'palette', 'cloud', 'trendingUp', 'smartphone'] satisfies IconName[],
 };
@@ -44,8 +42,8 @@ export interface ProcessStep {
 
 export const processSection: SectionCopy & { deliverablesLabel: string } = {
   eyebrow: 'How we work',
-  title: 'A proven process, from first insight to sustained scale',
-  description: 'Every engagement follows five clear stages, so you always know what’s happening, why, and what comes next.',
+  title: 'A clear process, from first insight to sustained scale',
+  description: 'Our work moves through five clear stages, so you always know what’s happening, why, and what comes next. Each service adapts them to its own work.',
   deliverablesLabel: 'What you get',
 };
 
@@ -92,7 +90,7 @@ export const processSteps: ProcessStep[] = [
     icon: 'trendingUp',
     summary: 'Double down on what works.',
     description:
-      'With proven channels and a solid technical foundation, we expand budgets, markets and features confidently, growing results without growing risk.',
+      'With the strongest channels and a solid technical foundation, we expand budgets, markets and features confidently, growing results without growing risk.',
     deliverables: ['Budget & channel expansion', 'New markets and features', 'Quarterly growth planning'],
   },
 ];
@@ -106,13 +104,12 @@ export interface Stat {
   label: string;
 }
 
-// PLACEHOLDER figures: replace with real, verifiable numbers before launch.
-export const stats: Stat[] = [
-  { value: 120, suffix: '+', label: 'Projects delivered' },
-  { value: 3.5, decimals: 1, suffix: 'x', label: 'Average return on ad spend' },
-  { value: 95, suffix: '%', label: 'Client retention rate' },
-  { value: 12, suffix: '+', label: 'Industries served' },
-];
+/*
+ * Verified figures only. The home and About pages hide the stats strip while this is empty.
+ * Add a number only when the client has confirmed it and can back it up, e.g.
+ *   { value: 40, suffix: '+', label: 'Projects delivered' },
+ */
+export const stats: Stat[] = [];
 
 export const workSection: SectionCopy & { cta: NavLink } = {
   eyebrow: 'Featured work',
@@ -123,7 +120,7 @@ export const workSection: SectionCopy & { cta: NavLink } = {
 
 export const testimonialsSection: SectionCopy & { cta: NavLink } = {
   eyebrow: 'Testimonials',
-  title: 'Trusted by teams who expect results',
+  title: 'What our clients say',
   description: 'What working with Digital X feels like, in our clients’ words.',
   cta: { label: 'Read more testimonials', href: '/testimonials' },
 };
