@@ -8,7 +8,7 @@ export interface SectionCopy {
 }
 
 export const hero = {
-  eyebrow: 'Marketing & Growth · Technology & Development',
+  eyebrow: 'Digital Marketing · Designing & Development',
   heading: {
     before: 'Smarter marketing. Stronger technology. Real',
     highlight: 'growth.',
@@ -24,7 +24,7 @@ export const servicesSection = {
   eyebrow: 'Our services',
   title: { before: 'End-to-End', highlight: 'Digital Solutions' },
   description:
-    'From marketing and growth to technology and development, we help businesses build, scale and stay ahead in the digital world.',
+    'From digital marketing to designing and development, we help businesses build, scale and stay ahead in the digital world.',
   flow: ['Strategy', 'Execution', 'Growth'],
   cta: { label: 'View All Services', href: '/services' } satisfies NavLink,
   /** Floating icon tiles around the logo (icons from src/lib/icons.ts) */

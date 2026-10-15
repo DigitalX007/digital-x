@@ -22,5 +22,5 @@ export interface Testimonial {
 export const testimonials: Testimonial[] = [];
 
 export const testimonialsPage = {
-  categoryLabels: { marketing: 'Marketing & Growth', technology: 'Technology & Development' },
+  categoryLabels: { marketing: 'Digital Marketing', technology: 'Designing & Development' },
 };

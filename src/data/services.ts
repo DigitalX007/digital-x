@@ -46,19 +46,19 @@ export interface ServiceCategory {
 /*
  * Service structure (categories, services, sub-services) is the client's.
  * Summaries, descriptions and outcomes are draft copy for the client to review.
- * Technology & Development sub-services come from the client's earlier service list.
+ * Designing & Development sub-services come from the client's earlier service list.
  * Adding a service here creates its /services/<slug> page and updates the nav,
  * footer, home overview, contact form and sitemap automatically.
  */
 export const serviceCategories: ServiceCategory[] = [
   {
     id: 'marketing',
-    title: 'Marketing & Growth',
+    title: 'Digital Marketing',
     tagline: 'Get discovered. Build trust. Generate demand.',
     description:
       'Paid media, search, AI visibility, social, content and PR planned together and measured against the numbers that matter to your business.',
     icon: 'trendingUp',
-    ctaLabel: 'Explore Marketing Services',
+    ctaLabel: 'Explore Digital Marketing Services',
     services: [
       {
         slug: 'performance-marketing',
@@ -233,12 +233,12 @@ export const serviceCategories: ServiceCategory[] = [
   },
   {
     id: 'technology',
-    title: 'Technology & Development',
+    title: 'Designing & Development',
     tagline: 'Build smarter. Automate work. Scale confidently.',
     description:
       'Websites, apps and software engineered for performance, security and scale, designed to support growth rather than hold it back.',
     icon: 'code',
-    ctaLabel: 'Explore Technology Services',
+    ctaLabel: 'Explore Designing & Development Services',
     services: [
       {
         slug: 'web-development',

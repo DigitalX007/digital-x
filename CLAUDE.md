@@ -1,6 +1,6 @@
 # Digital X — Project Guide
 
-Premium agency website for **Digital X**, a digital technology and growth agency with two service lines: **Marketing & Growth** and **Technology & Development**.
+Premium agency website for **Digital X**, a digital technology and growth agency with two service lines: **Digital Marketing** and **Designing & Development** (category ids stay `marketing` / `technology`, so `/services#marketing` etc. keep working).
 
 ## Stack
 
@@ -73,7 +73,7 @@ Premium agency website for **Digital X**, a digital technology and growth agency
 
 ### Services
 
-**Marketing & Growth**
+**Digital Marketing**
 - Performance Marketing
 - SEO & Search Visibility
 - AI Search Visibility (GEO / AEO, its own service)
@@ -81,7 +81,7 @@ Premium agency website for **Digital X**, a digital technology and growth agency
 - Content & Creative (slug `content-design`)
 - PR & Brand Visibility
 
-**Technology & Development**
+**Designing & Development**
 - Web Development
 - App Development
 - SaaS & Dashboards
