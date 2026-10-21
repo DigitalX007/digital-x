@@ -27,7 +27,7 @@ const mainNav = await getMainNav();
               'relative rounded-full px-3 py-2 text-sm font-medium transition hover:text-highlight',
               active ? 'text-fg' : 'text-muted',
             ];
-            // Services gets a dropdown listing every service (from src/data/services.ts).
+            // Services gets a dropdown with one column per category (from src/data/services.ts).
             if (link.href === '/services') {
               return (
                 <li class="nav-dd relative flex items-center" data-nav-dd>
@@ -47,8 +47,8 @@ const mainNav = await getMainNav();
                   >
                     <Icon name="chevronDown" class="nav-dd-chevron size-4 transition" />
                   </button>
-                  <div id="nav-services-panel" class="nav-dd-panel absolute top-full left-1/2 w-[34rem] -translate-x-1/2 pt-3">
-                    <div class="grid grid-cols-2 gap-6 rounded-2xl border border-border bg-surface p-6 shadow-glow">
+                  <div id="nav-services-panel" class="nav-dd-panel absolute top-full left-1/2 w-[50rem] -translate-x-1/2 pt-3">
+                    <div class="grid grid-cols-3 gap-6 rounded-2xl border border-border bg-surface p-6 shadow-glow">
                       {serviceCategories.map((category) => (
                         <div>
                           <a href={`/services#${category.id}`} class="text-xs font-semibold tracking-[0.14em] text-highlight uppercase hover:text-highlight">

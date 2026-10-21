@@ -5,16 +5,25 @@ import Container from '@/components/ui/Container.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { pages } from '@/data/pages';
+import { breadcrumbSchema, webPageSchema } from '@/lib/seo';
 import { site, whatsappUrl } from '@/data/site';
 import { bookingPage } from '@/data/contact';
 
 const page = pages.book;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Book a call', href: '/book' },
+];
+const jsonLd = [
+  webPageSchema('WebPage', page, new URL('/book', Astro.site).href, Astro.site),
+  breadcrumbSchema(crumbs, Astro.site),
+];
 const { calLink, durationMinutes, location } = site.booking;
 // The embed only loads once a real Cal.com username replaces the placeholder in site.ts.
 const configured = !calLink.includes('YOUR-CAL-USERNAME');
 ---
 
-<PageLayout title={page.title} description={page.description}>
+<PageLayout title={page.title} description={page.description} jsonLd={jsonLd}>
   <PageHeader eyebrow={page.eyebrow} title={page.heading} description={page.intro} />
 
   <section class="py-14 sm:py-20">

@@ -50,15 +50,24 @@ const { links, cta, pathname } = Astro.props;
             {link.label}
           </a>
           {link.href === '/services' && (
-            <ul class="mb-2 ml-4 grid grid-cols-1 gap-x-4 border-l border-border pl-4 sm:grid-cols-2">
-              {serviceCategories.flatMap((c) => c.services).map((service) => (
-                <li>
-                  <a href={`/services/${service.slug}`} class="block rounded-lg px-2 py-1.5 text-sm text-muted transition hover:bg-surface-2 hover:text-highlight">
-                    {service.title}
+            <div class="mb-2 ml-4 grid grid-cols-1 gap-x-4 gap-y-3 border-l border-border pl-4 sm:grid-cols-3">
+              {serviceCategories.map((category) => (
+                <div>
+                  <a href={`/services#${category.id}`} class="block px-2 py-1.5 text-xs font-semibold tracking-[0.14em] text-highlight uppercase">
+                    {category.title}
                   </a>
-                </li>
+                  <ul>
+                    {category.services.map((service) => (
+                      <li>
+                        <a href={`/services/${service.slug}`} class="block rounded-lg px-2 py-1.5 text-sm text-muted transition hover:bg-surface-2 hover:text-highlight">
+                          {service.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
           )}
           </>
         );

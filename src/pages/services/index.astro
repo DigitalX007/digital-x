@@ -4,7 +4,7 @@ import PageHeader from '@/components/sections/PageHeader.astro';
 import ServicesExplorer from '@/components/sections/ServicesExplorer.astro';
 import CtaBanner from '@/components/sections/CtaBanner.astro';
 import { pages } from '@/data/pages';
-import { breadcrumbSchema } from '@/lib/seo';
+import { breadcrumbSchema, servicesListSchema, webPageSchema } from '@/lib/seo';
 
 const page = pages.services;
 const crumbs = [
@@ -13,7 +13,12 @@ const crumbs = [
 ];
 ---
 
-<PageLayout title={page.title} description={page.description} jsonLd={breadcrumbSchema(crumbs, Astro.site)}>
+<PageLayout title={page.title} description={page.description} jsonLd={[
+    webPageSchema('CollectionPage', page, new URL('/services', Astro.site).href, Astro.site),
+    servicesListSchema(Astro.site),
+    breadcrumbSchema(crumbs, Astro.site),
+  ]}
+>
   <PageHeader eyebrow={page.eyebrow} title={page.heading} description={page.intro} />
   <ServicesExplorer />
   <CtaBanner />

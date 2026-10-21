@@ -1,11 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import Container from '@/components/ui/Container.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
-import logo from '@/assets/logo.png';
 import { serviceCategories, servicesPageCopy } from '@/data/services';
-import { site } from '@/data/site';
 
 const copy = servicesPageCopy.orbit;
 const detail = servicesPageCopy.detail;
@@ -24,7 +21,7 @@ const angleFor = (i: number, n: number) => (360 / n) * i;
       <div
         role="tablist"
         aria-label={servicesPageCopy.categoryNavLabel}
-        class="mx-auto mb-10 grid w-full max-w-xl grid-cols-2 gap-1 rounded-full border border-border bg-surface/60 p-1 backdrop-blur lg:mb-12"
+        class="mx-auto mb-10 grid w-full max-w-3xl grid-cols-3 gap-1 rounded-3xl border border-border bg-surface/60 p-1 backdrop-blur sm:rounded-full lg:mb-12"
         data-cat-tabs
       >
         {
@@ -37,7 +34,7 @@ const angleFor = (i: number, n: number) => (360 / n) * i;
               aria-selected={i === 0 ? 'true' : 'false'}
               tabindex={i === 0 ? 0 : -1}
               data-cat={category.id}
-              class="btn flex min-h-11 items-center justify-center gap-2 rounded-full px-3 py-2 text-center text-sm leading-tight font-medium text-muted transition hover:text-highlight aria-selected:bg-action-gradient aria-selected:text-on-accent sm:px-6"
+              class="btn flex min-h-11 items-center justify-center gap-2 rounded-[1.25rem] px-1.5 py-2 text-center text-xs leading-tight font-medium text-muted transition hover:text-highlight aria-selected:bg-action-gradient aria-selected:text-on-accent sm:rounded-full sm:px-5 sm:text-sm"
             >
               <Icon name={category.icon} class="hidden size-4 shrink-0 sm:block" />
               {category.title}
@@ -69,9 +66,10 @@ const angleFor = (i: number, n: number) => (360 / n) * i;
               <div class="orbit-hub">
                 <div class="orbit-hub-glow bg-action-gradient animate-gradient" aria-hidden="true" />
                 <div class="orbit-hub-face">
-                  <Image src={logo} alt="" width={72} height={72} densities={[1, 2]} class="size-16" />
-                  <span class="font-display text-sm font-semibold text-fg">{site.name}</span>
-                  <span class="text-xs text-muted">{category.title}</span>
+                  <span class="bg-action-gradient inline-flex size-12 items-center justify-center rounded-2xl text-on-accent" aria-hidden="true">
+                    <Icon name={category.icon} class="size-6" />
+                  </span>
+                  <span class="mt-2 max-w-[80%] font-display text-lg leading-tight font-semibold text-fg">{category.title}</span>
                 </div>
               </div>
 

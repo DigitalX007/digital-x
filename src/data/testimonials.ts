@@ -1,8 +1,10 @@
+import type { CategoryId } from './services';
+
 export interface Testimonial {
   quote: string;
   role: string;
   company: string;
-  category: 'marketing' | 'technology';
+  category: CategoryId;
   /** Shown on the home page */
   featured?: boolean;
 }
@@ -22,5 +24,5 @@ export interface Testimonial {
 export const testimonials: Testimonial[] = [];
 
 export const testimonialsPage = {
-  categoryLabels: { marketing: 'Digital Marketing', technology: 'Designing & Development' },
+  categoryLabels: { marketing: 'Digital Marketing', technology: 'Development', creative: 'Creative & Content' } satisfies Record<CategoryId, string>,
 };

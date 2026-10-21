@@ -1,7 +1,8 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import PageLayout from '@/layouts/PageLayout.astro';
-import PageHeader from '@/components/sections/PageHeader.astro';
+import ServiceHub from '@/components/sections/ServiceHub.astro';
+import Container from '@/components/ui/Container.astro';
 import ServiceCard from '@/components/sections/ServiceCard.astro';
 import CtaBanner from '@/components/sections/CtaBanner.astro';
 import ProcessSteps from '@/components/sections/ProcessSteps.astro';
@@ -22,7 +23,7 @@ export const getStaticPaths = (() =>
 const { service, category } = Astro.props;
 const copy = servicesPageCopy.detail;
 const related = category.services.filter((s) => s.slug !== service.slug);
-const otherCategory = serviceCategories.find((c) => c.id !== category.id);
+const otherCategories = serviceCategories.filter((c) => c.id !== category.id);
 
 const crumbs = [
   { label: 'Home', href: '/' },
@@ -30,33 +31,85 @@ const crumbs = [
   { label: category.title, href: `/services#${category.id}` },
   { label: service.title, href: `/services/${service.slug}` },
 ];
+// Headline: words in [brackets] get the gradient (odd parts after splitting).
+const headlineParts = service.headline.split(/\[|\]/);
+// Summary + call to action, unless that would push the description past 160 characters.
+const withSuffix = `${service.summary} ${copy.metaSuffix}`;
+const metaDescription = withSuffix.length <= 160 ? withSuffix : service.summary;
 const pageUrl = new URL(cleanPath(Astro.url.pathname), Astro.site ?? Astro.url).href;
 ---
 
 <PageLayout
   title={`${service.title} Services`}
-  description={`${service.summary} ${copy.metaSuffix}`}
+  description={metaDescription}
   jsonLd={[serviceSchema(service, category.title, pageUrl, Astro.site), breadcrumbSchema(crumbs, Astro.site)]}
 >
-  <PageHeader eyebrow={service.badge ? `${category.title} · ${service.badge}` : category.title} title={service.title} description={service.summary}>
-    <Breadcrumbs slot="top" items={crumbs} />
-    <div class="mt-10 flex flex-col gap-3 sm:flex-row">
-      <Button href={`${copy.primaryCtaHref}?service=${service.slug}`} size="lg">
-        {copy.primaryCtaLabel}
-        <Icon name="arrowRight" class="size-4" />
-      </Button>
-      <Button href="/services" variant="secondary" size="lg">{copy.secondaryCtaLabel}</Button>
+  <!-- Hero: details on the left, the service hub on the right (stacks below xl so the hub keeps its width) -->
+  <section class="relative overflow-hidden border-b border-border/60 pt-14 pb-16 sm:pt-20 sm:pb-24">
+    <div
+      class="bg-brand-gradient animate-glow pointer-events-none absolute -top-40 left-1/4 h-80 w-[40rem] max-w-full rounded-full opacity-20 blur-3xl"
+      aria-hidden="true"
+    >
     </div>
-  </PageHeader>
-
-  <Section id="overview">
-    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
-      <div data-reveal>
-        <p class="mb-3 text-sm font-semibold tracking-[0.18em] text-highlight uppercase">{copy.overviewEyebrow}</p>
-        <p class="font-display text-2xl leading-relaxed text-fg sm:text-3xl sm:leading-snug">{service.description}</p>
+    <div class="hero-dots pointer-events-none absolute inset-y-0 right-0 w-1/2" aria-hidden="true"></div>
+    <Container class="relative">
+      <Breadcrumbs items={crumbs} />
+      <div class="grid grid-cols-1 items-center gap-12 xl:grid-cols-[0.8fr_1.2fr] xl:gap-12">
+        <div class="animate-fade-up">
+          <!-- The service name leads the h1 (styled as the eyebrow) so the main keyword is in the heading. -->
+          <h1 class="text-4xl font-bold sm:text-5xl">
+            <span class="mb-4 block font-sans text-sm font-semibold tracking-[0.18em] text-highlight uppercase">
+              {service.badge ? `${service.title} · ${service.badge}` : service.title}
+              <span class="sr-only">: </span>
+            </span>
+            {
+              headlineParts.map((part, i) =>
+                i % 2 === 1 ? <span class="text-gradient animate-gradient">{part}</span> : part,
+              )
+            }
+          </h1>
+          <p class="mt-6 max-w-xl text-lg text-muted">{service.description}</p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Button href={`${copy.primaryCtaHref}?service=${service.slug}`} size="lg">
+              {copy.primaryCtaLabel}
+              <Icon name="arrowRight" class="size-4" />
+            </Button>
+            <Button href={`/services#${service.slug}`} variant="secondary" size="lg">{copy.secondaryCtaLabel}</Button>
+          </div>
+        </div>
+        <div class="mx-auto w-full max-w-3xl animate-fade-up [animation-delay:150ms] xl:max-w-none">
+          <ServiceHub service={service} />
+        </div>
       </div>
-      <div data-reveal style="--reveal-delay: 120ms">
-        <div class="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+    </Container>
+  </section>
+
+  <Section id="included" variant="muted" eyebrow={copy.includedEyebrow} title={copy.includedTitle}>
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-[1.75fr_1fr] lg:gap-8">
+      <ul class="grid gap-4 sm:grid-cols-2">
+        {
+          service.features.map((feature) => (
+            <li data-reveal class="flex items-start gap-4 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+              <span class="bg-action-gradient inline-flex size-10 shrink-0 items-center justify-center rounded-xl text-on-accent">
+                <Icon name={feature.icon ?? 'check'} class="size-5" />
+              </span>
+              <div>
+                <h3 class="font-display font-semibold text-fg">{feature.title}</h3>
+                <p class="mt-1.5 text-sm text-muted">{feature.description}</p>
+                {feature.items && (
+                  <ul class="mt-3 flex flex-wrap gap-2">
+                    {feature.items.map((item) => (
+                      <li class="rounded-full border border-border bg-surface-2 px-3 py-1 text-xs font-medium text-fg">{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <div data-reveal>
+        <div class="rounded-2xl border border-border bg-surface p-6 sm:p-8 lg:sticky lg:top-28">
           <h2 class="text-lg font-semibold">{copy.outcomesTitle}</h2>
           <ul class="mt-5 space-y-4">
             {
@@ -73,35 +126,6 @@ const pageUrl = new URL(cleanPath(Astro.url.pathname), Astro.site ?? Astro.url).
         </div>
       </div>
     </div>
-  </Section>
-
-  <Section id="included" variant="muted" eyebrow={copy.includedEyebrow} title={copy.includedTitle}>
-    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        service.features.map((feature, i) => (
-          <li
-            data-reveal
-            style={`--reveal-delay: ${(i % 3) * 80}ms`}
-            class="flex items-start gap-4 rounded-2xl border border-border bg-surface p-6"
-          >
-            <span class="bg-action-gradient inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-on-accent">
-              <Icon name="check" class="size-5" />
-            </span>
-            <div>
-              <h3 class="font-display font-semibold text-fg">{feature.title}</h3>
-              <p class="mt-1.5 text-sm text-muted">{feature.description}</p>
-              {feature.items && (
-                <ul class="mt-3 flex flex-wrap gap-2">
-                  {feature.items.map((item) => (
-                    <li class="rounded-full border border-border bg-surface-2 px-3 py-1 text-xs font-medium text-fg">{item}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </li>
-        ))
-      }
-    </ul>
   </Section>
 
   <Section
@@ -123,20 +147,31 @@ const pageUrl = new URL(cleanPath(Astro.url.pathname), Astro.site ?? Astro.url).
         ))
       }
     </div>
-    {
-      otherCategory && (
-        <p class="mt-10 text-center" data-reveal>
-          <a
-            href={`/services#${otherCategory.id}`}
-            class="group inline-flex items-center gap-2 font-medium text-fg transition hover:text-highlight"
-          >
-            {copy.otherCategoryPrefix} {otherCategory.title}
-            <Icon name="arrowRight" class="size-4 transition group-hover:translate-x-1" />
-          </a>
-        </p>
-      )
-    }
+    <ul class="mt-10 flex flex-col items-center justify-center gap-x-10 gap-y-3 sm:flex-row" data-reveal>
+      {
+        otherCategories.map((other) => (
+          <li>
+            <a
+              href={`/services#${other.id}`}
+              class="group inline-flex min-h-11 items-center gap-2 font-medium text-fg transition hover:text-highlight"
+            >
+              {copy.otherCategoryPrefix} {other.title}
+              <Icon name="arrowRight" class="size-4 transition group-hover:translate-x-1" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </Section>
 
   <CtaBanner />
 </PageLayout>
+
+<style>
+  /* Faint dot grid behind the hub */
+  .hero-dots {
+    background-image: radial-gradient(color-mix(in srgb, var(--fg) 14%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 70% 60% at 60% 50%, black, transparent);
+  }
+</style>

@@ -44,7 +44,7 @@ export const site: SiteConfig = {
   name: 'Digital X',
   tagline: 'Digital technology & growth agency',
   description:
-    'Digital X helps ambitious brands grow with performance marketing, SEO, content and custom web, app and software development.',
+    'Digital X helps ambitious brands grow with paid media, SEO, branding, content and custom web, app and software development.',
   locale: 'en',
   ogLocale: 'en_US',
   defaultOgImage: '/og-default.jpg',

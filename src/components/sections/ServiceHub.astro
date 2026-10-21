@@ -1,0 +1,306 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import type { Service } from '@/data/services';
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+// First half of the sub-services on the left, the rest on the right.
+const half = Math.ceil(service.features.length / 2);
+const sides = [service.features.slice(0, half), service.features.slice(half)];
+// Icon tints cycle through brand colours so neighbouring cards differ.
+const tints = ['var(--brand-2)', 'var(--brand-4)', 'var(--brand-1)'];
+---
+
+<!--
+  Service hub: the service in a centre card, its sub-services on both sides, joined by
+  connector lines (card → shared vertical line → centre). Decorative summary of the
+  "What's included" section below, so it's hidden from assistive tech.
+  Below sm: centre card on top, cards in a 2-column grid, no connectors.
+-->
+<div class="hub" style={`--n:${half}`} aria-hidden="true">
+  <div class="hub-rings" />
+
+  {
+    sides.map((items, side) => (
+      <ul class:list={['hub-side', side === 0 ? 'hub-left' : 'hub-right']}>
+        {items.map((f, i) => (
+          <li class="hub-card">
+            <span class="hub-icon" style={`--tint:${tints[(i + side) % tints.length]}`}>
+              {f.icon ? <Icon name={f.icon} class="size-[1.15rem]" /> : f.title.charAt(0)}
+            </span>
+            <span class="hub-title">{f.title}</span>
+          </li>
+        ))}
+      </ul>
+    ))
+  }
+
+  <div class="hub-core">
+    <span class="hub-core-icon">
+      <Icon name={service.icon} class="size-7" />
+    </span>
+    <span class="hub-core-title">{service.title}</span>
+    <span class="hub-core-rule" />
+    <span class="hub-core-text">{service.tagline}</span>
+  </div>
+</div>
+
+<style>
+  .hub {
+    --gap: 2.25rem; /* column gap; connectors run through it */
+    --row: 0.9rem; /* gap between cards */
+    --line: color-mix(in srgb, var(--highlight) 55%, transparent);
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 0.8fr) 1fr;
+    grid-template-areas: 'left core right';
+    column-gap: var(--gap);
+    align-items: center;
+  }
+
+  /* Faint concentric rings behind the hub */
+  .hub-rings {
+    position: absolute;
+    inset: -12% 8%;
+    z-index: -1;
+    border-radius: 9999px;
+    background: repeating-radial-gradient(
+      circle at center,
+      transparent 0 70px,
+      color-mix(in srgb, var(--highlight) 10%, transparent) 70px 71px
+    );
+    mask-image: radial-gradient(closest-side, black 55%, transparent);
+  }
+
+  /* ---------- Side columns ---------- */
+  .hub-side {
+    position: relative;
+    display: grid;
+    grid-auto-rows: 1fr;
+    row-gap: var(--row);
+  }
+  .hub-left {
+    grid-area: left;
+  }
+  .hub-right {
+    grid-area: right;
+  }
+  /* Shared vertical line, from the first card's centre to the last card's centre */
+  .hub-side::after {
+    --inset: calc((100% - (var(--n) - 1) * var(--row)) / var(--n) / 2);
+    content: '';
+    position: absolute;
+    top: var(--inset);
+    bottom: var(--inset);
+    width: 2px;
+    background: repeating-linear-gradient(180deg, var(--line) 0 6px, transparent 6px 11px);
+    animation: hub-flow-y 1.6s linear infinite;
+  }
+  .hub-left::after {
+    right: calc(var(--gap) / -2 - 1px);
+  }
+  .hub-right::after {
+    left: calc(var(--gap) / -2 - 1px);
+  }
+
+  .hub-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 4.5rem;
+    padding: 0.75rem 0.85rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    box-shadow: 0 12px 30px -20px color-mix(in srgb, var(--scrim) 60%, transparent);
+    backdrop-filter: blur(10px);
+    transition:
+      translate var(--dur-base) var(--ease-brand),
+      border-color var(--dur-base) var(--ease-brand);
+  }
+  .hub-card:hover {
+    translate: 0 -2px;
+    border-color: color-mix(in srgb, var(--highlight) 50%, var(--border));
+  }
+  /* Connector from the card edge to the shared line, with a dot on the card edge */
+  .hub-card::before,
+  .hub-card::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+  }
+  .hub-card::before {
+    width: calc(var(--gap) / 2);
+    height: 2px;
+    translate: 0 -50%;
+    background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 11px);
+    animation: hub-flow-x 1.6s linear infinite;
+  }
+  .hub-card::after {
+    width: 0.65rem;
+    height: 0.65rem;
+    translate: 0 -50%;
+    border-radius: 9999px;
+    border: 2px solid var(--highlight);
+    background: var(--surface);
+  }
+  .hub-left .hub-card::before {
+    left: 100%;
+  }
+  .hub-left .hub-card::after {
+    right: -0.35rem;
+  }
+  .hub-right .hub-card::before {
+    right: 100%;
+    animation-direction: reverse;
+  }
+  .hub-right .hub-card::after {
+    left: -0.35rem;
+  }
+
+  .hub-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.7rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: color-mix(in srgb, var(--tint) 75%, var(--fg));
+    background: color-mix(in srgb, var(--tint) 14%, var(--surface));
+  }
+  .hub-title {
+    hyphens: manual;
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--fg);
+  }
+
+  /* ---------- Centre card ---------- */
+  .hub-core {
+    grid-area: core;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 15rem;
+    padding: 1.75rem 1rem;
+    border-radius: 1.75rem;
+    text-align: center;
+    color: var(--on-accent);
+    background:
+      linear-gradient(160deg, color-mix(in srgb, var(--on-accent) 18%, transparent), transparent 45%),
+      linear-gradient(150deg, var(--action-via), var(--action-from));
+    box-shadow: 0 30px 60px -28px color-mix(in srgb, var(--brand-2) 80%, transparent);
+    animation: hub-float 6s var(--ease-in-out-brand) infinite alternate;
+  }
+  /* Stubs joining the shared lines to the centre card */
+  .hub-core::before,
+  .hub-core::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: calc(var(--gap) / 2);
+    height: 2px;
+    background: var(--line);
+  }
+  .hub-core::before {
+    right: 100%;
+  }
+  .hub-core::after {
+    left: 100%;
+  }
+  .hub-core-icon {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 9999px;
+    background: var(--on-accent);
+    color: var(--brand-3);
+    box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--scrim) 50%, transparent);
+  }
+  .hub-core-title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .hub-core-rule {
+    width: 2.5rem;
+    height: 2px;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--on-accent) 55%, transparent);
+  }
+  .hub-core-text {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    opacity: 0.92;
+  }
+
+  @keyframes hub-flow-x {
+    to {
+      background-position: 11px 0;
+    }
+  }
+  @keyframes hub-flow-y {
+    to {
+      background-position: 0 11px;
+    }
+  }
+  @keyframes hub-float {
+    from {
+      translate: 0 -4px;
+    }
+    to {
+      translate: 0 4px;
+    }
+  }
+
+  /* ---------- Small screens: stacked, no connectors ---------- */
+  @media (max-width: 39.99rem) {
+    .hub {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas:
+        'core core'
+        'left right';
+      row-gap: var(--row);
+      column-gap: var(--row);
+    }
+    .hub-core {
+      min-height: 0;
+      animation: none;
+    }
+    .hub-side::after,
+    .hub-card::before,
+    .hub-card::after,
+    .hub-core::before,
+    .hub-core::after {
+      display: none;
+    }
+    .hub-card {
+      min-height: 3.75rem;
+      padding: 0.6rem 0.7rem;
+    }
+    .hub-title {
+      font-size: var(--text-xs);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hub-side::after,
+    .hub-card::before,
+    .hub-core {
+      animation: none;
+    }
+  }
+</style>

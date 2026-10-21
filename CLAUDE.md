@@ -1,6 +1,6 @@
 # Digital X — Project Guide
 
-Premium agency website for **Digital X**, a digital technology and growth agency with two service lines: **Digital Marketing** and **Designing & Development** (category ids stay `marketing` / `technology`, so `/services#marketing` etc. keep working).
+Premium agency website for **Digital X**, a digital technology and growth agency with three service lines: **Digital Marketing**, **Development** and **Creative & Content** (category ids `marketing` / `technology` / `creative`; ids stay stable through renames so `/services#<id>` links keep working).
 
 ## Stack
 
@@ -46,15 +46,19 @@ Premium agency website for **Digital X**, a digital technology and growth agency
 - Pass SEO via layout props: `title`, `description`, `image`, `type`, `noindex`, `jsonLd`. `SEO.astro` builds canonical + OG/Twitter URLs from `site` in `astro.config.mjs`.
 - **Content collections** (Markdown, schemas in `src/content.config.ts`) hold long-form content: `src/content/blog`, `src/content/case-studies`, `src/content/portfolio`. Each file name is its URL slug. Query them through the helpers in `src/lib/content.ts`. Portfolio items can link to a case study with `caseStudy: <slug>`. `services` must be valid service slugs, or the build fails. Add a `cover` image to replace the gradient placeholder art.
 - Everything else (About, testimonials, UI labels in `contentCopy.ts`) lives in `src/data/`.
-- **Services page** (`ServicesExplorer.astro`): category tabs (all sizes) → per category a service selector + one detail panel per service, rendered once (no duplicate content). The selector is the rotating orbit on `lg+` (Web Animations API, slows to 0.2× on hover/focus, paused off screen, static with reduced motion; click/arrow keys select, hover doesn't) and chips (`aria-pressed`) below `lg`. Each panel shows what's included and the service's own five stages. `#marketing`/`#technology`/`#<slug>` deep links work, including same-page hash changes. The header has a Services dropdown generated from the services data.
+- **Services page** (`ServicesExplorer.astro`): category tabs (all sizes) → per category a service selector + one detail panel per service, rendered once (no duplicate content). The selector is the rotating orbit on `lg+` (its centre shows the category icon and name) (Web Animations API, slows to 0.2× on hover/focus, paused off screen, static with reduced motion; click/arrow keys select, hover doesn't) and chips (`aria-pressed`) below `lg`. Each panel shows what's included and the service's own five stages. `#marketing`/`#technology`/`#creative`/`#<slug>` deep links work, including same-page hash changes. The header has a Services dropdown generated from the services data.
+- **Service detail pages** (`/services/[slug]`): hero with breadcrumbs, category eyebrow, `headline` (words in `[brackets]` get the gradient), description and CTAs on the left, and `ServiceHub.astro` on the right (side by side from `xl`, stacked below). The hub shows the service (`tagline` in the centre card) with its `features` split half left / half right, joined by animated connector lines; below `sm` it stacks without lines. It's decorative (`aria-hidden`) because "What's included" below lists the same sub-services with descriptions. Each feature has an `icon`. Sub-service content comes from the client's hub PDFs.
+- The closing `CtaBanner` is a compact strip (text left, buttons right on `lg`), used on every page.
 - **Per-service process:** every service in `services.ts` has its own `process` (5 stages: title + description), shown in its Services page panel and in full on `/services/[slug]`. The agency-wide stages (Research → Strategy → Launch → Optimize → Scale, `processSteps` in `home.ts`) are only for the home timeline and About page.
 - **Booking** (`/book`): Cal.com inline embed. Link in `site.booking.calLink` (`src/data/site.ts`). `embed.js` loads after first paint, is themed from tokens, and follows the theme toggle. It falls back to contact form + WhatsApp if the link is still the placeholder, fails, or times out. `/book?service=<slug>` passes the service as booking metadata. Every "Book a call / Free Consultation" CTA links to `/book`.
-- Renamed service slugs need an entry in `redirects` (`astro.config.mjs`), e.g. `content-creative` → `content-design`.
+- Renamed or removed service slugs need an entry in `redirects` (`astro.config.mjs`).
 - `src/data/services.ts` is the single source for services. It drives `/services`, `/services/[slug]` (via `getStaticPaths`), the home overview and the footer. Adding a service there creates its page automatically.
-- Page titles, descriptions and header copy live in `src/data/pages.ts`. Home section copy lives in `src/data/home.ts`. The home services section (`ServicesOverview.astro`) introduces the two categories only: two balanced panels with the category tagline, service-name chips and a CTA (`ctaLabel` in `services.ts`) to `/services#<category>`, each with its own accent (marketing = violet/magenta, technology = cyan/blue) and decorative graphic (growth chart / connected nodes). Descriptions, deliverables and processes belong on the Services pages only. (Hero headline: each sentence of `heading.before` gets its own line on desktop, and `highlight` gets the gradient).
+- Page titles, descriptions and header copy live in `src/data/pages.ts`. Home section copy lives in `src/data/home.ts`. The home services section (`ServicesOverview.astro`) introduces the categories only: one balanced panel per category with the category tagline, service-name chips and a CTA (`ctaLabel` in `services.ts`) to `/services#<category>`, each with its own accent (marketing = violet/magenta, technology = cyan/blue, creative = magenta/cyan) and decorative graphic (growth chart / connected nodes / pen-tool curve). Descriptions, deliverables and processes belong on the Services pages only. (Hero headline: each sentence of `heading.before` gets its own line on desktop, and `highlight` gets the gradient).
 - **Tools & platforms** (Home, sliding logo rows only, no visible heading): `src/data/tools.ts`, grouped by service. Logos come from `simple-icons` at build time (`src/lib/tools.ts`, never shipped to the browser). An unknown icon name fails the build. Tools without an official simple-icons logo are left out, not drawn. Nav links and CTA live in `src/data/navigation.ts`. Contact, WhatsApp and socials live in `src/data/site.ts`.
 - Desktop nav shows at `xl` (1280px+). Below that, `MobileMenu.astro` is used (plain script; its panel is moved to `<body>`, focus-trapped, Esc closes).
-- SEO titles: `SEO.astro` drops the ` | Digital X` suffix when the full title would exceed 60 characters. Aim for meta descriptions of 70–160 characters.
+- SEO titles: `SEO.astro` drops the ` | Digital X` suffix when the full title would exceed 60 characters. Keep page titles keyword-led (e.g. "Digital Marketing, Development & Design Services") and meta descriptions 100–160 characters. Service pages use `summary` + the CTA suffix, falling back to `summary` alone if that would pass 160.
+- Structured data (`src/lib/seo.ts`): Organization (with `@id`, `knowsAbout` and an OfferCatalog of every service) + WebSite on Home; `webPageSchema()` (AboutPage / ContactPage / CollectionPage / WebPage) + breadcrumbs on About, Contact, Blog, Book and Services; `servicesListSchema()` on Services; Service on each service page (provider points to the Organization `@id`); Article on blog posts.
+- Service page h1s start with the service name (styled as the eyebrow), then the `headline`. Blog posts should link to the related `/services/<slug>` pages, not only to /contact.
 - `sitemap-index.xml` comes from `@astrojs/sitemap` (the filter in `astro.config.mjs` excludes noindex pages). `robots.txt` is generated by `src/pages/robots.txt.ts`. The custom 404 is `src/pages/404.astro`, and the Worker returns it with a 404 status.
 - The privacy policy is Markdown in `src/content/legal/privacy.md` (a template to review with the client).
 
@@ -73,19 +77,27 @@ Premium agency website for **Digital X**, a digital technology and growth agency
 
 ### Services
 
-**Digital Marketing**
-- Performance Marketing
-- SEO & Search Visibility
-- AI Search Visibility (GEO / AEO, its own service)
-- Social Media Management
-- Content & Creative (slug `content-design`)
-- PR & Brand Visibility
+Each category has four services (slug in brackets). The header Services dropdown has one column per category.
 
-**Designing & Development**
-- Web Development
-- App Development
-- SaaS & Dashboards
-- Software Development
+**Digital Marketing** (`marketing`)
+- Paid Media & Social (`paid-media-social`)
+- Influencer Marketing (`influencer-marketing`)
+- Search Engine Optimization (`seo`)
+- AI Search Visibility (`ai-search-visibility`)
+
+**Development** (`technology`)
+- Web Development (`web-development`)
+- App Development (`app-development`)
+- Software Development (`software-development`)
+- SaaS & Dashboards (`saas-dashboards`)
+
+**Creative & Content** (`creative`)
+- Logo Design (`logo-design`)
+- Brand Identity (`brand-identity`)
+- Content Strategy (`content-strategy`)
+- UI/UX Design (`ui-ux-design`)
+
+Retired slugs redirect (`astro.config.mjs`): performance-marketing and social-media-management → paid-media-social, content-design and content-creative → content-strategy, pr-brand-visibility → /services.
 
 ### Methodology
 

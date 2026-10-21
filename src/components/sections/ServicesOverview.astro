@@ -92,9 +92,9 @@ const tiles = copy.tiles.map((icon, i) => ({ icon, ...tileLayout[i % tileLayout.
       </div>
     </div>
 
-    <!-- Two category panels. Each has its own accent and decorative graphic (growth chart / connected
-         nodes); the text, service links and CTA stay the focus. -->
-    <div class="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-2">
+    <!-- One panel per category. Each has its own accent and decorative graphic (growth chart /
+         connected nodes / pen-tool curve); the text, service links and CTA stay the focus. -->
+    <div class="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-3">
       {
         serviceCategories.map((category) => (
           <div data-reveal class="h-full">
@@ -122,6 +122,28 @@ const tiles = copy.tiles.map((icon, i) => ({ icon, ...tileLayout[i % tileLayout.
                     ))}
                     <path d="M0 132 C50 122 70 100 110 104 S170 84 200 80 S270 60 300 52 S370 28 400 18 V160 H0Z" fill="url(#ss-mk-area)" />
                     <path class="ss-draw" d="M0 132 C50 122 70 100 110 104 S170 84 200 80 S270 60 300 52 S370 28 400 18" stroke="url(#ss-mk-line)" stroke-width="3" stroke-linecap="round" pathLength="1" vector-effect="non-scaling-stroke" />
+                  </svg>
+                ) : category.id === 'creative' ? (
+                  <svg class="ss-design absolute inset-0 size-full" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" fill="none">
+                    <defs>
+                      <linearGradient id="ss-cr-line" x1="0" x2="1">
+                        <stop offset="0" stop-color="var(--brand-5)" />
+                        <stop offset="1" stop-color="var(--brand-1)" />
+                      </linearGradient>
+                    </defs>
+                    <circle class="ss-blob" cx="250" cy="70" r="46" fill="var(--brand-5)" style="--i:0" />
+                    <circle class="ss-blob" cx="298" cy="70" r="46" fill="var(--brand-1)" style="--i:1" />
+                    <circle class="ss-blob" cx="274" cy="30" r="46" fill="var(--brand-4)" style="--i:2" />
+                    <line class="ss-handle" x1="40" y1="120" x2="100" y2="24" />
+                    <line class="ss-handle" x1="220" y1="58" x2="160" y2="146" />
+                    <circle class="ss-handle-dot" cx="100" cy="24" r="4" />
+                    <circle class="ss-handle-dot" cx="160" cy="146" r="4" />
+                    <path class="ss-draw" d="M40 120 C100 24 160 146 220 58" stroke="url(#ss-cr-line)" stroke-width="3" stroke-linecap="round" pathLength="1" />
+                    <rect class="ss-anchor" x="35" y="115" width="10" height="10" rx="2" />
+                    <rect class="ss-anchor" x="215" y="53" width="10" height="10" rx="2" />
+                    {['--brand-1', '--brand-2', '--brand-4', '--brand-5'].map((c, i) => (
+                      <rect x={276 + i * 22} y="128" width="16" height="16" rx="4" fill={`var(${c})`} class="ss-swatch" style={`--i:${i}`} />
+                    ))}
                   </svg>
                 ) : (
                   <svg class="ss-nodes absolute inset-0 size-full" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" fill="none">
@@ -383,7 +405,15 @@ const tiles = copy.tiles.map((icon, i) => ({ icon, ...tileLayout[i % tileLayout.
     --b: var(--brand-2);
     --acc: var(--primary);
   }
+  .ss-card[data-cat='creative'] {
+    --a: var(--brand-5);
+    --b: var(--brand-1);
+    --acc: color-mix(in srgb, var(--brand-5) 60%, var(--brand-ink));
+  }
   :global(.dark) .ss-card {
+    --acc: color-mix(in srgb, var(--brand-4) 45%, var(--fg));
+  }
+  :global(.dark) .ss-card[data-cat='creative'] {
     --acc: var(--brand-5);
   }
   :global(.dark) .ss-card[data-cat='technology'] {
@@ -469,6 +499,50 @@ const tiles = copy.tiles.map((icon, i) => ({ icon, ...tileLayout[i % tileLayout.
   }
   :global(.js) [data-reveal]:not(.is-visible) .ss-draw {
     stroke-dashoffset: 1;
+  }
+
+  /* Creative graphic: a pen-tool curve draws in; colour shapes and swatches drift gently */
+  .ss-blob {
+    opacity: 0.28;
+    mix-blend-mode: screen;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ss-blob 9s var(--ease-in-out-brand) calc(var(--i) * -3s) infinite alternate;
+  }
+  :global(:root:not(.dark)) .ss-blob {
+    mix-blend-mode: multiply;
+    opacity: 0.22;
+  }
+  .ss-handle {
+    stroke: color-mix(in srgb, var(--fg) 30%, transparent);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+  }
+  .ss-handle-dot {
+    fill: var(--surface);
+    stroke: var(--a);
+    stroke-width: 1.5;
+  }
+  .ss-anchor {
+    fill: var(--surface);
+    stroke: var(--b);
+    stroke-width: 2;
+  }
+  .ss-swatch {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ss-swatch 4s var(--ease-in-out-brand) calc(var(--i) * -1s) infinite alternate;
+  }
+  @keyframes ss-blob {
+    to {
+      translate: 6px -5px;
+      scale: 1.08;
+    }
+  }
+  @keyframes ss-swatch {
+    to {
+      translate: 0 -4px;
+    }
   }
 
   /* Technology graphic: data pulses travel along the links, nodes breathe */

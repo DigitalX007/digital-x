@@ -7,10 +7,19 @@ import ContactForm from '@/components/islands/ContactForm';
 import Container from '@/components/ui/Container.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { pages } from '@/data/pages';
+import { breadcrumbSchema, webPageSchema } from '@/lib/seo';
 import { site, whatsappUrl } from '@/data/site';
 import { budgetOptions, contactForm, contactSidebar, countries, serviceOptions } from '@/data/contact';
 
 const page = pages.contact;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Contact', href: '/contact' },
+];
+const jsonLd = [
+  webPageSchema('ContactPage', page, new URL('/contact', Astro.site).href, Astro.site),
+  breadcrumbSchema(crumbs, Astro.site),
+];
 const channels = [
   { icon: 'mail', label: contactSidebar.emailLabel, value: site.contact.email, href: `mailto:${site.contact.email}` },
   { icon: 'phone', label: contactSidebar.phoneLabel, value: site.contact.phone, href: `tel:${site.contact.phoneHref}` },
@@ -18,7 +27,7 @@ const channels = [
 ] as const;
 ---
 
-<PageLayout title={page.title} description={page.description}>
+<PageLayout title={page.title} description={page.description} jsonLd={jsonLd}>
   <PageHeader eyebrow={page.eyebrow} title={page.heading} description={page.intro} />
 
   <section class="py-16 sm:py-24">

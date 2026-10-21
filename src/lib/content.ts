@@ -50,6 +50,6 @@ export function serviceTitle(slug: string): string {
   return allServices.find(({ service }) => service.slug === slug)?.service.title ?? slug;
 }
 
-export function categoryTitle(id: 'marketing' | 'technology'): string {
+export function categoryTitle(id: string): string {
   return serviceCategories.find((c) => c.id === id)?.title ?? id;
 }

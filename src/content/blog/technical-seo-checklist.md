@@ -45,4 +45,4 @@ Search engines index the mobile version of your site first. Make sure it's fast,
 
 ## Keep it up
 
-Technical SEO isn't a one-off task. Sites change, plugins update and new pages get added. Schedule regular audits so small issues don't quietly grow into big ones. Need a hand? [Talk to our SEO team](/contact).
+Technical SEO isn't a one-off task. Sites change, plugins update and new pages get added. Schedule regular audits so small issues don't quietly grow into big ones. Need a hand? See how our [search engine optimization](/services/seo) service works, or [talk to our SEO team](/contact).

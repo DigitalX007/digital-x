@@ -1,4 +1,9 @@
 import { site } from '@/data/site';
+import { serviceCategories } from '@/data/services';
+
+/** Stable ids so pages can reference the same Organization / WebSite node. */
+const orgId = (url?: string) => (url ? `${url}#organization` : undefined);
+const siteId = (url?: string) => (url ? `${url}#website` : undefined);
 
 /** Organization JSON-LD for the home page. */
 export function organizationSchema(siteUrl: URL | undefined) {
@@ -6,10 +11,25 @@ export function organizationSchema(siteUrl: URL | undefined) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': orgId(url),
     name: site.name,
     description: site.description,
     url,
-    logo: url ? new URL('/favicon.png', url).href : undefined,
+    logo: url ? { '@type': 'ImageObject', url: new URL('/favicon.png', url).href } : undefined,
+    image: url ? new URL(site.defaultOgImage, url).href : undefined,
+    knowsAbout: serviceCategories.flatMap((c) => c.services.map((s) => s.title)),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `${site.name} services`,
+      itemListElement: serviceCategories.map((c) => ({
+        '@type': 'OfferCatalog',
+        name: c.title,
+        itemListElement: c.services.map((s) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: s.title, url: url ? new URL(`/services/${s.slug}`, url).href : undefined },
+        })),
+      })),
+    },
     email: site.contact.email,
     telephone: site.contact.phoneHref,
     contactPoint: {
@@ -28,11 +48,12 @@ export function websiteSchema(siteUrl: URL | undefined) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': siteId(siteUrl?.href),
     name: site.name,
     url: siteUrl?.href,
     description: site.description,
     inLanguage: site.locale,
-    publisher: { '@type': 'Organization', name: site.name },
+    publisher: { '@id': orgId(siteUrl?.href) },
   };
 }
 
@@ -65,7 +86,8 @@ export function serviceSchema(
     category,
     description: service.description,
     url: pageUrl,
-    provider: { '@type': 'Organization', name: site.name, url: siteUrl?.href },
+    provider: { '@type': 'Organization', '@id': orgId(siteUrl?.href), name: site.name, url: siteUrl?.href },
+    areaServed: 'Worldwide',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: `${service.title} services`,
@@ -98,5 +120,40 @@ export function articleSchema(
     },
     mainEntityOfPage: pageUrl,
     image: siteUrl ? new URL(site.defaultOgImage, siteUrl).href : undefined,
+  };
+}
+
+/** WebPage JSON-LD (AboutPage, ContactPage, CollectionPage…) tied to the site and organization. */
+export function webPageSchema(
+  type: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage',
+  page: { title: string; description: string },
+  pageUrl: string,
+  siteUrl: URL | undefined,
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': type,
+    name: page.title,
+    description: page.description,
+    url: pageUrl,
+    inLanguage: site.locale,
+    isPartOf: { '@id': siteId(siteUrl?.href) },
+    about: { '@id': orgId(siteUrl?.href) },
+  };
+}
+
+/** ItemList of every service, for the Services page. */
+export function servicesListSchema(siteUrl: URL | undefined) {
+  const services = serviceCategories.flatMap((c) => c.services);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `${site.name} services`,
+    itemListElement: services.map((s, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: s.title,
+      url: siteUrl ? new URL(`/services/${s.slug}`, siteUrl).href : `/services/${s.slug}`,
+    })),
   };
 }

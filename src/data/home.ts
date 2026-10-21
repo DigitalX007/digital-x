@@ -8,14 +8,14 @@ export interface SectionCopy {
 }
 
 export const hero = {
-  eyebrow: 'Digital Marketing · Designing & Development',
+  eyebrow: 'Digital Marketing · Development · Creative & Content',
   heading: {
     before: 'Smarter marketing. Stronger technology. Real',
     highlight: 'growth.',
     after: '',
   },
   subtext:
-    'One team for performance marketing, SEO, creative and custom web, app and software development, focused on results you can measure.',
+    'One team for paid media, SEO, branding, content and custom web, app and software development, focused on results you can measure.',
   primaryCta: { label: 'Book a Free Strategy Call', href: '/book' } satisfies NavLink,
   secondaryCta: { label: 'View Our Services', href: '/services' } satisfies NavLink,
 };
@@ -24,7 +24,7 @@ export const servicesSection = {
   eyebrow: 'Our services',
   title: { before: 'End-to-End', highlight: 'Digital Solutions' },
   description:
-    'From digital marketing to designing and development, we help businesses build, scale and stay ahead in the digital world.',
+    'From digital marketing and development to creative and content, we help businesses build, scale and stay ahead in the digital world.',
   flow: ['Strategy', 'Execution', 'Growth'],
   cta: { label: 'View All Services', href: '/services' } satisfies NavLink,
   /** Floating icon tiles around the logo (icons from src/lib/icons.ts) */
@@ -128,7 +128,7 @@ export const testimonialsSection: SectionCopy & { cta: NavLink } = {
 export const finalCta = {
   title: 'Ready to grow what’s next?',
   description:
-    'Tell us where you want to be. We’ll show you how to get there with a free, no-obligation consultation and a clear plan of action.',
+    'Book a free, no-obligation consultation call and leave with a clear plan of action.',
   primary: { label: 'Book a Free Strategy Call', href: '/book' } satisfies NavLink,
   secondaryLabel: 'Chat on WhatsApp',
 };

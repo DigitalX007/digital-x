@@ -42,4 +42,4 @@ Without proper analytics and conversion tracking, you're guessing. Set up goals 
 
 ## The bottom line
 
-Fixing these issues rarely requires a full rebuild, but it does require looking at your site the way a first-time visitor would. If you'd like a second pair of eyes, [get in touch](/contact) for a free review.
+Fixing these issues rarely requires a full rebuild, but it does require looking at your site the way a first-time visitor would. Our [web development](/services/web-development) and [UI/UX design](/services/ui-ux-design) teams fix exactly these problems. If you'd like a second pair of eyes, [get in touch](/contact) for a free review.

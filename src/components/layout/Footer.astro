@@ -11,18 +11,20 @@ import { serviceCategories } from '@/data/services';
 const year = new Date().getFullYear();
 const linkClass = 'text-sm text-muted transition hover:text-highlight';
 const mainNav = await getMainNav();
+const emailParts = site.contact.email.split('@');
 ---
 
 <footer class="border-t border-border bg-surface-2/40">
-  <Container class="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12">
-    <div class="lg:col-span-3">
+  <!-- From xl the four columns size to their content and the free space is shared equally between them. -->
+  <Container class="grid gap-12 py-16 sm:grid-cols-2 xl:grid-cols-[repeat(4,auto)] xl:justify-between xl:gap-x-10">
+    <div>
       <Logo />
-      <p class="mt-4 max-w-sm text-sm text-muted">{site.description}</p>
+      <p class="mt-4 max-w-sm text-sm text-muted xl:max-w-64">{site.description}</p>
       <h2 class="sr-only">{footer.socialHeading}</h2>
       <SocialLinks class="mt-6" />
     </div>
 
-    <nav aria-labelledby="footer-company" class="lg:col-span-2">
+    <nav aria-labelledby="footer-company">
       <h2 id="footer-company" class="font-display text-sm font-semibold">{footer.companyHeading}</h2>
       <ul class="mt-4 space-y-3">
         {
@@ -35,9 +37,9 @@ const mainNav = await getMainNav();
       </ul>
     </nav>
 
-    <nav aria-labelledby="footer-services" class="sm:col-span-2 lg:col-span-4">
+    <nav aria-labelledby="footer-services" class="sm:col-span-2 xl:col-span-1">
       <h2 id="footer-services" class="font-display text-sm font-semibold">{footer.servicesHeading}</h2>
-      <div class="mt-4 grid gap-6 sm:grid-cols-2">
+      <div class="mt-4 grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-3 xl:grid-cols-[repeat(3,auto)]">
         {
           serviceCategories.map((category) => (
             <div>
@@ -57,12 +59,14 @@ const mainNav = await getMainNav();
       </div>
     </nav>
 
-    <div class="lg:col-span-3">
+    <div>
       <h2 class="font-display text-sm font-semibold">{footer.contactHeading}</h2>
       <ul class="mt-4 space-y-3">
         <li>
-          <a href={`mailto:${site.contact.email}`} class={`${linkClass} inline-flex items-center gap-2 [overflow-wrap:anywhere]`}>
-            <Icon name="mail" class="size-4 shrink-0" />{site.contact.email}
+          <a href={`mailto:${site.contact.email}`} class={`${linkClass} inline-flex items-center gap-2`}>
+            <Icon name="mail" class="size-4 shrink-0" />
+            <!-- Allow a line break only before the @ in narrow columns -->
+            <span>{emailParts[0]}<wbr />@{emailParts[1]}</span>
           </a>
         </li>
         <li>

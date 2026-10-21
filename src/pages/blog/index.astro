@@ -5,16 +5,25 @@ import PostCard from '@/components/sections/PostCard.astro';
 import CtaBanner from '@/components/sections/CtaBanner.astro';
 import Container from '@/components/ui/Container.astro';
 import { pages } from '@/data/pages';
+import { breadcrumbSchema, webPageSchema } from '@/lib/seo';
 import { blogCopy } from '@/data/contentCopy';
 import { getPosts } from '@/lib/content';
 
 const page = pages.blog;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Blog', href: '/blog' },
+];
+const jsonLd = [
+  webPageSchema('CollectionPage', page, new URL('/blog', Astro.site).href, Astro.site),
+  breadcrumbSchema(crumbs, Astro.site),
+];
 const posts = await getPosts();
 const featured = posts.find((p) => p.data.featured) ?? posts[0];
 const rest = posts.filter((p) => p !== featured);
 ---
 
-<PageLayout title={page.title} description={page.description}>
+<PageLayout title={page.title} description={page.description} jsonLd={jsonLd}>
   <PageHeader eyebrow={page.eyebrow} title={page.heading} description={page.intro} />
   <section class="py-16 sm:py-24" aria-label={page.heading}>
     <Container>

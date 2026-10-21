@@ -10,28 +10,28 @@ export interface PageMeta {
 
 export const pages = {
   home: {
-    title: 'Digital Technology & Growth Agency',
+    title: 'Digital Marketing, Web & App Development Agency',
     description:
-      'Digital X is a digital technology and growth agency. Performance marketing, SEO, content and custom web, app and software development.',
+      'Digital X is a digital marketing and development agency: paid media, SEO, branding, content, and custom web, app and software development.',
     heading: 'Digital X',
     intro: 'Growth marketing and technology, under one roof.',
   },
   about: {
-    title: 'About Us',
-    description: 'Meet Digital X: the team, values and approach behind our marketing and technology work.',
+    title: 'About Our Digital Marketing & Development Team',
+    description: 'Meet Digital X, the digital marketing, development and creative agency that brings strategy, design and engineering together under one roof.',
     eyebrow: 'About',
     heading: 'About Digital X',
     intro:
       'We’re a digital technology and growth agency that brings marketers, designers and engineers together to help ambitious businesses grow.',
   },
   services: {
-    title: 'Services',
+    title: 'Digital Marketing, Development & Design Services',
     description:
-      'Performance marketing, SEO, AI search visibility, social media, content & creative, PR, and web, app, SaaS and software development from Digital X.',
+      'Paid media, influencer marketing, SEO, AI search, web, app and software development, logo and brand identity, content strategy and UI/UX design.',
     eyebrow: 'Services',
-    heading: 'Our Services',
+    heading: 'Digital marketing, development & creative services',
     intro:
-      'From the first click to the finished product: marketing that grows demand and technology that turns it into revenue. Explore what we do across both disciplines.',
+      'Marketing that grows demand, development that turns it into revenue, and creative that makes your brand memorable. Explore what we do across all three.',
   },
   portfolio: {
     title: 'Portfolio',
@@ -51,21 +51,21 @@ export const pages = {
   testimonials: {
     title: 'Testimonials',
     description:
-      'What clients say about working with Digital X on performance marketing, SEO, social media, web and app development.',
+      'What clients say about working with Digital X on digital marketing, development, branding and content.',
     eyebrow: 'Testimonials',
     heading: 'Client Testimonials',
     intro: 'Don’t just take our word for it. Here’s what the teams we work with say about partnering with Digital X.',
   },
   blog: {
-    title: 'Blog',
-    description: 'Insights on growth marketing, SEO, content and building digital products from the Digital X team.',
+    title: 'Digital Marketing & Web Development Blog',
+    description: 'Practical guides on digital marketing, SEO, content, web development and building digital products, from the Digital X team.',
     eyebrow: 'Blog',
-    heading: 'Insights & Ideas',
+    heading: 'Digital marketing & development insights',
     intro: 'Practical advice on marketing, SEO, web development and building digital products that grow.',
   },
   contact: {
-    title: 'Contact',
-    description: 'Get a free consultation. Tell Digital X about your project and we’ll get back to you soon.',
+    title: 'Contact Us for a Free Consultation',
+    description: 'Contact Digital X for a free consultation on digital marketing, SEO, branding or web, app and software development. We reply quickly.',
     eyebrow: 'Contact',
     heading: 'Let’s Talk',
     intro: 'Tell us about your project and get a free consultation.',

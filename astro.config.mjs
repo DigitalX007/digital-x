@@ -26,9 +26,13 @@ export default defineConfig({
   // URLs have no trailing slash (/contact). Output contact.html instead of contact/index.html
   // so Cloudflare serves /contact directly instead of redirecting to /contact/.
   trailingSlash: 'never',
-  // Old service URL keeps working (the page is /services/content-design, titled Content & Creative).
+  // Retired service URLs point to their closest current service.
   redirects: {
-    '/services/content-creative': '/services/content-design',
+    '/services/performance-marketing': '/services/paid-media-social',
+    '/services/social-media-management': '/services/paid-media-social',
+    '/services/content-design': '/services/content-strategy',
+    '/services/content-creative': '/services/content-strategy',
+    '/services/pr-brand-visibility': '/services',
   },
   build: { format: 'file' },
   // Pages are prerendered (static) by default. Only routes with `export const prerender = false`

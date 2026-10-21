@@ -1,12 +1,12 @@
 import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { allServices } from '@/data/services';
+import { allServices, serviceCategories } from '@/data/services';
 import { icons, type IconName } from '@/lib/icons';
 import { accentNames } from '@/lib/accents';
 
 const serviceSlug = z.enum(allServices.map(({ service }) => service.slug) as [string, ...string[]]);
-const categoryId = z.enum(['marketing', 'technology']);
+const categoryId = z.enum(serviceCategories.map((c) => c.id) as [string, ...string[]]);
 const iconName = z.enum(Object.keys(icons) as [IconName, ...IconName[]]);
 const accent = z.enum(accentNames);
 

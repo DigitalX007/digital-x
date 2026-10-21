@@ -33,4 +33,4 @@ Judge performance campaigns on cost per acquisition and return on ad spend. Judg
 
 ## The takeaway
 
-Treat brand and performance as partners, not rivals. Brand makes people want you; performance makes it easy for them to act. If you'd like help finding the right mix for your business, [book a free consultation](/contact).
+Treat brand and performance as partners, not rivals. Brand makes people want you; performance makes it easy for them to act. Our [paid media & social](/services/paid-media-social) and [brand identity](/services/brand-identity) teams work on both sides of that balance. If you'd like help finding the right mix for your business, [book a free consultation](/contact).
