@@ -1,5 +1,6 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
+import HomeBackdrop from '@/components/sections/HomeBackdrop.astro';
 import Hero from '@/components/sections/Hero.astro';
 import ServicesOverview from '@/components/sections/ServicesOverview.astro';
 import ProcessSection from '@/components/sections/ProcessSection.astro';
@@ -15,12 +16,16 @@ const page = pages.home;
 ---
 
 <PageLayout title={page.title} description={page.description} jsonLd={[organizationSchema(Astro.site), websiteSchema(Astro.site)]}>
-  <Hero />
-  <ServicesOverview />
-  <ProcessSection />
-  <StatsStrip />
-  <ToolsSection />
-  <FeaturedWork />
-  <TestimonialsPreview />
-  <CtaBanner />
+  <!-- One shared, symmetric background behind every home section -->
+  <div class="relative isolate">
+    <HomeBackdrop />
+    <Hero />
+    <ServicesOverview />
+    <ProcessSection />
+    <StatsStrip />
+    <ToolsSection />
+    <FeaturedWork />
+    <TestimonialsPreview />
+    <CtaBanner />
+  </div>
 </PageLayout>

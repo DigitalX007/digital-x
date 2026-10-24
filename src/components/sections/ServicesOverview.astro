@@ -20,32 +20,7 @@ const tileLayout = [
 const tiles = copy.tiles.map((icon, i) => ({ icon, ...tileLayout[i % tileLayout.length] }));
 ---
 
-<section id="services" aria-labelledby="services-title" class="services-showcase relative isolate overflow-hidden py-20 sm:py-28">
-  <!-- Background: soft glows + flowing light waves in the corners + faint grid -->
-  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-    <div class="ss-grid absolute inset-0"></div>
-    <div class="ss-glow ss-glow-1"></div>
-    <div class="ss-glow ss-glow-2"></div>
-    <div class="ss-glow ss-glow-3"></div>
-    <svg class="ss-wave ss-wave-tl" viewBox="0 0 600 400" fill="none">
-      <defs>
-        <linearGradient id="ss-wave-a" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="var(--brand-1)"></stop>
-          <stop offset=".5" stop-color="var(--brand-2)"></stop>
-          <stop offset="1" stop-color="var(--brand-4)"></stop>
-        </linearGradient>
-      </defs>
-      <path d="M-40 260C80 120 220 330 360 190S560 20 660 70" stroke="url(#ss-wave-a)" stroke-width="2"></path>
-      <path d="M-40 300C90 170 230 360 370 230S570 70 660 120" stroke="url(#ss-wave-a)" stroke-width="1.2" opacity=".6"></path>
-      <path d="M-40 340C100 220 240 390 380 270S580 120 660 170" stroke="url(#ss-wave-a)" stroke-width=".8" opacity=".35"></path>
-    </svg>
-    <svg class="ss-wave ss-wave-br" viewBox="0 0 600 400" fill="none">
-      <path d="M-40 260C80 120 220 330 360 190S560 20 660 70" stroke="url(#ss-wave-a)" stroke-width="2"></path>
-      <path d="M-40 300C90 170 230 360 370 230S570 70 660 120" stroke="url(#ss-wave-a)" stroke-width="1.2" opacity=".6"></path>
-      <path d="M-40 340C100 220 240 390 380 270S580 120 660 170" stroke="url(#ss-wave-a)" stroke-width=".8" opacity=".35"></path>
-    </svg>
-  </div>
-
+<section id="services" aria-labelledby="services-title" class="relative isolate overflow-hidden py-20 sm:py-28">
   <Container>
     <!-- Header + visual -->
     <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
@@ -222,81 +197,6 @@ const tiles = copy.tiles.map((icon, i) => ({ icon, ...tileLayout[i % tileLayout.
 </section>
 
 <style>
-  /* ---------------- Background ---------------- */
-  .ss-grid {
-    background-image:
-      linear-gradient(to right, color-mix(in srgb, var(--fg) 5%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in srgb, var(--fg) 5%, transparent) 1px, transparent 1px);
-    background-size: 64px 64px;
-    /* alpha mask only */
-    mask-image: radial-gradient(ellipse 70% 60% at 60% 30%, black 20%, transparent 80%);
-  }
-  .ss-glow {
-    position: absolute;
-    border-radius: 9999px;
-    filter: blur(100px);
-    opacity: var(--orb-opacity);
-    animation: ss-drift 20s var(--ease-in-out-brand) infinite alternate;
-  }
-  .ss-glow-1 {
-    top: -8rem;
-    left: -10rem;
-    width: 34rem;
-    height: 34rem;
-    background: var(--brand-3);
-  }
-  .ss-glow-2 {
-    top: 10%;
-    right: -6rem;
-    width: 30rem;
-    height: 30rem;
-    background: var(--brand-4);
-    animation-delay: -7s;
-  }
-  .ss-glow-3 {
-    bottom: -10rem;
-    left: 35%;
-    width: 36rem;
-    height: 26rem;
-    background: var(--brand-2);
-    animation-delay: -13s;
-    opacity: calc(var(--orb-opacity) * 0.7);
-  }
-  .ss-wave {
-    position: absolute;
-    width: 46rem;
-    height: auto;
-    filter: drop-shadow(0 0 12px color-mix(in srgb, var(--brand-2) 70%, transparent));
-    opacity: 0.55;
-  }
-  .ss-wave path {
-    stroke-dasharray: 6 0;
-    animation: ss-wave 12s var(--ease-in-out-brand) infinite alternate;
-  }
-  .ss-wave-tl {
-    top: -4rem;
-    left: -14rem;
-    rotate: -8deg;
-  }
-  .ss-wave-br {
-    right: -16rem;
-    bottom: -6rem;
-    rotate: 172deg;
-  }
-  :global(:root:not(.dark)) .ss-wave {
-    opacity: 0.3;
-  }
-  @keyframes ss-drift {
-    to {
-      transform: translate3d(6%, 8%, 0) scale(1.1);
-    }
-  }
-  @keyframes ss-wave {
-    to {
-      transform: translate3d(-24px, 14px, 0);
-    }
-  }
-
   /* ---------------- Visual ---------------- */
   .ss-visual {
     aspect-ratio: 16 / 10;

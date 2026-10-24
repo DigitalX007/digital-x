@@ -1,0 +1,162 @@
+---
+/*
+  One continuous, mirror-symmetric background for the whole home page (decorative).
+  Sits behind every home section, so sections themselves stay transparent and there are
+  no seams between them. Everything is mirrored around the vertical centre line:
+  glows come in left/right pairs of the same size and timing, and the light waves
+  are one drawing flipped. Reduced motion: animations are switched off globally.
+*/
+const wavePaths = [
+  { d: 'M-40 260C80 120 220 330 360 190S560 20 660 70', w: 2, o: 1 },
+  { d: 'M-40 300C90 170 230 360 370 230S570 70 660 120', w: 1.2, o: 0.6 },
+  { d: 'M-40 340C100 220 240 390 380 270S580 120 660 170', w: 0.8, o: 0.35 },
+];
+// Glow pairs down the page: vertical position (% of page height) and size.
+const pairs = [
+  { y: '6%', size: '34rem', d: '0s' },
+  { y: '30%', size: '30rem', d: '-5s' },
+  { y: '56%', size: '30rem', d: '-10s' },
+  { y: '82%', size: '28rem', d: '-15s' },
+];
+---
+
+<div class="hb pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+  <div class="hb-grid absolute inset-x-0 top-0"></div>
+
+  <div class="hb-glow hb-crown"></div>
+  <div class="hb-glow hb-center" style="--y: 44%"></div>
+  <div class="hb-glow hb-center" style="--y: 94%"></div>
+
+  {
+    pairs.map((p) => (
+      <>
+        <div class="hb-glow hb-side hb-left" style={`--y:${p.y};--size:${p.size};--d:${p.d}`} />
+        <div class="hb-glow hb-side hb-right" style={`--y:${p.y};--size:${p.size};--d:${p.d}`} />
+      </>
+    ))
+  }
+
+  {
+    ['hb-wave-left', 'hb-wave-right'].map((side) => (
+      <svg class={`hb-wave ${side}`} viewBox="0 0 600 400" fill="none">
+        <defs>
+          <linearGradient id={`${side}-grad`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="var(--brand-1)" />
+            <stop offset=".5" stop-color="var(--brand-2)" />
+            <stop offset="1" stop-color="var(--brand-4)" />
+          </linearGradient>
+        </defs>
+        {wavePaths.map((p) => (
+          <path d={p.d} stroke={`url(#${side}-grad)`} stroke-width={p.w} opacity={p.o} />
+        ))}
+      </svg>
+    ))
+  }
+
+  <div class="hb-noise absolute inset-0"></div>
+</div>
+
+<style>
+  /* Grid under the hero, centred so its lines fall evenly on both sides */
+  .hb-grid {
+    height: 70rem;
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--fg) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--fg) 7%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+    background-position: center top;
+    /* alpha mask only */
+    mask-image: radial-gradient(ellipse 60% 70% at 50% 0%, black 30%, transparent 100%);
+  }
+
+  .hb-glow {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(110px);
+    opacity: var(--orb-opacity);
+    animation: hb-breathe 16s var(--ease-in-out-brand) var(--d, 0s) infinite alternate;
+  }
+  /* Centred glows */
+  .hb-crown {
+    top: -18rem;
+    left: 50%;
+    width: min(56rem, 120vw);
+    height: 34rem;
+    margin-left: calc(min(56rem, 120vw) / -2);
+    background: var(--orb-2);
+  }
+  .hb-center {
+    top: var(--y);
+    left: 50%;
+    width: min(44rem, 100vw);
+    height: 24rem;
+    margin-left: calc(min(44rem, 100vw) / -2);
+    background: var(--orb-2);
+    opacity: calc(var(--orb-opacity) * 0.6);
+    --d: -8s;
+  }
+  /* Left/right pairs: same size, same timing, mirrored position */
+  .hb-side {
+    top: var(--y);
+    width: min(var(--size), 70vw);
+    height: min(var(--size), 70vw);
+  }
+  .hb-left {
+    left: calc(min(var(--size), 70vw) / -2);
+    background: var(--orb-1);
+  }
+  .hb-right {
+    right: calc(min(var(--size), 70vw) / -2);
+    background: var(--orb-3);
+  }
+  @keyframes hb-breathe {
+    to {
+      transform: scale(1.12);
+      opacity: calc(var(--orb-opacity) * 0.75);
+    }
+  }
+
+  /* Light waves flanking the services section; the right one is the left one flipped */
+  .hb-wave {
+    position: absolute;
+    top: 50rem;
+    width: 40rem;
+    height: auto;
+    filter: drop-shadow(0 0 12px color-mix(in srgb, var(--brand-2) 70%, transparent));
+    opacity: 0.45;
+  }
+  .hb-wave-left {
+    left: -18rem;
+  }
+  .hb-wave-right {
+    right: -18rem;
+    transform: scaleX(-1);
+  }
+  .hb-wave path {
+    animation: hb-wave 12s var(--ease-in-out-brand) infinite alternate;
+  }
+  :global(:root:not(.dark)) .hb-wave {
+    opacity: 0.25;
+  }
+  @keyframes hb-wave {
+    to {
+      transform: translate3d(-24px, 14px, 0);
+    }
+  }
+
+  .hb-noise {
+    /* Fine grain from an SVG turbulence filter (grayscale, no color) */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+  }
+
+  @media (max-width: 640px) {
+    .hb-glow {
+      filter: blur(70px);
+    }
+    .hb-wave {
+      display: none;
+    }
+  }
+</style>
