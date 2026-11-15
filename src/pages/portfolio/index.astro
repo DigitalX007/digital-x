@@ -2,6 +2,7 @@
 import PageLayout from '@/layouts/PageLayout.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
 import PortfolioFilter from '@/components/sections/PortfolioFilter.astro';
+import PortfolioShowcase from '@/components/sections/PortfolioShowcase.astro';
 import CtaBanner from '@/components/sections/CtaBanner.astro';
 import Container from '@/components/ui/Container.astro';
 import { pages } from '@/data/pages';
@@ -15,8 +16,14 @@ const empty = projects.length === 0;
 ---
 
 <PageLayout title={page.title} description={page.description} noindex={empty}>
-  <PageHeader eyebrow={page.eyebrow} title={page.heading} description={empty ? emptyStates.portfolio.intro : page.intro} />
-  <section class="py-16 sm:py-24" aria-label={page.heading}>
+  <PageHeader
+    eyebrow={page.eyebrow}
+    title={empty ? (page.eyebrow ?? page.heading) : page.heading}
+    highlight={empty ? undefined : page.highlight}
+    description={empty ? emptyStates.portfolio.intro : page.intro}
+  />
+  {!empty && <PortfolioShowcase projects={projects} />}
+  <section class="py-16 sm:py-24" aria-label={page.eyebrow ?? page.heading}>
     <Container>
       {empty ? <EmptyState section="portfolio" /> : <PortfolioFilter projects={projects} />}
     </Container>

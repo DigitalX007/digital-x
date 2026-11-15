@@ -40,6 +40,8 @@ const caseStudies = defineCollection({
       services: z.array(serviceSlug).min(1),
       summary: z.string(),
       duration: z.string(),
+      /** Team size shown on cards, e.g. "6 specialists" */
+      team: z.string().optional(),
       results: z.array(z.object({ value: z.string(), label: z.string() })).min(1).max(4),
       publishDate: z.coerce.date(),
       icon: iconName,

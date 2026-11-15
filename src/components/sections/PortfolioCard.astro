@@ -13,24 +13,126 @@ const { project, headingLevel: Heading = 'h3' } = Astro.props;
 const { data } = project;
 ---
 
-<article
-  class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-glow"
->
-  <ProjectArt accent={data.accent} icon={data.icon} cover={data.cover} coverAlt={data.coverAlt} class="aspect-[16/10]" />
-  <div class="flex flex-1 flex-col p-6">
-    <p class="text-xs font-semibold tracking-[0.14em] text-muted uppercase">
-      {categoryTitle(data.category)} · {data.industry}
-    </p>
-    <Heading class="mt-3 text-xl font-semibold">
-      <a href={`/portfolio/${project.id}`} class="after:absolute after:inset-0">{data.title}</a>
-    </Heading>
-    <p class="mt-2 text-sm text-muted">{data.summary}</p>
-    <div class="mt-auto flex items-center justify-between gap-4 pt-6">
-      <span class="text-gradient font-display text-lg font-bold">{data.result}</span>
-      <span class="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-fg" aria-hidden="true">
-        {portfolioCopy.cardLinkLabel}
-        <Icon name="arrowRight" class="size-4 transition group-hover:translate-x-1" />
-      </span>
+<!-- Tilts toward the pointer (fine pointer + motion allowed only, see script below); a glare follows the cursor. -->
+<article data-tilt class="pf-card group relative flex h-full flex-col rounded-2xl border border-border bg-surface p-2.5">
+  <div class="relative overflow-hidden rounded-xl">
+    <div class="pf-media">
+      <ProjectArt accent={data.accent} icon={data.icon} cover={data.cover} coverAlt={data.coverAlt} class="aspect-video" />
     </div>
+    <span
+      class="absolute top-3 left-3 rounded-full border border-on-accent/25 bg-scrim/60 px-3 py-1 text-xs font-medium text-on-accent backdrop-blur-md"
+    >
+      {categoryTitle(data.category)}
+    </span>
+    <span
+      class="pf-cta bg-action-gradient absolute bottom-3 left-1/2 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-on-accent shadow-glow"
+      aria-hidden="true"
+    >
+      {portfolioCopy.cardLinkLabel}
+      <Icon name="arrowRight" class="size-4" />
+    </span>
   </div>
+
+  <div class="flex flex-1 flex-col px-3.5 pt-5 pb-4">
+    <p class="text-xs font-semibold tracking-[0.14em] text-highlight uppercase">{data.industry}</p>
+    <Heading class="mt-2 text-lg font-semibold">
+      <a href={`/portfolio/${project.id}`} class="transition after:absolute after:inset-0 group-hover:text-highlight">{data.title}</a>
+    </Heading>
+    <p class="mt-2 line-clamp-2 text-sm text-muted">{data.summary}</p>
+    <p class="mt-auto flex items-center gap-2 pt-5 text-sm font-medium">
+      <Icon name="sparkles" class="size-4 shrink-0 text-highlight" />
+      <span class="text-gradient">{data.result}</span>
+    </p>
+  </div>
+  <span class="pf-glare pointer-events-none absolute inset-0 rounded-2xl" aria-hidden="true"></span>
 </article>
+
+<style>
+  .pf-card {
+    --rx: 0deg;
+    --ry: 0deg;
+    --lift: 0px;
+    transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--lift));
+    transition:
+      transform var(--dur-base) var(--ease-brand),
+      border-color var(--dur-base) var(--ease-brand),
+      box-shadow var(--dur-base) var(--ease-brand);
+    will-change: transform;
+  }
+  .pf-card:hover,
+  .pf-card:focus-within {
+    --lift: -6px;
+    border-color: color-mix(in srgb, var(--primary) 50%, transparent);
+    box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--brand-4) 55%, transparent);
+  }
+  /* While the pointer moves the card follows it directly; the transition only eases the return. */
+  .pf-card.is-tilting {
+    transition-duration: 80ms;
+  }
+
+  .pf-media {
+    transition: transform var(--dur-slow) var(--ease-brand);
+  }
+  .pf-card:hover .pf-media,
+  .pf-card:focus-within .pf-media {
+    transform: scale(1.06);
+  }
+
+  .pf-cta {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+    transition:
+      opacity var(--dur-base) var(--ease-brand),
+      transform var(--dur-base) var(--ease-brand);
+  }
+  .pf-card:hover .pf-cta,
+  .pf-card:focus-within .pf-cta {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .pf-glare {
+    opacity: 0;
+    background: radial-gradient(
+      circle at var(--gx, 50%) var(--gy, 0%),
+      color-mix(in srgb, var(--on-accent) 16%, transparent),
+      transparent 55%
+    );
+    transition: opacity var(--dur-base) var(--ease-brand);
+  }
+  .pf-card.is-tilting .pf-glare {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  // 3D tilt + glare. Only for a fine pointer with motion allowed; touch and reduced-motion users get the plain hover lift.
+  const canTilt =
+    matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (canTilt) {
+    const MAX = 7; // degrees
+    document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((card) => {
+      let frame = 0;
+      card.addEventListener('pointermove', (e) => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width;
+          const y = (e.clientY - r.top) / r.height;
+          card.classList.add('is-tilting');
+          card.style.setProperty('--ry', `${(x - 0.5) * MAX * 2}deg`);
+          card.style.setProperty('--rx', `${(0.5 - y) * MAX * 2}deg`);
+          card.style.setProperty('--gx', `${x * 100}%`);
+          card.style.setProperty('--gy', `${y * 100}%`);
+        });
+      });
+      card.addEventListener('pointerleave', () => {
+        cancelAnimationFrame(frame);
+        card.classList.remove('is-tilting');
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+</script>

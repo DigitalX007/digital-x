@@ -9,22 +9,30 @@ interface Props {
 }
 
 const { projects } = Astro.props;
-// Only offer categories that actually have projects.
-const categories = serviceCategories.filter((c) => projects.some((p) => p.data.category === c.id));
+// Only offer categories that actually have projects, each with its count.
+const categories = serviceCategories
+  .map((c) => ({ ...c, count: projects.filter((p) => p.data.category === c.id).length }))
+  .filter((c) => c.count > 0);
 const countLabel = (n: number) => `${n} ${n === 1 ? portfolioCopy.countSingular : portfolioCopy.countPlural}`;
 const chip =
-  'h-10 rounded-full border px-5 text-sm font-medium transition border-border bg-surface/60 text-muted hover:border-highlight/70 hover:text-highlight aria-pressed:border-transparent aria-pressed:bg-action-gradient aria-pressed:text-on-accent';
+  'group/chip inline-flex h-10 items-center gap-2 rounded-full border px-5 text-sm font-medium transition border-border bg-surface/60 text-muted hover:border-highlight/70 hover:text-highlight aria-pressed:border-transparent aria-pressed:bg-action-gradient aria-pressed:text-on-accent';
+const badge =
+  'rounded-full bg-surface-2 px-2 py-0.5 text-xs text-muted group-aria-pressed/chip:bg-on-accent/20 group-aria-pressed/chip:text-on-accent';
 ---
 
 <div data-portfolio-filter>
   <!-- Filter chips need JS, so they only appear once the .js class is set; without JS every project is listed. -->
   <div class="mb-10 hidden flex-wrap items-center justify-between gap-4 [.js_&]:flex">
     <div role="group" aria-label={portfolioCopy.filterLabel} class="flex flex-wrap gap-2">
-      <button type="button" class={chip} data-filter="all" aria-pressed="true">{portfolioCopy.allLabel}</button>
+      <button type="button" class={chip} data-filter="all" aria-pressed="true">
+        {portfolioCopy.allLabel}
+        <span class={badge}>{projects.length}</span>
+      </button>
       {
         categories.map((c) => (
           <button type="button" class={chip} data-filter={c.id} aria-pressed="false">
             {c.title}
+            <span class={badge}>{c.count}</span>
           </button>
         ))
       }
@@ -32,10 +40,10 @@ const chip =
     <p class="text-sm text-muted" aria-live="polite" data-filter-count>{countLabel(projects.length)}</p>
   </div>
 
-  <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+  <ul class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
     {
       projects.map((project, i) => (
-        <li data-category={project.data.category}>
+        <li data-category={project.data.category} style={`view-transition-name: pf-${i}; view-transition-class: pf`}>
           <div data-reveal class="h-full" style={`--reveal-delay: ${(i % 3) * 100}ms`}>
             <PortfolioCard project={project} headingLevel="h2" />
           </div>
@@ -45,22 +53,36 @@ const chip =
   </ul>
 </div>
 
+<style is:global>
+  /* Filtering animates cards to their new places (same-document View Transition). */
+  ::view-transition-group(*.pf) {
+    animation-duration: var(--dur-slow);
+    animation-timing-function: var(--ease-brand);
+  }
+</style>
+
 <script define:vars={{ singular: portfolioCopy.countSingular, plural: portfolioCopy.countPlural }}>
   const root = document.querySelector('[data-portfolio-filter]');
   const buttons = root.querySelectorAll('[data-filter]');
   const items = root.querySelectorAll('[data-category]');
   const count = root.querySelector('[data-filter-count]');
   const valid = new Set([...buttons].map((b) => b.dataset.filter));
+  const animate = 'startViewTransition' in document && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function apply(filter, updateUrl) {
+  function update(filter) {
     let shown = 0;
     items.forEach((item) => {
       const match = filter === 'all' || item.dataset.category === filter;
-      item.hidden = !match;
+      item.toggleAttribute('hidden', !match);
       if (match) shown++;
     });
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
     count.textContent = `${shown} ${shown === 1 ? singular : plural}`;
+  }
+
+  function apply(filter, updateUrl) {
+    if (animate) document.startViewTransition(() => update(filter));
+    else update(filter);
 
     if (updateUrl) {
       const url = new URL(location.href);
@@ -74,5 +96,5 @@ const chip =
 
   // Deep link support: /portfolio?category=technology
   const initial = new URLSearchParams(location.search).get('category');
-  if (initial && valid.has(initial)) apply(initial, false);
+  if (initial && valid.has(initial)) update(initial);
 </script>

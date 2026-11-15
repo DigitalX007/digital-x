@@ -18,7 +18,23 @@ export const caseStudyCopy = {
   backLabel: 'All case studies',
   nextLabel: 'Next case study',
   ctaLabel: 'Start your project',
-  meta: { client: 'Client', industry: 'Industry', duration: 'Duration', services: 'Services' },
+  meta: { client: 'Client', industry: 'Industry', duration: 'Duration', team: 'Team', services: 'Services' },
+  featuredLabel: 'Featured case study',
+  explore: { title: 'Explore work relevant to', highlight: 'your business.' },
+  filterLabel: 'Filter case studies by industry',
+  allLabel: 'All work',
+  emptyFilter: 'No projects in that industry yet.',
+  approach: {
+    eyebrow: 'Our approach',
+    title: 'Results with',
+    highlight: 'context.',
+    intro: 'Every case study is written the same way, so you can see where a project started, what changed and how we measured it.',
+    steps: [
+      { title: 'A clear starting point', text: 'Where the business stood before we began: the problem, the numbers and what was holding growth back.' },
+      { title: 'Documented changes', text: 'What we designed, built or launched, and the reason behind each decision.' },
+      { title: 'Defined measurement', text: 'The metrics we agreed up front and how they moved after launch.' },
+    ],
+  },
 };
 
 export const blogCopy = {

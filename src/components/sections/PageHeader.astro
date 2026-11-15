@@ -4,10 +4,12 @@ import Container from '@/components/ui/Container.astro';
 interface Props {
   eyebrow?: string;
   title: string;
+  /** Optional words after the title, shown in the brand gradient. */
+  highlight?: string;
   description?: string;
 }
 
-const { eyebrow, title, description } = Astro.props;
+const { eyebrow, title, highlight, description } = Astro.props;
 ---
 
 <section class="relative overflow-hidden border-b border-border/60 py-20 sm:py-28">
@@ -23,7 +25,7 @@ const { eyebrow, title, description } = Astro.props;
         <p class="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-highlight">{eyebrow}</p>
       )
     }
-    <h1 class="max-w-3xl text-4xl font-bold sm:text-6xl">{title}</h1>
+    <h1 class="max-w-3xl text-4xl font-bold sm:text-6xl">{title}{highlight && <> <span class="text-gradient">{highlight}</span></>}</h1>
     {description && <p class="mt-6 max-w-2xl text-lg text-muted">{description}</p>}
     <slot />
   </Container>

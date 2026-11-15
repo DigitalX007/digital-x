@@ -2,40 +2,116 @@
 import PageLayout from '@/layouts/PageLayout.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
 import CaseStudyCard from '@/components/sections/CaseStudyCard.astro';
+import CaseStudyApproach from '@/components/sections/CaseStudyApproach.astro';
 import CtaBanner from '@/components/sections/CtaBanner.astro';
 import Container from '@/components/ui/Container.astro';
 import { pages } from '@/data/pages';
 import EmptyState from '@/components/sections/EmptyState.astro';
 import { getCaseStudies } from '@/lib/content';
-import { emptyStates } from '@/data/contentCopy';
+import { caseStudyCopy, emptyStates } from '@/data/contentCopy';
 
 const page = pages.caseStudies;
-const [first, ...rest] = await getCaseStudies();
-const empty = !first;
+const copy = caseStudyCopy;
+const [featured, ...rest] = await getCaseStudies();
+const empty = !featured;
+// Filter pills: one per industry in the grid, in the order they first appear.
+const industries = [...new Set(rest.map((s) => s.data.industry))];
+const pill =
+  'h-10 rounded-full border px-5 text-sm font-medium transition border-border bg-surface/60 text-muted hover:border-highlight/70 hover:text-highlight aria-pressed:border-transparent aria-pressed:bg-action-gradient aria-pressed:text-on-accent';
 ---
 
 <PageLayout title={page.title} description={page.description} noindex={empty}>
-  <PageHeader eyebrow={page.eyebrow} title={page.heading} description={empty ? emptyStates.caseStudies.intro : page.intro} />
-  <section class="py-16 sm:py-24" aria-label={page.heading}>
-    <Container class="space-y-6">
-      {empty && <EmptyState section="caseStudies" />}
-      {
-        first && (
-          <div data-reveal>
-            <CaseStudyCard study={first} wide headingLevel="h2" />
-          </div>
-        )
-      }
-      <div class="grid gap-6 md:grid-cols-2">
-        {
-          rest.map((study, i) => (
-            <div data-reveal style={`--reveal-delay: ${(i % 2) * 100}ms`}>
-              <CaseStudyCard study={study} headingLevel="h2" />
+  <PageHeader
+    eyebrow={page.eyebrow}
+    title={empty ? (page.eyebrow ?? page.heading) : page.heading}
+    highlight={empty ? undefined : page.highlight}
+    description={empty ? emptyStates.caseStudies.intro : page.intro}
+  />
+
+  {
+    empty ? (
+      <section class="py-16 sm:py-24">
+        <Container>
+          <EmptyState section="caseStudies" />
+        </Container>
+      </section>
+    ) : (
+      <>
+        <section class="bg-surface-2/40 py-16 sm:py-20" aria-labelledby="featured-label">
+          <Container>
+            <p id="featured-label" class="mb-6 text-xs font-semibold tracking-[0.18em] text-highlight uppercase">
+              {copy.featuredLabel}
+            </p>
+            <div data-reveal>
+              <CaseStudyCard study={featured} wide headingLevel="h2" />
             </div>
-          ))
-        }
-      </div>
-    </Container>
-  </section>
+          </Container>
+        </section>
+
+        {rest.length > 0 && (
+          <section class="py-16 sm:py-24" aria-labelledby="explore-title" data-case-filter>
+            <Container>
+              <div class="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+                <h2 id="explore-title" class="max-w-xl text-3xl font-bold sm:text-5xl">
+                  {copy.explore.title} <span class="text-gradient">{copy.explore.highlight}</span>
+                </h2>
+                {/* Pills need JS, so they only show once the .js class is set; without JS every study is listed. */}
+                {industries.length > 1 && (
+                  <div role="group" aria-label={copy.filterLabel} class="hidden flex-wrap gap-2 lg:max-w-xl lg:justify-end [.js_&]:flex">
+                    <button type="button" class={pill} data-filter="all" aria-pressed="true">
+                      {copy.allLabel}
+                    </button>
+                    {industries.map((industry) => (
+                      <button type="button" class={pill} data-filter={industry} aria-pressed="false">
+                        {industry}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <ul class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {rest.map((study, i) => (
+                  <li data-industry={study.data.industry}>
+                    <div data-reveal class="h-full" style={`--reveal-delay: ${(i % 2) * 100}ms`}>
+                      <CaseStudyCard study={study} headingLevel="h3" />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <p class="mt-8 text-sm text-muted" data-filter-empty hidden aria-live="polite">
+                {copy.emptyFilter}
+              </p>
+            </Container>
+          </section>
+        )}
+
+        <CaseStudyApproach />
+      </>
+    )
+  }
+
   <CtaBanner />
 </PageLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-case-filter]');
+  if (root) {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const items = root.querySelectorAll<HTMLElement>('[data-industry]');
+    const emptyNote = root.querySelector<HTMLElement>('[data-filter-empty]');
+
+    const apply = (filter: string) => {
+      let shown = 0;
+      items.forEach((item) => {
+        const match = filter === 'all' || item.dataset.industry === filter;
+        item.toggleAttribute('hidden', !match);
+        if (match) shown++;
+      });
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+      emptyNote?.toggleAttribute('hidden', shown > 0);
+    };
+
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter ?? 'all')));
+  }
+</script>

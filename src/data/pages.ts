@@ -5,6 +5,8 @@ export interface PageMeta {
   description: string;
   eyebrow?: string;
   heading: string;
+  /** Optional words after the heading, shown in the brand gradient. */
+  highlight?: string;
   intro: string;
 }
 
@@ -38,15 +40,17 @@ export const pages = {
     description:
       'Selected websites, apps, marketing campaigns and creative work by Digital X, a digital technology and growth agency.',
     eyebrow: 'Portfolio',
-    heading: 'Our Work',
-    intro: 'A selection of marketing campaigns, websites, apps and platforms we’ve delivered for clients across industries.',
+    heading: 'Work that speaks',
+    highlight: 'for itself.',
+    intro: 'Websites, apps, SaaS platforms, campaigns and brands we’ve designed and built for clients across industries.',
   },
   caseStudies: {
     title: 'Case Studies',
     description: 'In-depth case studies showing the strategy and results behind Digital X projects.',
     eyebrow: 'Case Studies',
-    heading: 'Case Studies',
-    intro: 'A closer look at the challenges our clients faced, the approach we took, and the results that followed.',
+    heading: 'The work behind',
+    highlight: 'real growth.',
+    intro: 'Explore the challenges, decisions and measurable progress behind our client projects, from SaaS platforms and apps to full-funnel marketing.',
   },
   testimonials: {
     title: 'Testimonials',
