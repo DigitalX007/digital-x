@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { allServices, serviceCategories } from '@/data/services';
 import { testimonials } from '@/data/testimonials';
-import { mainNav, type ContentSection, type NavLink } from '@/data/navigation';
+import { headerNav, mainNav, navMenus, type ContentSection, type NavLink, type NavMenuItem } from '@/data/navigation';
 
 export type PortfolioEntry = CollectionEntry<'portfolio'>;
 export type CaseStudyEntry = CollectionEntry<'caseStudies'>;
@@ -29,6 +29,18 @@ export async function hasContent(section: ContentSection): Promise<boolean> {
 export async function getMainNav(): Promise<NavLink[]> {
   const visible = await Promise.all(mainNav.map((link) => (link.requires ? hasContent(link.requires) : true)));
   return mainNav.filter((_, i) => visible[i]);
+}
+
+/** Header navigation with each dropdown's items filtered to sections that have content. */
+export async function getHeaderNav() {
+  const keep = async (items: NavMenuItem[]) => {
+    const visible = await Promise.all(items.map((i) => (i.requires ? hasContent(i.requires) : true)));
+    return items.filter((_, i) => visible[i]);
+  };
+  const menus = { work: await keep(navMenus.work.items), company: await keep(navMenus.company.items) };
+  // A group whose dropdown would be empty is dropped.
+  const items = headerNav.filter((item) => item.menu !== 'work' || menus.work.length > 0);
+  return { items, menus };
 }
 
 /** Published posts, newest first. Drafts are only shown in dev. */

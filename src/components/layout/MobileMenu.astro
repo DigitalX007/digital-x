@@ -1,15 +1,22 @@
 ---
-import type { NavLink } from '@/data/navigation';
+import Icon from '@/components/ui/Icon.astro';
+import SocialLinks from './SocialLinks.astro';
+import { navMenus, type HeaderNavItem, type NavLink, type NavMenuItem } from '@/data/navigation';
 import { isActive } from '@/lib/nav';
 import { serviceCategories } from '@/data/services';
+import { whatsappUrl } from '@/data/site';
 
 interface Props {
-  links: NavLink[];
+  items: HeaderNavItem[];
+  menus: { work: NavMenuItem[]; company: NavMenuItem[] };
   cta: NavLink;
   pathname: string;
 }
 
-const { links, cta, pathname } = Astro.props;
+const { items, menus, cta, pathname } = Astro.props;
+const copy = navMenus.mobile;
+const current = (item: HeaderNavItem) => [item.href, ...(item.match ?? [])].some((href) => isActive(href, pathname));
+const row = 'flex w-full items-center justify-between rounded-xl px-4 py-3 font-display text-xl font-medium transition hover:bg-surface-2';
 ---
 
 <!-- Plain-script mobile menu (no React). The panel is moved to <body> on load, because the
@@ -19,7 +26,9 @@ const { links, cta, pathname } = Astro.props;
   data-menu-button
   aria-expanded="false"
   aria-controls="mobile-menu"
-  aria-label="Open menu"
+  aria-label={copy.open}
+  data-label-open={copy.open}
+  data-label-close={copy.close}
   class="inline-flex size-10 items-center justify-center rounded-full border border-border bg-surface/60 text-fg backdrop-blur transition hover:border-highlight/70 hover:bg-surface"
 >
   <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -31,55 +40,100 @@ const { links, cta, pathname } = Astro.props;
 <div
   id="mobile-menu"
   hidden
-  class="animate-menu-in fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-border bg-bg/95 backdrop-blur-xl xl:hidden"
+  class="animate-menu-in fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col border-t border-border bg-bg/95 backdrop-blur-xl lg:hidden"
 >
-  <nav aria-label="Mobile" class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-6 sm:px-6">
-    {
-      links.map((link) => {
-        const active = isActive(link.href, pathname);
-        return (
-          <>
-          <a
-            href={link.href}
-            aria-current={active ? 'page' : undefined}
-            class:list={[
-              'rounded-xl px-4 py-3 font-display text-xl font-medium transition hover:bg-surface-2',
-              active ? 'bg-surface-2 text-fg' : 'text-muted hover:text-highlight',
-            ]}
-          >
-            {link.label}
-          </a>
-          {link.href === '/services' && (
-            <div class="mb-2 ml-4 grid grid-cols-1 gap-x-4 gap-y-3 border-l border-border pl-4 sm:grid-cols-3">
-              {serviceCategories.map((category) => (
-                <div>
-                  <a href={`/services#${category.id}`} class="block px-2 py-1.5 text-xs font-semibold tracking-[0.14em] text-highlight uppercase">
-                    {category.title}
-                  </a>
-                  <ul>
-                    {category.services.map((service) => (
+  <nav aria-label="Mobile" class="mx-auto w-full max-w-3xl flex-1 overflow-y-auto px-4 py-6 sm:px-6">
+    <ul class="space-y-1">
+      {
+        items.map((item) => {
+          const active = current(item);
+          if (!item.menu) {
+            return (
+              <li>
+                <a href={item.href} aria-current={active ? 'page' : undefined} class:list={[row, active ? 'bg-surface-2 text-fg' : 'text-muted hover:text-highlight']}>
+                  {item.label}
+                </a>
+              </li>
+            );
+          }
+          const entries = item.menu === 'work' ? menus.work : item.menu === 'company' ? menus.company : [];
+          return (
+            <li>
+              <details class="group" open={active}>
+                <summary class:list={[row, 'cursor-pointer list-none [&::-webkit-details-marker]:hidden', active ? 'text-fg' : 'text-muted hover:text-highlight']}>
+                  {item.label}
+                  <Icon name="chevronDown" class="size-5 transition group-open:rotate-180" />
+                </summary>
+
+                {item.menu === 'services' ? (
+                  <div class="mt-1 mb-3 ml-4 space-y-4 border-l border-border pl-4">
+                    {serviceCategories.map((category) => (
+                      <div>
+                        <a href={`/services#${category.id}`} class="block px-2 py-1 text-xs font-semibold tracking-[0.14em] text-highlight uppercase">
+                          {category.title}
+                        </a>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2">
+                          {category.services.map((service) => (
+                            <li>
+                              <a href={`/services/${service.slug}`} class="flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm text-muted transition hover:bg-surface-2 hover:text-highlight">
+                                <Icon name={service.icon} class="size-4 shrink-0 text-highlight" />
+                                {service.title}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                    <a href={navMenus.services.viewAll.href} class="inline-flex items-center gap-1.5 px-2 text-sm font-medium text-fg hover:text-highlight">
+                      {navMenus.services.viewAll.label}
+                      <Icon name="arrowRight" class="size-4" />
+                    </a>
+                  </div>
+                ) : (
+                  <ul class="mt-1 mb-3 ml-4 space-y-1 border-l border-border pl-4">
+                    {entries.map((entry) => (
                       <li>
-                        <a href={`/services/${service.slug}`} class="block rounded-lg px-2 py-1.5 text-sm text-muted transition hover:bg-surface-2 hover:text-highlight">
-                          {service.title}
+                        <a href={entry.href} class="flex gap-3 rounded-lg px-2 py-2 transition hover:bg-surface-2">
+                          <Icon name={entry.icon} class="mt-0.5 size-4 shrink-0 text-highlight" />
+                          <span>
+                            <span class="block text-sm font-medium text-fg">{entry.label}</span>
+                            <span class="block text-xs text-muted">{entry.description}</span>
+                          </span>
                         </a>
                       </li>
                     ))}
                   </ul>
-                </div>
-              ))}
-            </div>
-          )}
-          </>
-        );
-      })
-    }
-    <a
-      href={cta.href}
-      class="btn bg-action-gradient gradient-shift shadow-glow mt-6 inline-flex h-13 items-center justify-center rounded-full px-8 font-medium text-on-accent active:scale-[0.97]"
-    >
-      {cta.label}
-    </a>
+                )}
+              </details>
+            </li>
+          );
+        })
+      }
+    </ul>
   </nav>
+
+  <!-- Pinned actions -->
+  <div class="border-t border-border bg-surface/80 px-4 pt-4 pb-6 backdrop-blur-xl sm:px-6">
+    <div class="mx-auto grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-2">
+      <a
+        href={cta.href}
+        class="btn bg-action-gradient gradient-shift shadow-glow inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 font-medium text-on-accent active:scale-[0.97]"
+      >
+        {cta.label}
+        <Icon name="arrowRight" class="size-4" />
+      </a>
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-surface px-6 font-medium text-fg transition hover:border-highlight/70 hover:text-highlight"
+      >
+        <Icon name="whatsapp" class="size-5" />
+        {copy.whatsapp}
+      </a>
+    </div>
+    <SocialLinks class="mx-auto mt-4 max-w-3xl justify-center" />
+  </div>
 </div>
 
 <script>
@@ -88,13 +142,13 @@ const { links, cta, pathname } = Astro.props;
 
   if (button && panel) {
     document.body.appendChild(panel);
-    const FOCUSABLE = 'a[href], button:not([disabled])';
-    const desktop = window.matchMedia('(min-width: 80rem)');
+    const FOCUSABLE = 'a[href], button:not([disabled]), summary';
+    const desktop = window.matchMedia('(min-width: 64rem)');
 
     const setOpen = (open: boolean, { returnFocus = false } = {}) => {
-      panel.hidden = !open;
+      panel.toggleAttribute('hidden', !open);
       button.setAttribute('aria-expanded', String(open));
-      button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      button.setAttribute('aria-label', (open ? button.dataset.labelClose : button.dataset.labelOpen) ?? '');
       button.querySelector('[data-icon-open]')?.classList.toggle('hidden', open);
       button.querySelector('[data-icon-close]')?.classList.toggle('hidden', !open);
       document.body.style.overflow = open ? 'hidden' : '';
@@ -113,10 +167,10 @@ const { links, cta, pathname } = Astro.props;
         setOpen(false, { returnFocus: true });
         return;
       }
-      // Cycle Tab through the menu button + panel links only.
+      // Cycle Tab through the menu button + visible panel items only.
       if (event.key === 'Tab') {
         event.preventDefault();
-        const items = [button, ...panel.querySelectorAll<HTMLElement>(FOCUSABLE)];
+        const items = [button, ...panel.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.offsetParent !== null || el === button);
         const index = items.indexOf(document.activeElement as HTMLElement);
         const step = event.shiftKey ? -1 : 1;
         items[(index + step + items.length) % items.length].focus();
