@@ -19,13 +19,12 @@ const contacts: { icon: IconName; label: string; value: string; href: string; ex
   { icon: 'phone', label: c.call, value: site.contact.phone, href: `tel:${site.contact.phoneHref}` },
   { icon: 'mail', label: c.email, value: site.contact.email, href: `mailto:${site.contact.email}` },
   { icon: 'whatsapp', label: c.whatsapp.label, value: c.whatsapp.value, href: whatsappUrl, external: true },
-  { icon: 'calendar', label: c.book.label, value: c.book.value, href: c.book.href },
 ];
 ---
 
-<!-- Always dark (the `dark` class switches the colour tokens), in both themes.
+<!-- Soft grey-blue shade in light mode, deep navy in dark mode.
      When the page ends with the CTA banner, the banner overlaps the top of the footer. -->
-<footer class="site-footer dark relative bg-bg text-fg">
+<footer class="site-footer relative border-t border-border bg-surface-2 text-fg dark:border-transparent dark:bg-bg">
   <div class="footer-glow pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true"></div>
 
   <Container class="relative grid grid-cols-2 gap-x-6 gap-y-10 pt-16 pb-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr] lg:gap-10">
@@ -71,7 +70,7 @@ const contacts: { icon: IconName; label: string; value: string; href: string; ex
   <div class="relative border-t border-border">
     <Container class="py-10">
       <h2 class="sr-only">{footer.contactHeading}</h2>
-      <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-[repeat(4,auto)] lg:justify-between">
+      <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-[repeat(3,auto)] lg:justify-between">
         {
           contacts.map((item) => (
             <li>

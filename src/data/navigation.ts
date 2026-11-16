@@ -86,7 +86,6 @@ export const footer = {
     call: 'Call us',
     email: 'Email us',
     whatsapp: { label: 'WhatsApp', value: 'Chat with our team' },
-    book: { label: 'Book a call', value: 'Free strategy call', href: '/book' },
   },
   servicesHeading: 'Services',
   contactHeading: 'Get in touch',
