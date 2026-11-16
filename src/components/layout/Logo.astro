@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '@/assets/logo.png';
+import logoLight from '@/assets/logo-light.png';
+import logoDark from '@/assets/logo-dark.png';
 import { site } from '@/data/site';
 import { cn } from '@/lib/cn';
 
@@ -9,9 +10,11 @@ interface Props {
 }
 
 const { class: className } = Astro.props;
+// Wordmark: dark "Digital" for light mode, white "Digital" for dark mode (the gradient X is the same in both).
+const img = 'h-8 w-auto';
 ---
 
-<a href="/" class={cn('flex items-center gap-2 rounded-lg font-display text-lg font-semibold text-fg', className)}>
-  <Image src={logo} alt="" width={40} height={40} densities={[1, 2, 3]} class="size-10" loading="eager" />
-  <span>{site.name}</span>
+<a href="/" class={cn('flex items-center rounded-lg', className)}>
+  <Image src={logoLight} alt={site.name} height={32} densities={[1, 2, 3]} class={cn(img, 'dark:hidden')} loading="eager" />
+  <Image src={logoDark} alt={site.name} height={32} densities={[1, 2, 3]} class={cn(img, 'hidden dark:block')} loading="eager" />
 </a>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 16 444 426" fill="none">
+  <defs>
+    <linearGradient id="dx-main" x1="40" y1="430" x2="460" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B6EF5"/>
+      <stop offset="0.5" stop-color="#C94B9C"/>
+      <stop offset="0.78" stop-color="#E05D82"/>
+      <stop offset="1" stop-color="#F08A48"/>
+    </linearGradient>
+    <linearGradient id="dx-top" x1="30" y1="22" x2="232" y2="212" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7B3FE6"/>
+      <stop offset="1" stop-color="#7A3AE0"/>
+    </linearGradient>
+    <linearGradient id="dx-bottom" x1="262" y1="250" x2="462" y2="435" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B848B4"/>
+      <stop offset="1" stop-color="#DC4C82"/>
+    </linearGradient>
+  </defs>
+  <path d="M318 21H457Q464 21 460 28L192 431Q188 437 181 437H38Q30 437 34 430L309 25Q312 21 318 21Z" fill="url(#dx-main)"/>
+  <path d="M36 21H180Q186 21 189 26L231 87Q233 91 231 94L152 208Q148 213 145 208L31 28Q28 21 36 21Z" fill="url(#dx-top)"/>
+  <path d="M347 246L460 428Q464 437 455 437H313Q308 437 305 432L264 373Q261 368 264 364L341 246Q344 242 347 246Z" fill="url(#dx-bottom)"/>
+</svg>

@@ -1,40 +1,81 @@
 ---
-import Card from '@/components/ui/Card.astro';
 import Icon from '@/components/ui/Icon.astro';
 import type { Testimonial } from '@/data/testimonials';
+import { testimonialsCopy as copy } from '@/data/contentCopy';
 import { cn } from '@/lib/cn';
 
 interface Props {
   testimonial: Testimonial;
   /** Larger quote for a featured testimonial */
   large?: boolean;
+  /** Small label in the corner, e.g. the service category */
   label?: string;
   class?: string;
 }
 
 const { testimonial: t, large = false, label, class: className } = Astro.props;
+const initials = t.name
+  .split(/\s+/)
+  .filter((w) => /^[A-Za-z]/.test(w))
+  .slice(0, 2)
+  .map((w) => w[0]!.toUpperCase())
+  .join('');
+const meta = [t.role, t.company].filter(Boolean).join(', ');
+const stars = t.rating ?? 0;
+const star = 'M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.7 1-5.9L1.5 7.7l5.9-.8L10 1.5z';
+const serviceLabel = t.service ?? label;
 ---
 
-<Card variant={large ? 'gradient' : 'glass'} class={cn('h-full', className)}>
-  <figure class="flex h-full flex-col">
-    <div class="flex items-start justify-between gap-4">
-      <Icon name="quote" class={cn('text-highlight/60', large ? 'size-10' : 'size-8')} />
-      {label && <span class="text-xs font-medium text-muted">{label}</span>}
-    </div>
-    <blockquote class={cn('mt-4 flex-1 text-fg', large && 'font-display text-xl leading-relaxed sm:text-2xl')}>
-      <p>{t.quote}</p>
-    </blockquote>
-    <figcaption class="mt-6 flex items-center gap-3 border-t border-border pt-6">
+<figure
+  class={cn(
+    'relative flex h-full flex-col rounded-2xl border p-6 sm:p-7',
+    large
+      ? 'border-transparent [background:linear-gradient(var(--surface),var(--surface))_padding-box,linear-gradient(120deg,var(--grad-from),var(--grad-via),var(--grad-to))_border-box]'
+      : 'border-border/70 bg-surface/60 backdrop-blur-xl',
+    className,
+  )}
+>
+  <div class="flex items-center justify-between gap-3">
+    {
+      stars > 0 ? (
+        <span class="flex items-center gap-0.5 text-rating" role="img" aria-label={copy.ratingLabel(t.rating!)}>
+          {Array.from({ length: 5 }, (_, i) => (
+            <span class="relative size-4" aria-hidden="true">
+              <svg viewBox="0 0 20 20" class="absolute inset-0 size-4 opacity-25"><path fill="currentColor" d={star} /></svg>
+              {/* Gold part, clipped to the rating so 4.5 shows four and a half stars. */}
+              <span class="absolute inset-y-0 left-0 overflow-hidden" style={`width:${Math.min(Math.max(t.rating! - i, 0), 1) * 100}%`}>
+                <svg viewBox="0 0 20 20" class="size-4 max-w-none"><path fill="currentColor" d={star} /></svg>
+              </span>
+            </span>
+          ))}
+          <span class="ml-1.5 text-xs font-semibold text-fg">{t.rating!.toFixed(1)}</span>
+        </span>
+      ) : (
+        <Icon name="quote" class="size-7 text-highlight/60" />
+      )
+    }
+    <span class="flex items-center gap-2">
+      {t.sample && <span class="rounded-full bg-danger/15 px-2 py-0.5 text-[0.65rem] font-semibold tracking-wide text-danger uppercase">{copy.sampleLabel}</span>}
+      {serviceLabel && <span class="text-right text-xs text-muted">{serviceLabel}</span>}
+    </span>
+  </div>
+
+  <blockquote class={cn('mt-4 flex-1 text-fg', large ? 'font-display text-xl leading-relaxed sm:text-2xl' : 'leading-relaxed')}>
+    <p>“{t.quote}”</p>
+  </blockquote>
+
+  <figcaption class="mt-6 flex items-center gap-3 border-t border-border pt-5">
+    <span class="flex min-w-0 items-center gap-3">
       <span
         class="bg-action-gradient inline-flex size-10 shrink-0 items-center justify-center rounded-full font-display text-sm font-semibold text-on-accent"
         aria-hidden="true"
       >
-        {t.role.charAt(0)}
+        {initials || t.name.charAt(0)}
       </span>
-      <span class="text-left text-sm">
-        <span class="block font-semibold text-fg">{t.role}</span>
-        <span class="block text-muted">{t.company}</span>
+      <span class="min-w-0 text-left text-sm">
+        <span class="block truncate font-semibold text-fg">{t.name}</span>
+        {(meta || t.country) && <span class="block text-muted">{[meta, t.country].filter(Boolean).join(' · ')}</span>}
       </span>
-    </figcaption>
-  </figure>
-</Card>
+    </span>
+  </figcaption>
+</figure>

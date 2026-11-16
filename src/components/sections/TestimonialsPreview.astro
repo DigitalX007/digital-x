@@ -3,37 +3,94 @@ import Section from '@/components/ui/Section.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import TestimonialCard from './TestimonialCard.astro';
+import RatingSummary from './RatingSummary.astro';
 import { testimonialsSection } from '@/data/home';
-import { testimonials } from '@/data/testimonials';
+import { testimonials, testimonialsPage } from '@/data/testimonials';
 
-const featured = testimonials.filter((t) => t.featured).slice(0, 3);
+// Featured reviews first; with six or more, they flow in two rows moving in opposite directions.
+const ordered = [...testimonials.filter((t) => t.featured), ...testimonials.filter((t) => !t.featured)];
+const rows = ordered.length >= 6 ? [ordered.filter((_, i) => i % 2 === 0), ordered.filter((_, i) => i % 2 === 1)] : [ordered];
 ---
 
 {
-  featured.length > 0 && (
-<Section
-  id="testimonials"
-  align="center"
-  eyebrow={testimonialsSection.eyebrow}
-  title={testimonialsSection.title}
-  description={testimonialsSection.description}
->
-  <div class="grid gap-6 md:grid-cols-3">
-    {
-      featured.map((t, i) => (
-        <div data-reveal style={`--reveal-delay: ${i * 100}ms`}>
-          <TestimonialCard testimonial={t} />
-        </div>
-      ))
-    }
-  </div>
+  testimonials.length > 0 && (
+    <Section
+      id="testimonials"
+      align="center"
+      eyebrow={testimonialsSection.eyebrow}
+      title={testimonialsSection.title}
+      description={testimonialsSection.description}
+    >
+      <div class="-mt-4 mb-12 flex justify-center" data-reveal>
+        <RatingSummary testimonials={testimonials} />
+      </div>
 
-  <div class="mt-12 flex justify-center" data-reveal>
-    <Button href={testimonialsSection.cta.href} variant="secondary">
-      {testimonialsSection.cta.label}
-      <Icon name="arrowRight" class="size-4" />
-    </Button>
-  </div>
-</Section>
+      <div class="tm space-y-6" data-reveal="fade">
+        {rows.map((row, r) => (
+          <div class="tm-row" data-dir={r % 2 ? 'right' : 'left'}>
+            <div class="tm-track flex w-max gap-6">
+              {row.map((t) => (
+                <TestimonialCard testimonial={t} label={testimonialsPage.categoryLabels[t.category]} class="w-[20rem] shrink-0 text-left sm:w-[24rem]" />
+              ))}
+              {/* Second copy makes the loop seamless; hidden from assistive tech and keyboard. */}
+              <div class="tm-dup flex gap-6" aria-hidden="true" inert>
+                {row.map((t) => (
+                  <TestimonialCard testimonial={t} label={testimonialsPage.categoryLabels[t.category]} class="w-[20rem] shrink-0 text-left sm:w-[24rem]" />
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-12 flex justify-center" data-reveal>
+        <Button href={testimonialsSection.cta.href} variant="secondary">
+          {testimonialsSection.cta.label}
+          <Icon name="arrowRight" class="size-4" />
+        </Button>
+      </div>
+    </Section>
   )
 }
+
+<style>
+  .tm {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+  .tm-track {
+    animation: tm-left 60s linear infinite;
+  }
+  .tm-row[data-dir='right'] .tm-track {
+    animation-name: tm-right;
+    animation-duration: 70s;
+  }
+  .tm:hover .tm-track,
+  .tm:focus-within .tm-track {
+    animation-play-state: paused;
+  }
+  /* The duplicate sits inside the track, so -50% (minus half a gap) is exactly one copy. */
+  @keyframes tm-left {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-50% - 0.75rem)); }
+  }
+  @keyframes tm-right {
+    from { transform: translateX(calc(-50% - 0.75rem)); }
+    to { transform: translateX(0); }
+  }
+
+  /* Reduced motion: a still, centred grid instead of moving rows. */
+  @media (prefers-reduced-motion: reduce) {
+    .tm {
+      mask-image: none;
+    }
+    .tm-track {
+      width: auto;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: none;
+    }
+    .tm-dup {
+      display: none;
+    }
+  }
+</style>

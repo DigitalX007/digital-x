@@ -1,9 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import Container from '@/components/ui/Container.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
-import logo from '@/assets/logo.png';
+import LogoMark from '@/assets/logo-mark.svg';
 import { serviceCategories } from '@/data/services';
 import { servicesSection as copy } from '@/data/home';
 
@@ -53,7 +52,7 @@ const tiles = copy.tiles.map((icon, i) => ({ icon, ...tileLayout[i % tileLayout.
           <div class="ss-ring ss-ring-2"></div>
           <div class="ss-core">
             <div class="ss-core-glow bg-action-gradient animate-gradient"></div>
-            <Image src={logo} alt="" width={180} height={180} densities={[1, 2]} class="ss-logo" />
+            <LogoMark class="ss-logo" aria-hidden="true" />
           </div>
           {
             tiles.map((t) => (

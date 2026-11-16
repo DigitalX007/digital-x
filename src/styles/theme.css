@@ -22,6 +22,7 @@
   --brand-5: #d14bf7; /* magenta */
   --brand-ink: #060b24; /* darkest navy, used for text on light buttons */
   --whatsapp: #14a44d; /* WhatsApp green, darkened so the white icon meets 3:1 */
+  --rating: #f5b301; /* review stars (decorative; the rating is also given as text) */
   --on-accent: #ffffff; /* text/icons placed on brand gradients */
   --scrim: #000000; /* base for drop shadows */
 }
@@ -119,6 +120,7 @@
   --color-whatsapp: var(--whatsapp);
   --color-on-accent: var(--on-accent);
   --color-scrim: var(--scrim);
+  --color-rating: var(--rating);
 
   /* Font families come from src/styles/fonts.ts (injected as --font-heading / --font-body) */
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;

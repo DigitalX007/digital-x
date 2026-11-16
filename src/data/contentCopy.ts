@@ -73,3 +73,15 @@ export const emptyStates = {
     secondary: { label: 'Book a free strategy call', href: '/book' },
   },
 };
+
+export const testimonialsCopy = {
+  sampleLabel: 'Sample',
+  ratingLabel: (rating: number) => `Rated ${rating} out of 5`,
+  summary: {
+    average: 'average rating',
+    reviews: (n: number) => `${n} ${n === 1 ? 'review' : 'reviews'}`,
+    from: 'from happy clients',
+  },
+  filterLabel: 'Filter reviews by service',
+  allLabel: 'All reviews',
+};

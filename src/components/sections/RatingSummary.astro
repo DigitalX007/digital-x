@@ -1,0 +1,41 @@
+---
+import type { Testimonial } from '@/data/testimonials';
+import { testimonialsCopy as copy } from '@/data/contentCopy';
+import { cn } from '@/lib/cn';
+
+interface Props {
+  testimonials: Testimonial[];
+  class?: string;
+}
+
+// Calculated from the reviews themselves, so the numbers are always real.
+const { testimonials, class: className } = Astro.props;
+const rated = testimonials.filter((t) => t.rating);
+const star = 'M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 15l-5.2 2.7 1-5.9L1.5 7.7l5.9-.8L10 1.5z';
+const average = rated.length ? rated.reduce((sum, t) => sum + t.rating!, 0) / rated.length : 0;
+---
+
+<div class={cn('inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-2xl border border-border/70 bg-surface/60 px-5 py-3 backdrop-blur-xl', className)}>
+  {
+    average > 0 && (
+      <span class="flex items-center gap-2">
+        <span class="flex gap-0.5 text-rating" aria-hidden="true">
+          {Array.from({ length: 5 }, (_, i) => (
+            <span class="relative size-4">
+              <svg viewBox="0 0 20 20" class="absolute inset-0 size-4 opacity-25"><path fill="currentColor" d={star} /></svg>
+              <span class="absolute inset-y-0 left-0 overflow-hidden" style={`width:${Math.min(Math.max(average - i, 0), 1) * 100}%`}>
+                <svg viewBox="0 0 20 20" class="size-4 max-w-none"><path fill="currentColor" d={star} /></svg>
+              </span>
+            </span>
+          ))}
+        </span>
+        <span class="font-display text-lg font-bold text-fg">{average.toFixed(1)}</span>
+        <span class="text-sm text-muted">{copy.summary.average}</span>
+      </span>
+    )
+  }
+  {average > 0 && <span class="hidden h-5 w-px bg-border sm:block" aria-hidden="true" />}
+  <span class="text-sm text-muted">
+    <span class="font-semibold text-fg">{copy.summary.reviews(testimonials.length)}</span> {copy.summary.from}
+  </span>
+</div>

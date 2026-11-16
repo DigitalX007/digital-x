@@ -2,39 +2,55 @@
 import PageLayout from '@/layouts/PageLayout.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
 import TestimonialCard from '@/components/sections/TestimonialCard.astro';
+import RatingSummary from '@/components/sections/RatingSummary.astro';
 import CtaBanner from '@/components/sections/CtaBanner.astro';
 import Container from '@/components/ui/Container.astro';
 import { pages } from '@/data/pages';
 import EmptyState from '@/components/sections/EmptyState.astro';
 import { testimonials, testimonialsPage } from '@/data/testimonials';
-import { emptyStates } from '@/data/contentCopy';
+import { emptyStates, testimonialsCopy as copy } from '@/data/contentCopy';
 
 const page = pages.testimonials;
-const [highlight, ...rest] = testimonials;
-const empty = !highlight;
+const empty = testimonials.length === 0;
+const ordered = [...testimonials.filter((t) => t.featured), ...testimonials.filter((t) => !t.featured)];
 const label = (t: (typeof testimonials)[number]) => testimonialsPage.categoryLabels[t.category];
+const categories = [...new Set(ordered.map((t) => t.category))];
+const pill =
+  'inline-flex h-10 items-center gap-2 rounded-full border px-5 text-sm font-medium transition border-border bg-surface/60 text-muted hover:border-highlight/70 hover:text-highlight aria-pressed:border-transparent aria-pressed:bg-action-gradient aria-pressed:text-on-accent';
 ---
 
 <PageLayout title={page.title} description={page.description} noindex={empty}>
-  <PageHeader eyebrow={page.eyebrow} title={page.heading} description={empty ? emptyStates.testimonials.intro : page.intro} />
+  <PageHeader eyebrow={page.eyebrow} title={page.heading} description={empty ? emptyStates.testimonials.intro : page.intro}>
+    {!empty && <RatingSummary testimonials={testimonials} class="mt-8" />}
+  </PageHeader>
 
-  <section class="py-16 sm:py-24" aria-label={page.heading}>
+  <section class="py-16 sm:py-24" aria-label={page.heading} data-review-filter>
     <Container>
       {empty && <EmptyState section="testimonials" />}
+
       {
-        highlight && (
-          <div data-reveal class="mx-auto max-w-4xl">
-            <TestimonialCard testimonial={highlight} large label={label(highlight)} />
+        categories.length > 1 && (
+          <div role="group" aria-label={copy.filterLabel} class="mb-10 hidden flex-wrap justify-center gap-2 [.js_&]:flex">
+            <button type="button" class={pill} data-filter="all" aria-pressed="true">
+              {copy.allLabel}
+            </button>
+            {categories.map((c) => (
+              <button type="button" class={pill} data-filter={c} aria-pressed="false">
+                {testimonialsPage.categoryLabels[c]}
+              </button>
+            ))}
           </div>
         )
       }
 
       <!-- Masonry-style columns so quotes of different lengths pack neatly -->
-      <div class="mt-6 gap-6 sm:columns-2 lg:columns-3">
+      <div class="gap-6 sm:columns-2 lg:columns-3">
         {
-          rest.map((t, i) => (
-            <div data-reveal class="mb-6 break-inside-avoid" style={`--reveal-delay: ${(i % 3) * 100}ms`}>
-              <TestimonialCard testimonial={t} label={label(t)} />
+          ordered.map((t, i) => (
+            <div data-category={t.category} class="mb-6 break-inside-avoid">
+              <div data-reveal style={`--reveal-delay: ${(i % 3) * 100}ms`}>
+                <TestimonialCard testimonial={t} label={label(t)} />
+              </div>
             </div>
           ))
         }
@@ -44,3 +60,18 @@ const label = (t: (typeof testimonials)[number]) => testimonialsPage.categoryLab
 
   <CtaBanner />
 </PageLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-review-filter]');
+  if (root) {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const items = root.querySelectorAll<HTMLElement>('[data-category]');
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const filter = b.dataset.filter ?? 'all';
+        items.forEach((item) => item.toggleAttribute('hidden', filter !== 'all' && item.dataset.category !== filter));
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      }),
+    );
+  }
+</script>

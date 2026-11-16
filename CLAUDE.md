@@ -71,7 +71,7 @@ Premium agency website for **Digital X**, a digital technology and growth agency
 ### No invented proof
 
 - Never show fabricated client names, logos, testimonials, case studies, results, stats, awards or partnerships. Only add what the client has confirmed.
-- `stats` (`home.ts`) and `testimonials` (`testimonials.ts`) are empty until real content exists; their sections hide themselves.
+- `stats` (`home.ts`) is empty until real numbers exist; its section hides itself. `testimonials.ts` holds real client reviews (`realTestimonials`; name, country, rating, service, quote). Don't name review platforms (Fiverr, Upwork, WhatsApp) anywhere. The rating summary is calculated from the reviews. `sampleTestimonials` only show on the dev server while there are no real ones, never in a build.
 - Portfolio and case study entries with `draft: true` are never published. The current entries are fictional examples kept as templates.
 - While Portfolio, Case Studies or Testimonials has nothing published, its page shows a neutral `EmptyState`, is noindex, is left out of the sitemap (`astro.config.mjs`) and its nav link is hidden (`requires` in `navigation.ts` → `getMainNav()` in `src/lib/content.ts`). Publishing the first entry brings it all back automatically.
 
@@ -122,7 +122,7 @@ Research → Strategy → Launch → Optimize → Scale
   - Scroll reveal: add `data-reveal` (variants `="left" | "right" | "scale" | "fade"`). Items revealed together stagger automatically; override with `style="--reveal-delay: 100ms"`. Handled by `src/scripts/reveal.ts`. Content is only hidden when JS runs and motion is allowed. Don't put `data-reveal` on an element that has its own hover transform; wrap it instead.
   - Count-up numbers: `data-count` + `data-count-to` / `-decimals` / `-prefix` / `-suffix`, or `data-count-text` to animate the first number in text like "+180%". Server-render the final value.
   - Above-the-fold (hero) uses the CSS `animate-fade-up` on load, not `data-reveal`.
-- Logo: `logo.png` in the project root. Serve an optimized version (WebP/SVG if available), never the raw 1.2 MB file.
+- Logo: the "Digital X" wordmark. `src/assets/logo-light.png` (dark text, light mode) and `logo-dark.png` (white text, dark mode), swapped by `Logo.astro` with the theme. The gradient X alone is `src/assets/logo-mark.svg` (home services visual) and `public/favicon.svg` / `favicon.png`. `logo.png` in the root is the old source logo and is not used.
 
 ## Features checklist
 
