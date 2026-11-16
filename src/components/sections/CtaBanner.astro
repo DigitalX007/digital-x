@@ -2,50 +2,95 @@
 import Container from '@/components/ui/Container.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
+import LogoMark from '@/assets/logo-mark.svg';
 import { finalCta } from '@/data/home';
 import { whatsappUrl } from '@/data/site';
 ---
 
-<!-- Compact closing call to action: a slim strip, text left and actions right on large screens. -->
-<section aria-labelledby="cta-title" class="py-12 sm:py-16">
+<!-- Closing call to action. It overlaps the top of the (dark) footer; the footer adds room for it. -->
+<section aria-labelledby="cta-title" class="relative z-10 pt-12 sm:pt-16" data-cta-banner>
   <Container>
     <div
       data-reveal
-      class="bg-action-gradient animate-gradient relative isolate mx-auto flex max-w-5xl flex-col items-center gap-6 overflow-hidden rounded-2xl px-6 py-8 text-center shadow-glow sm:px-10 sm:py-10 lg:flex-row lg:justify-between lg:gap-10 lg:text-left"
+      class="bg-action-gradient animate-gradient relative isolate -mb-20 overflow-hidden rounded-3xl shadow-glow-strong lg:-mb-24"
     >
+      <div class="cta-stripes pointer-events-none absolute inset-y-0 left-0 -z-10 w-1/2" aria-hidden="true"></div>
       <div class="cta-rings pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
-      <div class="max-w-xl">
-        <h2 id="cta-title" class="text-2xl font-bold text-on-accent sm:text-3xl">{finalCta.title}</h2>
-        <p class="mt-2 text-on-accent/90">{finalCta.description}</p>
-      </div>
-      <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
-        <Button href={finalCta.primary.href} variant="light" size="md">
-          {finalCta.primary.label}
-          <Icon name="arrowRight" class="size-4" />
-        </Button>
-        <Button
-          href={whatsappUrl}
-          variant="outline-light"
-          size="md"
-          attrs={{ target: '_blank', rel: 'noopener noreferrer' }}
-        >
-          <Icon name="whatsapp" class="size-5" />
-          {finalCta.secondaryLabel}
-        </Button>
+
+      <div class="grid grid-cols-1 items-center gap-8 px-6 py-10 text-center sm:px-10 sm:py-12 lg:grid-cols-[14rem_1fr_auto] lg:gap-10 lg:py-10 lg:text-left">
+        <!-- Brand mark with orbit rings (decorative, large screens) -->
+        <div class="cta-mark relative mx-auto hidden size-44 lg:block" aria-hidden="true">
+          <span class="cta-orbit cta-orbit-1"></span>
+          <span class="cta-orbit cta-orbit-2"></span>
+          <span class="absolute inset-6 rounded-full bg-on-accent/10 blur-xl"></span>
+          <LogoMark class="cta-x absolute inset-8 size-28" />
+        </div>
+
+        <div class="max-w-xl lg:max-w-none">
+          <h2 id="cta-title" class="text-3xl font-bold text-on-accent sm:text-4xl">{finalCta.title}</h2>
+          <p class="mt-3 text-lg text-on-accent/90">{finalCta.description}</p>
+        </div>
+
+        <div class="flex shrink-0 flex-col justify-center gap-3 sm:flex-row lg:flex-col xl:flex-row">
+          <Button href={finalCta.primary.href} variant="light" size="lg">
+            {finalCta.primary.label}
+            <Icon name="arrowRight" class="size-4" />
+          </Button>
+          <Button href={whatsappUrl} variant="outline-light" size="lg" attrs={{ target: '_blank', rel: 'noopener noreferrer' }}>
+            <Icon name="whatsapp" class="size-5" />
+            {finalCta.secondaryLabel}
+          </Button>
+        </div>
       </div>
     </div>
   </Container>
 </section>
 
 <style>
+  .cta-stripes {
+    background: repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, var(--on-accent) 14%, transparent) 0 2px,
+      transparent 2px 14px
+    );
+    mask-image: radial-gradient(circle at 18% 50%, black 0%, transparent 65%);
+  }
   .cta-rings {
     background:
-      radial-gradient(circle at 12% 20%, color-mix(in srgb, var(--brand-1) 35%, transparent), transparent 35%),
-      radial-gradient(circle at 88% 85%, color-mix(in srgb, var(--brand-5) 35%, transparent), transparent 40%),
-      repeating-radial-gradient(
-        circle at 85% 50%,
-        transparent 0 28px,
-        color-mix(in srgb, var(--on-accent) 7%, transparent) 28px 29px
-      );
+      radial-gradient(circle at 12% 20%, color-mix(in srgb, var(--brand-1) 40%, transparent), transparent 35%),
+      radial-gradient(circle at 88% 85%, color-mix(in srgb, var(--brand-5) 40%, transparent), transparent 40%),
+      repeating-radial-gradient(circle at 85% 50%, transparent 0 28px, color-mix(in srgb, var(--on-accent) 7%, transparent) 28px 29px);
+  }
+  /* the SVG component doesn't get this component's scope attribute, hence :global */
+  .cta-mark :global(.cta-x) {
+    filter: drop-shadow(0 12px 28px color-mix(in srgb, var(--scrim) 45%, transparent))
+      drop-shadow(0 0 18px color-mix(in srgb, var(--on-accent) 35%, transparent));
+    animation: cta-float 6s var(--ease-in-out-brand) infinite alternate;
+  }
+  .cta-orbit {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 1.5px solid color-mix(in srgb, var(--on-accent) 45%, transparent);
+  }
+  .cta-orbit-1 {
+    transform: rotateX(70deg) rotateZ(-20deg);
+    animation: cta-spin 14s linear infinite;
+  }
+  .cta-orbit-2 {
+    inset: -0.75rem;
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--on-accent) 30%, transparent);
+    animation: cta-spin 26s linear infinite reverse;
+  }
+  @keyframes cta-float {
+    to {
+      transform: translateY(-8px) rotate(-3deg);
+    }
+  }
+  @keyframes cta-spin {
+    to {
+      rotate: 360deg;
+    }
   }
 </style>

@@ -17,7 +17,8 @@ const page = pages.home;
 
 <PageLayout title={page.title} description={page.description} jsonLd={[organizationSchema(Astro.site), websiteSchema(Astro.site)]}>
   <!-- One shared, symmetric background behind every home section -->
-  <div class="relative isolate">
+  <!-- z-10: keeps the closing CTA banner above the footer it overlaps -->
+  <div class="relative isolate z-10">
     <HomeBackdrop />
     <Hero />
     <ServicesOverview />

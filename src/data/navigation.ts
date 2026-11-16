@@ -80,7 +80,14 @@ export const navMenus = {
 };
 
 export const footer = {
-  companyHeading: 'Company',
+  companyHeading: 'Quick links',
+  /** "Get in touch" row: label above, value below */
+  contactItems: {
+    call: 'Call us',
+    email: 'Email us',
+    whatsapp: { label: 'WhatsApp', value: 'Chat with our team' },
+    book: { label: 'Book a call', value: 'Free strategy call', href: '/book' },
+  },
   servicesHeading: 'Services',
   contactHeading: 'Get in touch',
   socialHeading: 'Follow us',
