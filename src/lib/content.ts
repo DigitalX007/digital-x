@@ -37,7 +37,7 @@ export async function getHeaderNav() {
     const visible = await Promise.all(items.map((i) => (i.requires ? hasContent(i.requires) : true)));
     return items.filter((_, i) => visible[i]);
   };
-  const menus = { work: await keep(navMenus.work.items), company: await keep(navMenus.company.items) };
+  const menus = { work: await keep(navMenus.work.items) };
   // A group whose dropdown would be empty is dropped.
   const items = headerNav.filter((item) => item.menu !== 'work' || menus.work.length > 0);
   return { items, menus };

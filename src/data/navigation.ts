@@ -34,7 +34,7 @@ export interface NavMenuItem extends NavLink {
 
 export interface HeaderNavItem extends NavLink {
   /** Dropdown shown for this item. `services` is generated from src/data/services.ts. */
-  menu?: 'services' | 'work' | 'company';
+  menu?: 'services' | 'work';
   /** Extra paths that mark this item as current, e.g. /case-studies for "Work". */
   match?: string[];
 }
@@ -42,8 +42,8 @@ export interface HeaderNavItem extends NavLink {
 export const headerNav: HeaderNavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services', menu: 'services' },
-  { label: 'Work', href: '/portfolio', menu: 'work', match: ['/case-studies'] },
-  { label: 'Company', href: '/about', menu: 'company', match: ['/testimonials'] },
+  { label: 'Work', href: '/portfolio', menu: 'work', match: ['/case-studies', '/testimonials'] },
+  { label: 'About Us', href: '/about' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
 ];
@@ -61,17 +61,11 @@ export const navMenus = {
     items: [
       { label: 'Portfolio', href: '/portfolio', description: 'Websites, apps, campaigns and brands', icon: 'layout', requires: 'portfolio' },
       { label: 'Case Studies', href: '/case-studies', description: 'The challenge, the approach and the results', icon: 'fileText', requires: 'caseStudies' },
+      { label: 'Testimonials', href: '/testimonials', description: 'What our clients say about us', icon: 'star', requires: 'testimonials' },
     ] satisfies NavMenuItem[],
     featuredLabel: 'Latest case study',
     featuredCta: 'Read the case study',
     proof: { label: (count: number) => `from ${count} client reviews`, href: '/testimonials' },
-  },
-  company: {
-    items: [
-      { label: 'About us', href: '/about', description: 'Who we are and what we stand for', icon: 'users' },
-      { label: 'Our process', href: '/about#process', description: 'Research, strategy, launch, optimize, scale', icon: 'refresh' },
-      { label: 'Testimonials', href: '/testimonials', description: 'What our clients say about us', icon: 'star', requires: 'testimonials' },
-    ] satisfies NavMenuItem[],
   },
   /** Accessible name of each dropdown's toggle button */
   toggleLabel: (label: string) => `Show ${label.toLowerCase()} menu`,

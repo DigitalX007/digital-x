@@ -167,26 +167,6 @@ const menuLink =
                     </div>
                   </div>
                 )}
-
-                {item.menu === 'company' && (
-                  <div id={panelId} class="nav-dd-panel absolute top-full left-0 w-[22rem] pt-2">
-                    <ul class="space-y-1 rounded-2xl border border-border bg-surface p-3 shadow-glow">
-                      {menus.company.map((entry) => (
-                        <li>
-                          <a href={entry.href} class={menuLink}>
-                            <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-highlight">
-                              <Icon name={entry.icon} class="size-4" />
-                            </span>
-                            <span>
-                              <span class="block text-sm font-medium text-fg transition group-hover/item:text-highlight">{entry.label}</span>
-                              <span class="block text-xs text-muted">{entry.description}</span>
-                            </span>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
               </li>
             );
           })
