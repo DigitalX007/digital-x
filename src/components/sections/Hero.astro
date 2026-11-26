@@ -3,6 +3,7 @@ import Container from '@/components/ui/Container.astro';
 import Button from '@/components/ui/Button.astro';
 import GradientText from '@/components/ui/GradientText.astro';
 import Icon from '@/components/ui/Icon.astro';
+import LogoMark from '@/assets/logo-mark.svg';
 import { hero } from '@/data/home';
 import { serviceCategories } from '@/data/services';
 
@@ -11,13 +12,27 @@ import { serviceCategories } from '@/data/services';
 const sentences = hero.heading.before.split(/(?<=[.!?])\s+/);
 const leading = sentences.slice(0, -1);
 const lastSentence = sentences.at(-1) ?? '';
+
+// Interactive banner: the three service chips float around the logo mark at different depths.
+const chipLayout = [
+  { x: '-6%', y: '12%', z: 90, delay: '0s' },
+  { x: '62%', y: '4%', z: 140, delay: '-2.5s' },
+  { x: '58%', y: '74%', z: 110, delay: '-4.5s' },
+];
+const chips = serviceCategories.map((category, i) => ({ ...category, ...chipLayout[i % chipLayout.length] }));
 ---
 
-<section class="relative isolate">
+<!-- Interactive banner: moving the pointer tilts the 3D scene and shifts its layers (parallax),
+     and a light spot follows the cursor. The script only writes CSS variables; everything else
+     is CSS. Touch screens and reduced motion get the static scene. -->
+<section class="hero relative isolate" data-hero>
   <!-- Soft radial mesh behind the headline (CSS only; drifts slowly, still with reduced motion) -->
   <div class="hero-mesh pointer-events-none absolute inset-x-0 top-0 -z-10 mx-auto h-[46rem] w-full max-w-6xl" aria-hidden="true"></div>
-  <Container class="flex flex-col items-center pt-20 pb-24 text-center sm:pt-28 sm:pb-32 lg:pt-36 lg:pb-36">
-    <div class="flex flex-col items-center">
+  <!-- Light spot that follows the pointer -->
+  <div class="hero-spot pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <Container class="grid grid-cols-1 items-center gap-12 pt-20 pb-24 text-center sm:pt-28 sm:pb-32 lg:grid-cols-[1.05fr_0.95fr] lg:pt-24 lg:pb-28 lg:text-left">
+    <div class="flex flex-col items-center lg:items-start">
       <p class="hero-glass animate-fade-up inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-muted backdrop-blur-xl sm:text-sm">
         <span class="relative flex size-2" aria-hidden="true">
           <span class="bg-brand-gradient absolute inset-0 animate-ping rounded-full opacity-60"></span>
@@ -26,55 +41,65 @@ const lastSentence = sentences.at(-1) ?? '';
         {hero.eyebrow}
       </p>
 
-      <h1 class="animate-fade-up mt-6 text-5xl sm:text-6xl lg:text-7xl" style="animation-delay: 80ms">
+      <h1 class="animate-fade-up mt-6 text-5xl sm:text-6xl lg:text-5xl 2xl:text-6xl" style="animation-delay: 80ms">
         {leading.map((line) => <span class="lg:block">{line} </span>)}
         <span class="lg:block">
           {lastSentence}{' '}<GradientText class="animate-gradient">{hero.heading.highlight}</GradientText>{hero.heading.after}
         </span>
       </h1>
 
-      <p
-        class="animate-fade-up mx-auto mt-6 max-w-2xl text-lg text-muted sm:text-xl"
-        style="animation-delay: 160ms"
-      >
+      <p class="animate-fade-up mt-6 max-w-2xl text-lg text-muted sm:text-xl lg:max-w-xl" style="animation-delay: 160ms">
         {hero.subtext}
       </p>
 
-      <div
-        class="animate-fade-up mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:justify-center"
-        style="animation-delay: 240ms"
-      >
+      <div class="animate-fade-up mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:justify-center" style="animation-delay: 240ms">
         <Button href={hero.primaryCta.href} size="lg">
           {hero.primaryCta.label}
           <Icon name="arrowRight" class="size-4" />
         </Button>
         <Button href={hero.secondaryCta.href} variant="secondary" size="lg">{hero.secondaryCta.label}</Button>
       </div>
+    </div>
 
-      <!-- Glass strip: the three service lines, each linking to its category on /services -->
-      <ul class="hero-glass animate-fade-up mt-12 flex flex-col gap-1 rounded-2xl p-1.5 backdrop-blur-xl sm:flex-row sm:rounded-full" style="animation-delay: 320ms">
+    <!-- 3D scene -->
+    <div class="hero-scene animate-fade-up relative mx-auto w-full max-w-xl" style="animation-delay: 200ms" data-scene>
+      <div class="hero-stage" aria-hidden="true">
+        <div class="hero-disc hero-disc-a"></div>
+        <div class="hero-disc hero-disc-b"><i></i></div>
+        <div class="hero-disc hero-disc-c"><i></i></div>
+        <div class="hero-mark"><LogoMark class="size-full" /></div>
+        <div class="hero-mark hero-mark-reflection"><LogoMark class="size-full" /></div>
+      </div>
+      <ul class="hero-chips" aria-label="Our service lines">
         {
-          serviceCategories.map((category) => (
-            <li>
-              <a
-                href={`/services#${category.id}`}
-                class="flex items-center gap-2.5 rounded-full px-4 py-2 text-sm font-medium text-fg transition hover:bg-surface-2/70 hover:text-highlight"
-              >
-                <span class="bg-action-gradient shadow-glow inline-flex size-7 items-center justify-center rounded-full text-on-accent">
-                  <Icon name={category.icon} class="size-3.5" />
+          chips.map((chip) => (
+            <li class="hero-chip" style={`--x:${chip.x};--y:${chip.y};--z:${chip.z}px;--delay:${chip.delay}`}>
+              <a href={`/services#${chip.id}`} class="hero-glass flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium text-fg backdrop-blur-xl transition hover:text-highlight">
+                <span class="bg-action-gradient shadow-glow inline-flex size-9 shrink-0 items-center justify-center rounded-xl text-on-accent">
+                  <Icon name={chip.icon} class="size-4" />
                 </span>
-                {category.title}
+                <span>
+                  <span class="block">{chip.title}</span>
+                  <span class="block text-xs font-normal text-muted">{chip.ctaLabel}</span>
+                </span>
               </a>
             </li>
           ))
         }
       </ul>
     </div>
-
   </Container>
 </section>
 
 <style>
+  .hero {
+    /* pointer position (0–1) and tilt (deg), set by the script */
+    --px: 0.5;
+    --py: 0.5;
+    --rx: 0deg;
+    --ry: 0deg;
+  }
+
   /* Glass surface: translucent, 1px gradient edge, inner highlight and a soft ambient glow */
   .hero-glass {
     border: 1px solid transparent;
@@ -92,6 +117,8 @@ const lastSentence = sentences.at(-1) ?? '';
       linear-gradient(120deg, color-mix(in srgb, var(--brand-1) 35%, var(--border)), var(--border) 50%, color-mix(in srgb, var(--brand-4) 35%, var(--border)))
         border-box;
   }
+
+  /* ---------- Background ---------- */
   .hero-mesh {
     --m1: color-mix(in srgb, var(--brand-1) 26%, transparent);
     --m2: color-mix(in srgb, var(--brand-2) 24%, transparent);
@@ -118,4 +145,203 @@ const lastSentence = sentences.at(-1) ?? '';
       background-position: 100% 100%;
     }
   }
+  .hero-spot {
+    opacity: 0;
+    background: radial-gradient(
+      22rem 22rem at calc(var(--px) * 100%) calc(var(--py) * 100%),
+      color-mix(in srgb, var(--brand-1) 18%, transparent),
+      transparent 70%
+    );
+    transition: opacity var(--dur-slow) var(--ease-brand);
+  }
+  .hero[data-live] .hero-spot {
+    opacity: 1;
+  }
+
+  /* ---------- 3D scene ---------- */
+  .hero-scene {
+    perspective: 1400px;
+    aspect-ratio: 1 / 0.9;
+  }
+  .hero-stage {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 600ms var(--ease-brand);
+  }
+  .hero-disc {
+    position: absolute;
+    left: 50%;
+    top: 62%;
+    width: var(--d);
+    height: var(--d);
+    border-radius: 9999px;
+    transform: translate(-50%, -50%) rotateX(74deg);
+    transform-style: preserve-3d;
+  }
+  .hero-disc-a {
+    --d: 92%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--brand-1) 28%, transparent), color-mix(in srgb, var(--brand-4) 14%, transparent) 45%, transparent 66%);
+    border: 1px solid color-mix(in srgb, var(--brand-1) 35%, transparent);
+    box-shadow: 0 0 60px color-mix(in srgb, var(--brand-1) 25%, transparent);
+  }
+  .hero-disc-b {
+    --d: 70%;
+    border: 1.5px solid color-mix(in srgb, var(--brand-4) 55%, transparent);
+    animation: hero-spin 11s linear infinite;
+  }
+  .hero-disc-c {
+    --d: 50%;
+    border: 1px solid color-mix(in srgb, var(--brand-1) 55%, transparent);
+    animation: hero-spin 7s linear infinite reverse;
+  }
+  .hero-disc i {
+    /* light point travelling around the ring */
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+      0 0 14px var(--brand-1),
+      0 0 30px var(--brand-1);
+  }
+  @keyframes hero-spin {
+    to {
+      transform: translate(-50%, -50%) rotateX(74deg) rotateZ(360deg);
+    }
+  }
+  .hero-mark {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 42%;
+    translate: -50% -50%;
+    transform: translateZ(60px) translateY(calc((var(--py) - 0.5) * -16px)) translateX(calc((var(--px) - 0.5) * -16px));
+    filter: drop-shadow(0 30px 40px color-mix(in srgb, var(--scrim) 70%, transparent)) drop-shadow(0 0 24px color-mix(in srgb, var(--brand-1) 35%, transparent));
+    animation: hero-hover 6s var(--ease-in-out-brand) infinite alternate;
+    transition: transform 600ms var(--ease-brand);
+  }
+  .hero-mark-reflection {
+    top: 86%;
+    opacity: 0.22;
+    scale: 1 -1;
+    filter: blur(2px);
+    mask-image: linear-gradient(to top, black, transparent 70%);
+    animation-direction: alternate-reverse;
+  }
+  @keyframes hero-hover {
+    to {
+      translate: -50% calc(-50% - 14px);
+    }
+  }
+
+  /* Chips: each at its own depth, so they shift more than the mark when the pointer moves */
+  .hero-chips {
+    position: absolute;
+    inset: 0;
+    list-style: none;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 600ms var(--ease-brand);
+  }
+  .hero-chip {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    transform: translateZ(var(--z)) translateX(calc((var(--px) - 0.5) * var(--z) * -0.35)) translateY(calc((var(--py) - 0.5) * var(--z) * -0.35));
+    transition: transform 600ms var(--ease-brand);
+    animation: hero-float 7s var(--ease-in-out-brand) var(--delay) infinite alternate;
+  }
+  @keyframes hero-float {
+    to {
+      margin-top: -12px;
+    }
+  }
+  .hero-chip a:hover {
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--fg) 14%, transparent),
+      0 24px 60px -24px color-mix(in srgb, var(--brand-1) 70%, transparent);
+  }
+
+  /* Phones: smaller stage, and the chips become a plain centered row underneath it */
+  @media (max-width: 40rem) {
+    .hero-scene {
+      max-width: 20rem;
+      aspect-ratio: auto;
+    }
+    .hero-stage {
+      position: relative;
+      aspect-ratio: 1 / 0.9;
+    }
+    .hero-chips {
+      position: static;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+      transform: none;
+    }
+    .hero-chip {
+      position: static;
+      transform: none;
+      animation: none;
+    }
+    .hero-chip a {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+    }
+    .hero-chip a > span:last-child > span:last-child {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-stage,
+    .hero-chips,
+    .hero-mark,
+    .hero-chip,
+    .hero-disc {
+      animation: none;
+      transition: none;
+    }
+  }
 </style>
+
+<script>
+  // Pointer → CSS variables: tilt (--rx/--ry) and light-spot position (--px/--py).
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const fine = matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (hero && fine) {
+    const MAX = 10; // degrees
+    let frame = 0;
+    let px = 0.5;
+    let py = 0.5;
+
+    const apply = () => {
+      frame = 0;
+      hero.style.setProperty('--px', px.toFixed(3));
+      hero.style.setProperty('--py', py.toFixed(3));
+      hero.style.setProperty('--ry', `${((px - 0.5) * 2 * MAX).toFixed(2)}deg`);
+      hero.style.setProperty('--rx', `${((0.5 - py) * 2 * MAX).toFixed(2)}deg`);
+    };
+
+    hero.addEventListener('pointermove', (event) => {
+      const rect = hero.getBoundingClientRect();
+      px = Math.min(Math.max((event.clientX - rect.left) / rect.width, 0), 1);
+      py = Math.min(Math.max((event.clientY - rect.top) / rect.height, 0), 1);
+      hero.setAttribute('data-live', '');
+      if (!frame) frame = requestAnimationFrame(apply);
+    });
+    hero.addEventListener('pointerleave', () => {
+      px = py = 0.5;
+      hero.removeAttribute('data-live');
+      if (!frame) frame = requestAnimationFrame(apply);
+    });
+  }
+</script>

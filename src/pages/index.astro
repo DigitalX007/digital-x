@@ -2,7 +2,6 @@
 import PageLayout from '@/layouts/PageLayout.astro';
 import HomeBackdrop from '@/components/sections/HomeBackdrop.astro';
 import Hero from '@/components/sections/Hero.astro';
-import HomeAbout from '@/components/sections/HomeAbout.astro';
 import ServicesOverview from '@/components/sections/ServicesOverview.astro';
 import ProcessSection from '@/components/sections/ProcessSection.astro';
 import StatsStrip from '@/components/sections/StatsStrip.astro';
@@ -16,13 +15,12 @@ import { organizationSchema, websiteSchema } from '@/lib/seo';
 const page = pages.home;
 ---
 
-<PageLayout title={page.title} description={page.description} jsonLd={[organizationSchema(Astro.site), websiteSchema(Astro.site)]}>
+<PageLayout backdrop={false} title={page.title} description={page.description} jsonLd={[organizationSchema(Astro.site), websiteSchema(Astro.site)]}>
   <!-- One shared, symmetric background behind every home section -->
   <!-- z-10: keeps the closing CTA banner above the footer it overlaps -->
   <div class="relative isolate z-10">
     <HomeBackdrop />
     <Hero />
-    <HomeAbout />
     <ServicesOverview />
     <ProcessSection />
     <StatsStrip />

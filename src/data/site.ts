@@ -50,11 +50,11 @@ export const site: SiteConfig = {
   defaultOgImage: '/og-default.jpg',
   contact: {
     email: 'digitalxai01@gmail.com',
-    phone: '+92 324 4966450',
-    phoneHref: '+923244966450',
+    phone: '+92 303 4411585',
+    phoneHref: '+923034411585',
   },
   whatsapp: {
-    number: '923244966450',
+    number: '923034411585',
     message: "Hi Digital X! I'd like to talk about a project.",
     label: 'Chat with us on WhatsApp',
   },

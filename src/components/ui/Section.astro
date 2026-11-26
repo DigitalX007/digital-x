@@ -30,7 +30,7 @@ const headingId = id && title ? `${id}-title` : undefined;
 <section
   id={id}
   aria-labelledby={headingId}
-  class={cn('py-16 sm:py-24', variant === 'muted' && 'bg-surface-2/50', className)}
+  class={cn('py-16 sm:py-24', variant === 'muted' && 'bg-surface-2/35 shadow-[inset_0_1px_0_0_var(--border),inset_0_-1px_0_0_var(--border)]', className)}
 >
   <Container size={size}>
     {

@@ -21,17 +21,6 @@ export const hero = {
 };
 
 /** Short About section on the home page (the full story is on /about). */
-export const aboutSection: SectionCopy & { paragraphs: string[]; primary: NavLink } = {
-  eyebrow: 'About Digital X',
-  title: 'A growth marketing agency with a creative edge',
-  description: '',
-  paragraphs: [
-    'Digital X is a growth marketing agency with a creative edge. We don’t run the same playbook for everyone. We start with your market, your customers and your numbers, then build the idea, the campaign and the experience that earn attention and turn it into sales.',
-    'We’re a creative marketing agency, not an ordinary one. We’ve grown businesses in e-commerce, real estate, construction and home services, home interiors, beauty, food, transportation and more, for B2B, B2C and C2C brands. Every industry has taught us what makes people stop, trust and buy, and we bring that into your project.',
-  ],
-  primary: { label: 'Learn more about us', href: '/about' },
-};
-
 export const servicesSection = {
   eyebrow: 'Our services',
   title: { before: 'End-to-End', highlight: 'Digital Solutions' },
@@ -52,13 +41,15 @@ export interface ProcessStep {
   deliverables: string[];
 }
 
-export const processSection: SectionCopy & { listLabel: string; stepLabel: string; deliverablesLabel: string } = {
+export const processSection: SectionCopy & { listLabel: string; stepLabel: string; deliverablesLabel: string; pauseLabel: string; playLabel: string } = {
   eyebrow: 'How we work',
   title: 'A clear process, from first insight to sustained scale',
-  description: 'Our work moves through five clear stages, so you always know what’s happening, why, and what comes next. Each service adapts them to its own work.',
+  description: '',
   listLabel: 'Our process',
   stepLabel: 'Step',
   deliverablesLabel: 'What you get',
+  pauseLabel: 'Pause the step animation',
+  playLabel: 'Play the step animation',
 };
 
 export const processSteps: ProcessStep[] = [
@@ -137,7 +128,7 @@ export const testimonialsSection: SectionCopy & { cta: NavLink } = {
   eyebrow: 'Testimonials',
   title: 'What our clients say',
   description: 'What working with Digital X feels like, in our clients’ words.',
-  cta: { label: 'Read all client reviews', href: '/testimonials' },
+  cta: { label: 'Read more testimonials', href: '/testimonials' },
 };
 
 export const finalCta = {

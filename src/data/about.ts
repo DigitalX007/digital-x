@@ -57,28 +57,25 @@ export const different: { title: string; icon: IconName; text: string }[] = [
   },
 ];
 
-export const industriesSection: SectionCopy & { items: string[]; note: string } = {
+export const industriesSection: SectionCopy & { items: { name: string; icon: IconName }[] } = {
   eyebrow: 'Industries',
   title: 'Industries we work in',
   description:
-    'We’ve worked with businesses in e-commerce and retail, real estate and rentals, construction, remodeling and home services, home interiors and décor, beauty and salons, food, and transportation, and with B2B, B2C and C2C brands.',
+    'We’ve worked with businesses in e-commerce and retail, real estate and rentals, construction, remodeling and home services, home interiors and décor, beauty and salons, food, transportation, healthcare and clinics, education and edtech, SaaS and D2C brands, and with B2B, B2C and C2C brands.',
   items: [
-    'E-commerce & retail',
-    'Real estate & rentals',
-    'Construction, remodeling & home services',
-    'Home interiors & décor',
-    'Beauty & salons',
-    'Food',
-    'Transportation',
-    'B2B, B2C & C2C brands',
+    { name: 'E-commerce & retail', icon: 'shoppingCart' },
+    { name: 'Real estate & rentals', icon: 'building' },
+    { name: 'Construction, remodeling & home services', icon: 'wrench' },
+    { name: 'Home interiors & décor', icon: 'home' },
+    { name: 'Beauty & salons', icon: 'sparkles' },
+    { name: 'Food', icon: 'utensils' },
+    { name: 'Transportation', icon: 'truck' },
+    { name: 'Healthcare & clinics', icon: 'heartPulse' },
+    { name: 'Education & edtech', icon: 'graduationCap' },
+    { name: 'SaaS', icon: 'cloud' },
+    { name: 'D2C brands', icon: 'tag' },
+    { name: 'B2B, B2C & C2C brands', icon: 'briefcase' },
   ],
-  note: 'Ask us for examples closest to your own industry.',
-};
-
-export const aboutProcess: SectionCopy = {
-  eyebrow: 'How we work',
-  title: 'Five clear stages',
-  description: 'Our work moves through five clear stages, and each service adapts them to its own needs.',
 };
 
 /** "Work and results": rating comes from testimonials; the projects are portfolio slugs. */
@@ -139,7 +136,7 @@ export const faqs: { question: string; answer: string }[] = [
   {
     question: 'Which industries has Digital X worked in?',
     answer:
-      'We have worked in e-commerce and retail, real estate and rentals, construction, remodeling and home services, home interiors and décor, beauty and salons, food, and transportation, among others. Because every project starts with research into your market and customers, we can bring what works in one industry to the next and adapt quickly to a new one.',
+      'We have worked in e-commerce and retail, real estate and rentals, construction, remodeling and home services, home interiors and décor, beauty and salons, food, transportation, healthcare and clinics, education and edtech, SaaS and D2C brands, among others. Because every project starts with research into your market and customers, we can bring what works in one industry to the next and adapt quickly to a new one.',
   },
   {
     question: 'What is AI search visibility, and how is it different from SEO?',

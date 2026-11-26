@@ -1,7 +1,6 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
-import ProcessSteps from '@/components/sections/ProcessSteps.astro';
 import PortfolioCard from '@/components/sections/PortfolioCard.astro';
 import RatingSummary from '@/components/sections/RatingSummary.astro';
 import CtaBanner from '@/components/sections/CtaBanner.astro';
@@ -20,7 +19,6 @@ import {
   differentSection,
   different,
   industriesSection,
-  aboutProcess,
   workSection,
   valuesSection,
   values,
@@ -54,7 +52,7 @@ const rating = rated.length ? (rated.reduce((sum, t) => sum + t.rating!, 0) / ra
   </PageHeader>
 
   <!-- What we do: one card per service category -->
-  <Section id="what-we-do" eyebrow={whatWeDo.eyebrow} title={whatWeDo.title}>
+  <Section id="what-we-do" align="center" eyebrow={whatWeDo.eyebrow} title={whatWeDo.title}>
     <div class="grid gap-6 md:grid-cols-3">
       {
         serviceCategories.map((category, i) => (
@@ -75,11 +73,11 @@ const rating = rated.length ? (rated.reduce((sum, t) => sum + t.rating!, 0) / ra
   </Section>
 
   <!-- Why we're not an ordinary agency -->
-  <Section id="why-us" variant="muted" eyebrow={differentSection.eyebrow} title={differentSection.title}>
-    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  <Section id="why-us" variant="muted" align="center" eyebrow={differentSection.eyebrow} title={differentSection.title}>
+    <ul class="flex flex-wrap justify-center gap-6">
       {
         different.map((item, i) => (
-          <li data-reveal style={`--reveal-delay: ${(i % 3) * 100}ms`}>
+          <li data-reveal class="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" style={`--reveal-delay: ${(i % 3) * 100}ms`}>
             <Card variant="glass" class="h-full">
               <span class="inline-flex size-11 items-center justify-center rounded-xl border border-border bg-surface-2 text-highlight">
                 <Icon name={item.icon} class="size-5" />
@@ -93,59 +91,26 @@ const rating = rated.length ? (rated.reduce((sum, t) => sum + t.rating!, 0) / ra
     </ul>
   </Section>
 
-  <!-- Industries -->
-  <Section id="industries" eyebrow={industriesSection.eyebrow} title={industriesSection.title} description={industriesSection.description}>
-    <ul data-reveal class="flex flex-wrap gap-3">
+  <!-- Industries: one tile per industry -->
+  <Section id="industries" align="center" eyebrow={industriesSection.eyebrow} title={industriesSection.title} description={industriesSection.description}>
+    <ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
       {
-        industriesSection.items.map((item) => (
-          <li class="rounded-full border border-border bg-surface/60 px-4 py-2 text-sm font-medium text-fg backdrop-blur">{item}</li>
+        industriesSection.items.map((item, i) => (
+          <li data-reveal style={`--reveal-delay: ${(i % 4) * 80}ms`}>
+            <div class="industry flex h-full items-center gap-4 rounded-2xl p-4 backdrop-blur-xl sm:p-5">
+              <span class="bg-action-gradient shadow-glow inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-on-accent">
+                <Icon name={item.icon} class="size-5" />
+              </span>
+              <span class="font-display text-sm font-semibold text-fg sm:text-base">{item.name}</span>
+            </div>
+          </li>
         ))
       }
     </ul>
-    <p data-reveal class="mt-8 text-muted">{industriesSection.note}</p>
   </Section>
-
-  <!-- How we work -->
-  <Section id="process" variant="muted" eyebrow={aboutProcess.eyebrow} title={aboutProcess.title} description={aboutProcess.description}>
-    <ProcessSteps />
-  </Section>
-
-  <!-- Work and results -->
-  {
-    (rating || projects.length > 0) && (
-      <Section id="work" eyebrow={workSection.eyebrow} title={workSection.title}>
-        {rating && (
-          <div data-reveal class="-mt-6 mb-10">
-            <RatingSummary testimonials={testimonials} />
-            <span class="sr-only">{workSection.ratingLabel(rating, testimonials.length)}</span>
-          </div>
-        )}
-        {projects.length > 0 && (
-          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project, i) => (
-              <div data-reveal style={`--reveal-delay: ${i * 100}ms`}>
-                <PortfolioCard project={project} />
-              </div>
-            ))}
-          </div>
-        )}
-        <div data-reveal class="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-          <p class="text-muted">{workSection.projectsIntro}</p>
-          <div class="flex flex-wrap gap-3">
-            {workSection.links.map((link) => (
-              <Button href={link.href} variant="secondary">
-                {link.label}
-                <Icon name="arrowRight" class="size-4" />
-              </Button>
-            ))}
-          </div>
-        </div>
-      </Section>
-    )
-  }
 
   <!-- Values -->
-  <Section id="values" variant="muted" eyebrow={valuesSection.eyebrow} title={valuesSection.title}>
+  <Section id="values" variant="muted" align="center" eyebrow={valuesSection.eyebrow} title={valuesSection.title}>
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {
         values.map((v, i) => (
@@ -163,8 +128,42 @@ const rating = rated.length ? (rated.reduce((sum, t) => sum + t.rating!, 0) / ra
     </div>
   </Section>
 
+  <!-- Work and results -->
+  {
+    (rating || projects.length > 0) && (
+      <Section id="work" align="center" eyebrow={workSection.eyebrow} title={workSection.title}>
+        {rating && (
+          <div data-reveal class="-mt-4 mb-10 flex justify-center">
+            <RatingSummary testimonials={testimonials} />
+            <span class="sr-only">{workSection.ratingLabel(rating, testimonials.length)}</span>
+          </div>
+        )}
+        {projects.length > 0 && (
+          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project, i) => (
+              <div data-reveal style={`--reveal-delay: ${i * 100}ms`}>
+                <PortfolioCard project={project} />
+              </div>
+            ))}
+          </div>
+        )}
+        <div data-reveal class="mt-10 flex flex-col items-center gap-4 text-center">
+          <p class="text-muted">{workSection.projectsIntro}</p>
+          <div class="flex flex-wrap justify-center gap-3">
+            {workSection.links.map((link) => (
+              <Button href={link.href} variant="secondary">
+                {link.label}
+                <Icon name="arrowRight" class="size-4" />
+              </Button>
+            ))}
+          </div>
+        </div>
+      </Section>
+    )
+  }
+
   <!-- FAQ: native <details>, so it works without JS; the questions double as the FAQPage schema -->
-  <Section id="faq" size="md" eyebrow={faqSection.eyebrow} title={faqSection.title}>
+  <Section id="faq" size="md" variant="muted" align="center" eyebrow={faqSection.eyebrow} title={faqSection.title}>
     <div class="divide-y divide-border rounded-2xl border border-border bg-surface">
       {
         faqs.map((faq, i) => (
@@ -182,3 +181,26 @@ const rating = rated.length ? (rated.reduce((sum, t) => sum + t.rating!, 0) / ra
 
   <CtaBanner />
 </PageLayout>
+
+<style>
+  .industry {
+    --edge: 40%;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(color-mix(in srgb, var(--surface) 66%, transparent), color-mix(in srgb, var(--surface) 66%, transparent)) padding-box,
+      linear-gradient(135deg, color-mix(in srgb, var(--brand-1) var(--edge), var(--border)), var(--border) 50%, color-mix(in srgb, var(--brand-4) var(--edge), var(--border)))
+        border-box;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg) 8%, transparent);
+    transition:
+      --edge var(--dur-base) var(--ease-brand),
+      translate var(--dur-base) var(--ease-brand),
+      box-shadow var(--dur-base) var(--ease-brand);
+  }
+  .industry:hover {
+    --edge: 90%;
+    translate: 0 -3px;
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--fg) 12%, transparent),
+      0 20px 50px -28px color-mix(in srgb, var(--brand-2) 60%, transparent);
+  }
+</style>

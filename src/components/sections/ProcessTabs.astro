@@ -4,6 +4,9 @@ import { processSection, processSteps } from '@/data/home';
 
 // Horizontal tabs (WAI-ARIA tabs pattern) in plain script. All panels are rendered; the active
 // one fades/slides in with CSS. Arrow keys, Home and End move between steps.
+// Autoplay: while on screen it steps 1 → 5 and loops, with the line filling toward the next step.
+// It pauses on hover/focus or off screen, stops for good once a step is picked, has a pause
+// button, and never runs with reduced motion.
 const copy = processSection;
 const last = processSteps.length - 1;
 ---
@@ -37,6 +40,20 @@ const last = processSteps.length - 1;
   </div>
 
   <div class="pt-panels relative mt-10">
+    <button
+      type="button"
+      data-autoplay
+      hidden
+      aria-label={copy.pauseLabel}
+      data-label-pause={copy.pauseLabel}
+      data-label-play={copy.playLabel}
+      class="absolute -top-10 right-0 z-10 inline-flex size-8 items-center justify-center rounded-full border border-border bg-surface/80 text-muted backdrop-blur transition hover:border-highlight/70 hover:text-highlight"
+    >
+      <svg class="size-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path data-icon-pause d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path>
+        <path data-icon-play class="hidden" d="M8 5.14v13.72L19 12z"></path>
+      </svg>
+    </button>
     {
       processSteps.map((s, i) => (
         <div
@@ -92,6 +109,10 @@ const last = processSteps.length - 1;
     transform-origin: left;
     transform: scaleX(var(--progress, 0));
     transition: transform var(--dur-slow) var(--ease-brand);
+  }
+  /* While autoplaying, the fill glides toward the next step over the whole step time */
+  .pt[data-playing] .pt-fill {
+    transition: transform var(--step-ms) linear;
   }
   .pt-dot,
   .pt-title {
@@ -152,11 +173,19 @@ const last = processSteps.length - 1;
   const root = document.querySelector<HTMLElement>('[data-process-tabs]');
 
   if (root) {
+    const STEP_MS = 3500;
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
     const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
     const fill = root.querySelector<HTMLElement>('[data-fill]');
+    const toggle = root.querySelector<HTMLButtonElement>('[data-autoplay]');
     const last = tabs.length - 1;
+    const motionOk = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     let active = 0;
+    let autoplay = motionOk;
+    let timer = 0;
+    const hold = { hover: false, focus: false, offscreen: true };
+
+    root.style.setProperty('--step-ms', `${STEP_MS}ms`);
 
     const select = (index: number, focus = false) => {
       active = index;
@@ -166,12 +195,49 @@ const last = processSteps.length - 1;
         tab.toggleAttribute('data-reached', i <= index);
       });
       panels.forEach((panel, i) => panel.toggleAttribute('hidden', i !== index));
-      fill?.style.setProperty('--progress', String(index / Math.max(last, 1)));
       if (focus) tabs[index].focus();
     };
 
+    // Fill target: the current step, or (while playing) the next one, so the line glides toward it.
+    const paint = (playing: boolean) => {
+      root.toggleAttribute('data-playing', playing);
+      const target = playing ? Math.min(active + 1, last) : active;
+      // Snap back to the current step first, then (next frame) glide toward the next.
+      fill?.style.setProperty('--progress', String(active / Math.max(last, 1)));
+      if (playing) {
+        void fill?.offsetWidth;
+        requestAnimationFrame(() => fill?.style.setProperty('--progress', String(target / Math.max(last, 1))));
+      }
+    };
+
+    const schedule = () => {
+      clearTimeout(timer);
+      const playing = autoplay && !hold.hover && !hold.focus && !hold.offscreen && !document.hidden;
+      paint(playing);
+      if (playing) {
+        timer = window.setTimeout(() => {
+          select(active === last ? 0 : active + 1);
+          schedule();
+        }, STEP_MS);
+      }
+    };
+
+    const setAutoplay = (on: boolean) => {
+      autoplay = on;
+      if (toggle) {
+        toggle.setAttribute('aria-label', (on ? toggle.dataset.labelPause : toggle.dataset.labelPlay) ?? '');
+        toggle.querySelector('[data-icon-pause]')?.classList.toggle('hidden', !on);
+        toggle.querySelector('[data-icon-play]')?.classList.toggle('hidden', on);
+      }
+      schedule();
+    };
+
     tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => select(i));
+      // Any manual choice stops autoplay for good.
+      tab.addEventListener('click', () => {
+        select(i);
+        setAutoplay(false);
+      });
       tab.addEventListener('keydown', (event) => {
         const keys: Record<string, number> = {
           ArrowRight: active === last ? 0 : active + 1,
@@ -184,10 +250,36 @@ const last = processSteps.length - 1;
         if (event.key in keys) {
           event.preventDefault();
           select(keys[event.key], true);
+          setAutoplay(false);
         }
       });
     });
 
+    if (toggle && motionOk) {
+      toggle.removeAttribute('hidden');
+      toggle.addEventListener('click', () => setAutoplay(!autoplay));
+    }
+
+    // Pause while hovered or focused (except on the play/pause button), and while off screen.
+    root.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && ((hold.hover = true), schedule()));
+    root.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && ((hold.hover = false), schedule()));
+    root.addEventListener('focusin', (e) => {
+      hold.focus = !(e.target as HTMLElement).hasAttribute('data-autoplay');
+      schedule();
+    });
+    root.addEventListener('focusout', (e) => {
+      if (!root.contains(e.relatedTarget as Node)) ((hold.focus = false), schedule());
+    });
+    document.addEventListener('visibilitychange', schedule);
+    new IntersectionObserver(
+      ([entry]) => {
+        hold.offscreen = !entry.isIntersecting;
+        schedule();
+      },
+      { threshold: 0.35 },
+    ).observe(root);
+
     select(0);
+    schedule();
   }
 </script>
