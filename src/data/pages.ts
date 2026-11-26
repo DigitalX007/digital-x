@@ -19,12 +19,12 @@ export const pages = {
     intro: 'Growth marketing and technology, under one roof.',
   },
   about: {
-    title: 'About Our Digital Marketing & Development Team',
-    description: 'Meet Digital X, the digital marketing, development and creative agency that brings strategy, design and engineering together under one roof.',
-    eyebrow: 'About',
-    heading: 'About Digital X',
-    intro:
-      'We’re a digital technology and growth agency that brings marketers, designers and engineers together to help ambitious businesses grow.',
+    title: 'About Digital X | Creative Growth Marketing Agency',
+    description:
+      'Digital X is a creative growth marketing agency that combines performance marketing, development and brand creative in one team. See how we work.',
+    eyebrow: 'About us',
+    heading: 'A Creative Growth Marketing Agency',
+    intro: 'Performance marketing, development and creative, working as one team.',
   },
   services: {
     title: 'Digital Marketing, Development & Design Services',

@@ -142,6 +142,19 @@ export function webPageSchema(
   };
 }
 
+/** FAQPage JSON-LD for a list of questions and answers. */
+export function faqSchema(faqs: { question: string; answer: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  };
+}
+
 /** ItemList of every service, for the Services page. */
 export function servicesListSchema(siteUrl: URL | undefined) {
   const services = serviceCategories.flatMap((c) => c.services);

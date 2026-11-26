@@ -20,6 +20,18 @@ export const hero = {
   secondaryCta: { label: 'View Our Services', href: '/services' } satisfies NavLink,
 };
 
+/** Short About section on the home page (the full story is on /about). */
+export const aboutSection: SectionCopy & { paragraphs: string[]; primary: NavLink } = {
+  eyebrow: 'About Digital X',
+  title: 'A growth marketing agency with a creative edge',
+  description: '',
+  paragraphs: [
+    'Digital X is a growth marketing agency with a creative edge. We don’t run the same playbook for everyone. We start with your market, your customers and your numbers, then build the idea, the campaign and the experience that earn attention and turn it into sales.',
+    'We’re a creative marketing agency, not an ordinary one. We’ve grown businesses in e-commerce, real estate, construction and home services, home interiors, beauty, food, transportation and more, for B2B, B2C and C2C brands. Every industry has taught us what makes people stop, trust and buy, and we bring that into your project.',
+  ],
+  primary: { label: 'Learn more about us', href: '/about' },
+};
+
 export const servicesSection = {
   eyebrow: 'Our services',
   title: { before: 'End-to-End', highlight: 'Digital Solutions' },
@@ -61,7 +73,7 @@ export const processSteps: ProcessStep[] = [
     id: 'strategy',
     title: 'Strategy',
     icon: 'target',
-    summary: 'Turn insight into a clear, prioritised plan.',
+    summary: 'Turn what we learn into a clear plan with goals you can measure.',
     description:
       'We define the channels, messaging, product roadmap and KPIs that will move the needle, and agree on exactly how success will be measured.',
     deliverables: ['Growth & channel strategy', 'Technical architecture or roadmap', 'KPI and measurement framework'],
@@ -70,7 +82,7 @@ export const processSteps: ProcessStep[] = [
     id: 'launch',
     title: 'Launch',
     icon: 'rocket',
-    summary: 'Build and ship with speed and quality.',
+    summary: 'Build and ship the campaign, website, app or brand.',
     description:
       'Our marketers, designers and engineers execute the plan: campaigns go live, content is published, and products ship on a predictable schedule.',
     deliverables: ['Campaigns, content & creative', 'Website, app or software release', 'Analytics and tracking set-up'],
@@ -79,7 +91,7 @@ export const processSteps: ProcessStep[] = [
     id: 'optimize',
     title: 'Optimize',
     icon: 'sliders',
-    summary: 'Test, learn and improve continuously.',
+    summary: 'Test, measure and improve using real data.',
     description:
       'We monitor performance closely, run structured experiments and refine targeting, creative and user experience to improve results week over week.',
     deliverables: ['A/B and conversion testing', 'Performance reporting', 'Iterative UX and campaign improvements'],
@@ -88,7 +100,7 @@ export const processSteps: ProcessStep[] = [
     id: 'scale',
     title: 'Scale',
     icon: 'trendingUp',
-    summary: 'Double down on what works.',
+    summary: 'Put more behind what works.',
     description:
       'With the strongest channels and a solid technical foundation, we expand budgets, markets and features confidently, growing results without growing risk.',
     deliverables: ['Budget & channel expansion', 'New markets and features', 'Quarterly growth planning'],

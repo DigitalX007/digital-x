@@ -1,15 +1,32 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
-import StatsStrip from '@/components/sections/StatsStrip.astro';
 import ProcessSteps from '@/components/sections/ProcessSteps.astro';
+import PortfolioCard from '@/components/sections/PortfolioCard.astro';
+import RatingSummary from '@/components/sections/RatingSummary.astro';
 import CtaBanner from '@/components/sections/CtaBanner.astro';
 import Section from '@/components/ui/Section.astro';
 import Card from '@/components/ui/Card.astro';
+import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { pages } from '@/data/pages';
-import { breadcrumbSchema, webPageSchema } from '@/lib/seo';
-import { story, missionVision, valuesSection, values, aboutProcess } from '@/data/about';
+import { serviceCategories } from '@/data/services';
+import { testimonials } from '@/data/testimonials';
+import { breadcrumbSchema, faqSchema, webPageSchema } from '@/lib/seo';
+import { getPortfolio } from '@/lib/content';
+import {
+  intro,
+  whatWeDo,
+  differentSection,
+  different,
+  industriesSection,
+  aboutProcess,
+  workSection,
+  valuesSection,
+  values,
+  faqSection,
+  faqs,
+} from '@/data/about';
 
 const page = pages.about;
 const crumbs = [
@@ -19,56 +36,37 @@ const crumbs = [
 const jsonLd = [
   webPageSchema('AboutPage', page, new URL('/about', Astro.site).href, Astro.site),
   breadcrumbSchema(crumbs, Astro.site),
+  faqSchema(faqs),
 ];
+
+// "Work and results": the chosen portfolio projects (only those that are published) and the real rating.
+const portfolio = await getPortfolio();
+const projects = workSection.projects.map((slug) => portfolio.find((p) => p.id === slug)).filter((p) => p !== undefined);
+const rated = testimonials.filter((t) => t.rating);
+const rating = rated.length ? (rated.reduce((sum, t) => sum + t.rating!, 0) / rated.length).toFixed(1) : null;
 ---
 
 <PageLayout title={page.title} description={page.description} jsonLd={jsonLd}>
-  <PageHeader eyebrow={page.eyebrow} title={page.heading} description={page.intro} />
-
-  <!-- Story + differentiators -->
-  <Section id="story">
-    <div class="grid grid-cols-1 gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
-      <div data-reveal>
-        <p class="mb-3 text-sm font-semibold tracking-[0.18em] text-highlight uppercase">{story.eyebrow}</p>
-        <h2 class="text-3xl font-semibold sm:text-4xl">{story.title}</h2>
-        <div class="mt-6 space-y-5 text-lg text-muted">
-          {story.paragraphs.map((p) => <p>{p}</p>)}
-        </div>
-      </div>
-      <div data-reveal style="--reveal-delay: 120ms">
-        <Card variant="gradient" class="h-full">
-          <h3 class="text-xl font-semibold">{story.highlightsTitle}</h3>
-          <ul class="mt-6 space-y-4">
-            {
-              story.highlights.map((h) => (
-                <li class="flex items-start gap-3">
-                  <span class="bg-action-gradient mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full text-on-accent">
-                    <Icon name="check" class="size-3.5" />
-                  </span>
-                  <span class="text-fg">{h}</span>
-                </li>
-              ))
-            }
-          </ul>
-        </Card>
-      </div>
+  <PageHeader eyebrow={page.eyebrow} title={page.heading} description={page.intro}>
+    <div class="mt-8 max-w-3xl space-y-5 text-lg text-muted">
+      {intro.paragraphs.map((p) => <p>{p}</p>)}
     </div>
-  </Section>
+  </PageHeader>
 
-  <!-- Mission & vision -->
-  <Section variant="muted">
-    <div class="grid gap-6 md:grid-cols-2">
+  <!-- What we do: one card per service category -->
+  <Section id="what-we-do" eyebrow={whatWeDo.eyebrow} title={whatWeDo.title}>
+    <div class="grid gap-6 md:grid-cols-3">
       {
-        missionVision.map((item, i) => (
-          <div data-reveal style={`--reveal-delay: ${i * 120}ms`}>
-            <Card variant="glass" class="h-full">
-              <div class="flex items-center gap-3">
-                <span class="inline-flex size-11 items-center justify-center rounded-xl border border-border bg-surface-2 text-highlight">
-                  <Icon name={item.icon} class="size-5" />
-                </span>
-                <h2 class="text-xl font-semibold">{item.label}</h2>
-              </div>
-              <p class="mt-5 font-display text-xl leading-relaxed text-fg sm:text-2xl">{item.text}</p>
+        serviceCategories.map((category, i) => (
+          <div data-reveal style={`--reveal-delay: ${i * 100}ms`}>
+            <Card interactive href={`/services#${category.id}`} class="h-full">
+              <span class="bg-action-gradient shadow-glow inline-flex size-12 items-center justify-center rounded-xl text-on-accent">
+                <Icon name={category.icon} class="size-6" />
+              </span>
+              <h3 class="mt-6 text-xl font-semibold">{category.title}</h3>
+              <p class="mt-3 text-muted">
+                {whatWeDo.blurbs[category.id]} {category.services.map((s) => s.title).join(', ').replace(/, ([^,]*)$/, ' and $1')}.
+              </p>
             </Card>
           </div>
         ))
@@ -76,20 +74,88 @@ const jsonLd = [
     </div>
   </Section>
 
-  <StatsStrip />
+  <!-- Why we're not an ordinary agency -->
+  <Section id="why-us" variant="muted" eyebrow={differentSection.eyebrow} title={differentSection.title}>
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        different.map((item, i) => (
+          <li data-reveal style={`--reveal-delay: ${(i % 3) * 100}ms`}>
+            <Card variant="glass" class="h-full">
+              <span class="inline-flex size-11 items-center justify-center rounded-xl border border-border bg-surface-2 text-highlight">
+                <Icon name={item.icon} class="size-5" />
+              </span>
+              <h3 class="mt-5 text-lg font-semibold">{item.title}</h3>
+              <p class="mt-2 text-muted">{item.text}</p>
+            </Card>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <!-- Industries -->
+  <Section id="industries" eyebrow={industriesSection.eyebrow} title={industriesSection.title} description={industriesSection.description}>
+    <ul data-reveal class="flex flex-wrap gap-3">
+      {
+        industriesSection.items.map((item) => (
+          <li class="rounded-full border border-border bg-surface/60 px-4 py-2 text-sm font-medium text-fg backdrop-blur">{item}</li>
+        ))
+      }
+    </ul>
+    <p data-reveal class="mt-8 text-muted">{industriesSection.note}</p>
+  </Section>
+
+  <!-- How we work -->
+  <Section id="process" variant="muted" eyebrow={aboutProcess.eyebrow} title={aboutProcess.title} description={aboutProcess.description}>
+    <ProcessSteps />
+  </Section>
+
+  <!-- Work and results -->
+  {
+    (rating || projects.length > 0) && (
+      <Section id="work" eyebrow={workSection.eyebrow} title={workSection.title}>
+        {rating && (
+          <div data-reveal class="-mt-6 mb-10">
+            <RatingSummary testimonials={testimonials} />
+            <span class="sr-only">{workSection.ratingLabel(rating, testimonials.length)}</span>
+          </div>
+        )}
+        {projects.length > 0 && (
+          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project, i) => (
+              <div data-reveal style={`--reveal-delay: ${i * 100}ms`}>
+                <PortfolioCard project={project} />
+              </div>
+            ))}
+          </div>
+        )}
+        <div data-reveal class="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+          <p class="text-muted">{workSection.projectsIntro}</p>
+          <div class="flex flex-wrap gap-3">
+            {workSection.links.map((link) => (
+              <Button href={link.href} variant="secondary">
+                {link.label}
+                <Icon name="arrowRight" class="size-4" />
+              </Button>
+            ))}
+          </div>
+        </div>
+      </Section>
+    )
+  }
 
   <!-- Values -->
-  <Section id="values" eyebrow={valuesSection.eyebrow} title={valuesSection.title} description={valuesSection.description}>
+  <Section id="values" variant="muted" eyebrow={valuesSection.eyebrow} title={valuesSection.title}>
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {
         values.map((v, i) => (
           <div data-reveal style={`--reveal-delay: ${i * 80}ms`}>
-            <Card interactive class="h-full">
+            <Card class="h-full">
               <span class="bg-action-gradient shadow-glow inline-flex size-12 items-center justify-center rounded-xl text-on-accent">
                 <Icon name={v.icon} class="size-6" />
               </span>
               <h3 class="mt-6 text-lg font-semibold">{v.title}</h3>
-              <p class="mt-2 text-sm text-muted">{v.text}</p>
+              <p class="mt-2 text-muted">{v.text}</p>
             </Card>
           </div>
         ))
@@ -97,8 +163,21 @@ const jsonLd = [
     </div>
   </Section>
 
-  <Section id="process" variant="muted" eyebrow={aboutProcess.eyebrow} title={aboutProcess.title} description={aboutProcess.description}>
-    <ProcessSteps />
+  <!-- FAQ: native <details>, so it works without JS; the questions double as the FAQPage schema -->
+  <Section id="faq" size="md" eyebrow={faqSection.eyebrow} title={faqSection.title}>
+    <div class="divide-y divide-border rounded-2xl border border-border bg-surface">
+      {
+        faqs.map((faq, i) => (
+          <details class="faq group" open={i === 0}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 px-6 py-5 text-left font-semibold text-fg transition hover:text-highlight [&::-webkit-details-marker]:hidden">
+              <h3 class="text-base sm:text-lg">{faq.question}</h3>
+              <Icon name="chevronDown" class="size-5 shrink-0 text-highlight transition group-open:rotate-180" />
+            </summary>
+            <p class="px-6 pb-6 text-muted">{faq.answer}</p>
+          </details>
+        ))
+      }
+    </div>
   </Section>
 
   <CtaBanner />

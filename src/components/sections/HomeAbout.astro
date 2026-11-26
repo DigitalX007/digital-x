@@ -1,0 +1,21 @@
+---
+import Section from '@/components/ui/Section.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { aboutSection as copy } from '@/data/home';
+---
+
+<!-- Short "About Digital X" section on the home page; the full story lives on /about. -->
+<Section id="about" eyebrow={copy.eyebrow} title={copy.title}>
+  <div class="max-w-3xl">
+    <div data-reveal class="space-y-5 text-lg text-muted">
+      {copy.paragraphs.map((p) => <p>{p}</p>)}
+      <div class="flex flex-col gap-3 pt-4 sm:flex-row">
+        <Button href={copy.primary.href} variant="secondary">
+          {copy.primary.label}
+          <Icon name="arrowRight" class="size-4" />
+        </Button>
+      </div>
+    </div>
+  </div>
+</Section>
