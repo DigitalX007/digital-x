@@ -8,6 +8,8 @@ export interface PageMeta {
   /** Optional words after the heading, shown in the brand gradient. */
   highlight?: string;
   intro: string;
+  /** Optional body paragraphs under the header (blog index) */
+  paragraphs?: string[];
 }
 
 export const pages = {
@@ -36,7 +38,7 @@ export const pages = {
       'Marketing that grows demand, development that turns it into revenue, and creative that makes your brand memorable. Explore what we do across all three.',
   },
   portfolio: {
-    title: 'Portfolio',
+    title: 'Portfolio: Web, App & Brand Projects',
     description:
       'Selected websites, apps, marketing campaigns and creative work by Digital X, a digital technology and growth agency.',
     eyebrow: 'Portfolio',
@@ -66,6 +68,10 @@ export const pages = {
     eyebrow: 'Blog',
     heading: 'Digital marketing & development insights',
     intro: 'Practical advice on marketing, SEO, web development and building digital products that grow.',
+    paragraphs: [
+      'The Digital X blog is where our marketers, designers and engineers write down what actually works. Expect hands-on guides to paid media, search engine optimization and AI search visibility, honest notes on what a website or app really costs, and the technical checklists we run on our own projects.',
+      'Every post links to the service it relates to, so you can go from reading to planning in one step. New articles are published regularly; if there is a topic you would like us to cover, tell us through the contact page.',
+    ],
   },
   contact: {
     title: 'Contact Us for a Free Consultation',

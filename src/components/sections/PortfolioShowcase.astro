@@ -20,9 +20,9 @@ const rows = [covers.slice(0, half), covers.slice(half)].filter((r) => r.length 
         {rows.map((row, r) => (
           <div class="showcase-row" data-dir={r % 2 ? 'right' : 'left'}>
             <div class="showcase-track flex w-max gap-5">
-              {[...row, ...row].map((p) => (
+              {[...row, ...row].map((p, i) => (
                 <div class="w-64 shrink-0 overflow-hidden rounded-xl border border-border bg-surface shadow-lg sm:w-80">
-                  <Image src={p.data.cover!} alt="" widths={[320, 640]} sizes="320px" quality={70} loading="lazy" class="aspect-video w-full object-cover" />
+                  <Image src={p.data.cover!} alt="" widths={[320, 640]} sizes="320px" quality={70} loading={r === 0 && i === 0 ? 'eager' : 'lazy'} class="aspect-video w-full object-cover" />
                 </div>
               ))}
             </div>

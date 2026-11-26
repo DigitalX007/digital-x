@@ -1,6 +1,7 @@
 ---
 # Concept showcase project. Client and figures are illustrative; confirm with the client before relying on them publicly.
 title: A ride-hailing and car rental platform with three connected apps
+seoTitle: 'Ride-Hailing & Car Rental Platform Case Study'
 client: Regional mobility startup
 industry: Transport & Mobility
 category: technology

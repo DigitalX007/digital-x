@@ -35,7 +35,11 @@ const crumbs = [
 ];
 ---
 
-<PageLayout title={data.title} description={data.summary} jsonLd={breadcrumbSchema(crumbs, Astro.site)}>
+<PageLayout
+  title={data.title.length <= 34 ? `${data.title} | ${categoryTitle(data.category)}` : data.title}
+  description={data.summary}
+  jsonLd={breadcrumbSchema(crumbs, Astro.site)}
+>
   <PageHeader eyebrow={`${categoryTitle(data.category)} · ${data.industry}`} title={data.title} description={data.summary}>
     <Breadcrumbs slot="top" items={crumbs} />
   </PageHeader>

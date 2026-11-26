@@ -34,6 +34,8 @@ const caseStudies = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      /** Short title for the <title> tag (≤ 60 chars); the long `title` stays the H1. */
+      seoTitle: z.string().max(60).optional(),
       client: z.string(),
       industry: z.string(),
       category: categoryId,

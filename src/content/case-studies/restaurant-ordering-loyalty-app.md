@@ -1,6 +1,7 @@
 ---
 # Concept showcase project. Client and figures are illustrative; confirm with the client before relying on them publicly.
 title: An ordering, table booking and loyalty app for a restaurant chain
+seoTitle: 'Restaurant Ordering & Loyalty App Case Study'
 client: 12-branch restaurant group
 industry: Food & Hospitality
 category: technology

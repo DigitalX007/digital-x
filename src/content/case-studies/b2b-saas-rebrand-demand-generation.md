@@ -1,6 +1,7 @@
 ---
 # Concept showcase project. Client and figures are illustrative; confirm with the client before relying on them publicly.
 title: Rebranding a B2B SaaS company and building its demand engine
+seoTitle: 'B2B SaaS Rebrand & Demand Generation Case Study'
 client: B2B workflow automation platform
 industry: Software (B2B SaaS)
 category: marketing

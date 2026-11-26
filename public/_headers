@@ -1,0 +1,8 @@
+# Security headers for every response (Cloudflare Workers static assets).
+# No CSP yet: Cal.com and Turnstile embeds need an allow-list first.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()

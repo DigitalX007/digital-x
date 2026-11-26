@@ -24,7 +24,11 @@ const rest = posts.filter((p) => p !== featured);
 ---
 
 <PageLayout title={page.title} description={page.description} jsonLd={jsonLd}>
-  <PageHeader eyebrow={page.eyebrow} title={page.heading} description={page.intro} />
+  <PageHeader eyebrow={page.eyebrow} title={page.heading} description={page.intro}>
+    <div class="mt-6 max-w-3xl space-y-4 text-muted">
+      {page.paragraphs?.map((p) => <p>{p}</p>)}
+    </div>
+  </PageHeader>
   <section class="py-16 sm:py-24" aria-label={page.heading}>
     <Container>
       {

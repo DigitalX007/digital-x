@@ -16,7 +16,7 @@ const projects = (await getPortfolio()).filter((p) => p.data.featured).slice(0, 
     {
       projects.map((project, i) => (
         <div data-reveal style={`--reveal-delay: ${i * 100}ms`}>
-          <PortfolioCard project={project} />
+          <PortfolioCard project={project} eager={i === 0} />
         </div>
       ))
     }

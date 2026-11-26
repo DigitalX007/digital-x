@@ -1,6 +1,7 @@
 ---
 # Concept showcase project. Client and figures are illustrative; confirm with the client before relying on them publicly.
 title: A bilingual luxury real estate website with 3D tours and live availability
+seoTitle: 'Bilingual Luxury Real Estate Website Case Study'
 client: Luxury waterfront property developer
 industry: Real Estate
 category: technology

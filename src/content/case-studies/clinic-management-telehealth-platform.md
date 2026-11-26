@@ -1,6 +1,7 @@
 ---
 # Concept showcase project. Client and figures are illustrative; confirm with the client before relying on them publicly.
 title: An 8-month build of a clinic management and telehealth platform
+seoTitle: 'Clinic Management & Telehealth Platform Case Study'
 client: Multi-branch private clinic group
 industry: Healthcare
 category: technology

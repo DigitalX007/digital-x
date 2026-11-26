@@ -7,9 +7,11 @@ import { categoryTitle, type PortfolioEntry } from '@/lib/content';
 interface Props {
   project: PortfolioEntry;
   headingLevel?: 'h2' | 'h3';
+  /** Eager-load the cover (first card in a grid: it is often the largest paint). */
+  eager?: boolean;
 }
 
-const { project, headingLevel: Heading = 'h3' } = Astro.props;
+const { project, headingLevel: Heading = 'h3', eager = false } = Astro.props;
 const { data } = project;
 ---
 
@@ -17,7 +19,7 @@ const { data } = project;
 <article data-tilt class="pf-card group relative flex h-full flex-col rounded-2xl border border-border bg-surface p-2.5">
   <div class="relative overflow-hidden rounded-xl">
     <div class="pf-media">
-      <ProjectArt accent={data.accent} icon={data.icon} cover={data.cover} coverAlt={data.coverAlt} class="aspect-video" />
+      <ProjectArt accent={data.accent} icon={data.icon} cover={data.cover} coverAlt={data.coverAlt} eager={eager} class="aspect-video" />
     </div>
     <span
       class="absolute top-3 left-3 rounded-full border border-on-accent/25 bg-scrim/60 px-3 py-1 text-xs font-medium text-on-accent backdrop-blur-md"
