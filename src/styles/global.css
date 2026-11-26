@@ -5,6 +5,14 @@
 /* Dark mode is driven by a `.dark` class on <html> (set before paint in BaseLayout). */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* `--edge` = how strongly a 1px gradient border is tinted. Registered once so it can transition
+   on hover (services tiles, testimonial cards, …); each component sets its own values. */
+@property --edge {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 40%;
+}
+
 @theme {
   --animate-menu-in: menu-in var(--dur-base) var(--ease-brand);
   --animate-fade-up: fade-up var(--dur-slow) var(--ease-brand) both;

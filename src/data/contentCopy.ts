@@ -82,13 +82,6 @@ export const testimonialsCopy = {
     reviews: (n: number) => `${n} ${n === 1 ? 'review' : 'reviews'}`,
     from: 'from happy clients',
   },
-  carousel: {
-    label: 'Client reviews',
-    prev: 'Previous review',
-    next: 'Next review',
-    goTo: (n: number) => `Show review ${n}`,
-    slide: (n: number, total: number) => `${n} of ${total}`,
-  },
   filterLabel: 'Filter reviews by service',
   allLabel: 'All reviews',
 };

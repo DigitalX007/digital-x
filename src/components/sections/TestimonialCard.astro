@@ -10,10 +10,16 @@ interface Props {
   large?: boolean;
   /** Small label in the corner, e.g. the service category */
   label?: string;
+  /** Bold the first sentence of the quote as a pull-quote (home page grid) */
+  pullQuote?: boolean;
   class?: string;
 }
 
-const { testimonial: t, large = false, label, class: className } = Astro.props;
+const { testimonial: t, large = false, label, pullQuote = false, class: className } = Astro.props;
+// First sentence (up to the first . ! or ?) becomes the pull-quote; the rest follows in normal weight.
+const split = pullQuote ? t.quote.match(/^(.*?[.!?])(\s+.*)?$/s) : null;
+const lead = split?.[1] ?? t.quote;
+const rest = split?.[2]?.trim() ?? '';
 const initials = t.name
   .split(/\s+/)
   .filter((w) => /^[A-Za-z]/.test(w))
@@ -61,7 +67,16 @@ const serviceLabel = t.service ?? label;
   </div>
 
   <blockquote class={cn('mt-4 flex-1 text-fg', large ? 'font-display text-xl leading-relaxed sm:text-2xl' : 'leading-relaxed')}>
-    <p>“{t.quote}”</p>
+    {
+      pullQuote ? (
+        <p>
+          <strong class="font-display text-lg font-semibold">“{lead}{rest ? '' : '”'}</strong>
+          {rest && <span class="mt-3 block text-muted">{rest}”</span>}
+        </p>
+      ) : (
+        <p>“{t.quote}”</p>
+      )
+    }
   </blockquote>
 
   <figcaption class="mt-6 flex items-center gap-3 border-t border-border pt-5">

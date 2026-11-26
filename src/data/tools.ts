@@ -27,6 +27,11 @@ export const toolsSection = {
   title: 'Tools & platforms we work with',
   disclaimer: 'Logos are trademarks of their respective owners and shown only to indicate tools we work with.',
   listLabel: 'Tools by service',
+  /** The two marquee rows on the home page: marketing tools on top, development tools below (group ids). */
+  rows: [
+    { label: 'Marketing', groups: ['advertising', 'seo-analytics', 'ai-search', 'social-content'] },
+    { label: 'Development', groups: ['cms-ecommerce', 'crm-automation', 'dev-cloud'] },
+  ],
 };
 
 export const toolGroups: ToolGroup[] = [

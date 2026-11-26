@@ -3,7 +3,7 @@
  * Astro components), so simple-icons never reaches the browser or the Worker.
  */
 import * as simpleIcons from 'simple-icons';
-import { toolGroups, type Tool } from '@/data/tools';
+import { toolGroups, toolsSection, type Tool } from '@/data/tools';
 
 type SimpleIcon = { title: string; slug: string; hex: string; path: string };
 
@@ -51,8 +51,15 @@ export const allTools: ResolvedTool[] = [
   ...new Map(resolvedGroups.flatMap((g) => g.tools).map((t) => [t.slug, t])).values(),
 ];
 
-/** Split tools into `count` marquee rows of similar length, keeping data order. */
-export function marqueeRows(count = 3): ResolvedTool[][] {
-  const size = Math.ceil(allTools.length / count);
-  return Array.from({ length: count }, (_, i) => allTools.slice(i * size, (i + 1) * size)).filter((r) => r.length);
-}
+/** The marquee rows from `toolsSection.rows`: each row's groups in order, every tool once. */
+export const marqueeRows = toolsSection.rows.map((row) => ({
+  label: row.label,
+  tools: [
+    ...new Map(
+      resolvedGroups
+        .filter((g) => row.groups.includes(g.id))
+        .flatMap((g) => g.tools)
+        .map((t) => [t.slug, t]),
+    ).values(),
+  ],
+}));

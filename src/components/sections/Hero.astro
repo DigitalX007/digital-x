@@ -4,6 +4,7 @@ import Button from '@/components/ui/Button.astro';
 import GradientText from '@/components/ui/GradientText.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { hero } from '@/data/home';
+import { serviceCategories } from '@/data/services';
 
 // Headline: each sentence of `before` gets its own line on large screens; the last one
 // runs into the highlighted word ("Real growth.").
@@ -12,12 +13,12 @@ const leading = sentences.slice(0, -1);
 const lastSentence = sentences.at(-1) ?? '';
 ---
 
-<section class="relative">
+<section class="relative isolate">
+  <!-- Soft radial mesh behind the headline (CSS only; drifts slowly, still with reduced motion) -->
+  <div class="hero-mesh pointer-events-none absolute inset-x-0 top-0 -z-10 mx-auto h-[46rem] w-full max-w-6xl" aria-hidden="true"></div>
   <Container class="flex flex-col items-center pt-20 pb-24 text-center sm:pt-28 sm:pb-32 lg:pt-36 lg:pb-36">
     <div class="flex flex-col items-center">
-      <p
-        class="animate-fade-up inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-4 py-1.5 text-xs font-medium text-muted backdrop-blur sm:text-sm"
-      >
+      <p class="hero-glass animate-fade-up inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-muted backdrop-blur-xl sm:text-sm">
         <span class="relative flex size-2" aria-hidden="true">
           <span class="bg-brand-gradient absolute inset-0 animate-ping rounded-full opacity-60"></span>
           <span class="bg-brand-gradient relative size-2 rounded-full"></span>
@@ -49,7 +50,72 @@ const lastSentence = sentences.at(-1) ?? '';
         </Button>
         <Button href={hero.secondaryCta.href} variant="secondary" size="lg">{hero.secondaryCta.label}</Button>
       </div>
+
+      <!-- Glass strip: the three service lines, each linking to its category on /services -->
+      <ul class="hero-glass animate-fade-up mt-12 flex flex-col gap-1 rounded-2xl p-1.5 backdrop-blur-xl sm:flex-row sm:rounded-full" style="animation-delay: 320ms">
+        {
+          serviceCategories.map((category) => (
+            <li>
+              <a
+                href={`/services#${category.id}`}
+                class="flex items-center gap-2.5 rounded-full px-4 py-2 text-sm font-medium text-fg transition hover:bg-surface-2/70 hover:text-highlight"
+              >
+                <span class="bg-action-gradient shadow-glow inline-flex size-7 items-center justify-center rounded-full text-on-accent">
+                  <Icon name={category.icon} class="size-3.5" />
+                </span>
+                {category.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
 
   </Container>
 </section>
+
+<style>
+  /* Glass surface: translucent, 1px gradient edge, inner highlight and a soft ambient glow */
+  .hero-glass {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(color-mix(in srgb, var(--surface) 58%, transparent), color-mix(in srgb, var(--surface) 58%, transparent)) padding-box,
+      linear-gradient(120deg, color-mix(in srgb, var(--brand-1) 45%, var(--border)), var(--border) 50%, color-mix(in srgb, var(--brand-4) 45%, var(--border)))
+        border-box;
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--fg) 10%, transparent),
+      0 20px 50px -30px color-mix(in srgb, var(--brand-2) 60%, transparent);
+  }
+  :global(:root:not(.dark)) .hero-glass {
+    background:
+      linear-gradient(color-mix(in srgb, var(--surface) 72%, transparent), color-mix(in srgb, var(--surface) 72%, transparent)) padding-box,
+      linear-gradient(120deg, color-mix(in srgb, var(--brand-1) 35%, var(--border)), var(--border) 50%, color-mix(in srgb, var(--brand-4) 35%, var(--border)))
+        border-box;
+  }
+  .hero-mesh {
+    --m1: color-mix(in srgb, var(--brand-1) 26%, transparent);
+    --m2: color-mix(in srgb, var(--brand-2) 24%, transparent);
+    --m3: color-mix(in srgb, var(--brand-4) 26%, transparent);
+    --m4: color-mix(in srgb, var(--brand-5) 18%, transparent);
+    background:
+      radial-gradient(38rem 26rem at 22% 30%, var(--m1), transparent 70%),
+      radial-gradient(34rem 24rem at 76% 26%, var(--m3), transparent 70%),
+      radial-gradient(30rem 22rem at 52% 62%, var(--m2), transparent 70%),
+      radial-gradient(26rem 18rem at 84% 70%, var(--m4), transparent 70%);
+    background-size: 120% 120%;
+    filter: blur(28px);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, black 40%, transparent 100%);
+    animation: hero-mesh-drift 18s var(--ease-in-out-brand) infinite alternate;
+  }
+  :global(:root:not(.dark)) .hero-mesh {
+    --m1: color-mix(in srgb, var(--brand-1) 22%, transparent);
+    --m2: color-mix(in srgb, var(--brand-2) 16%, transparent);
+    --m3: color-mix(in srgb, var(--brand-4) 18%, transparent);
+    --m4: color-mix(in srgb, var(--brand-5) 14%, transparent);
+  }
+  @keyframes hero-mesh-drift {
+    to {
+      background-position: 100% 100%;
+    }
+  }
+</style>

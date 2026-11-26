@@ -52,10 +52,12 @@ export interface ProcessStep {
   deliverables: string[];
 }
 
-export const processSection: SectionCopy & { deliverablesLabel: string } = {
+export const processSection: SectionCopy & { listLabel: string; stepLabel: string; deliverablesLabel: string } = {
   eyebrow: 'How we work',
   title: 'A clear process, from first insight to sustained scale',
   description: 'Our work moves through five clear stages, so you always know what’s happening, why, and what comes next. Each service adapts them to its own work.',
+  listLabel: 'Our process',
+  stepLabel: 'Step',
   deliverablesLabel: 'What you get',
 };
 
@@ -135,7 +137,7 @@ export const testimonialsSection: SectionCopy & { cta: NavLink } = {
   eyebrow: 'Testimonials',
   title: 'What our clients say',
   description: 'What working with Digital X feels like, in our clients’ words.',
-  cta: { label: 'Read more testimonials', href: '/testimonials' },
+  cta: { label: 'Read all client reviews', href: '/testimonials' },
 };
 
 export const finalCta = {

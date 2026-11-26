@@ -6,7 +6,7 @@ Premium agency website for **Digital X**, a digital technology and growth agency
 
 - **Astro** (static-first) + **TypeScript** (strict)
 - **Tailwind CSS v4** for all styling (via `@tailwindcss/vite`; config lives in `src/styles/global.css`, there is no `tailwind.config`)
-- **React islands** only where state is complex: the process timeline (Home) and contact form. Simple interactivity (theme toggle, mobile menu, portfolio filter, category tabs) uses small plain `<script>`s in `.astro` components, which keeps React off every other page. Prefer that for new small widgets.
+- **React islands** only where state is complex: currently just the contact form. Simple interactivity (theme toggle, mobile menu, portfolio filter, category tabs, home process tabs) uses small plain `<script>`s in `.astro` components, which keeps React off every other page. Prefer that for new small widgets.
 - **Cloudflare Workers** (free tier) via `@astrojs/cloudflare` (v14). All pages are prerendered to static assets. Only `src/pages/api/contact.ts` (`prerender = false`) runs on demand in the Worker.
 - **Contact form backend:** Worker API route → validate → verify **Turnstile** → store in **D1** → send email via **Resend** (REST, no SDK)
 - Bindings and secrets are read with `import { env } from 'cloudflare:workers'` (not `Astro.locals.runtime`, which was removed). `astro dev` runs in `workerd`.

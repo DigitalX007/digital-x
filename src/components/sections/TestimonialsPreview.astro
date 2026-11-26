@@ -6,18 +6,15 @@ import TestimonialCard from './TestimonialCard.astro';
 import RatingSummary from './RatingSummary.astro';
 import { testimonialsSection } from '@/data/home';
 import { testimonials, testimonialsPage } from '@/data/testimonials';
-import { testimonialsCopy } from '@/data/contentCopy';
 
-// Spotlight carousel: one review in focus (glowing outline), two angled on each side.
-// It steps every few seconds with a 3D swoosh; prev/next, dots, clicking a side card and swipe work too.
-const ordered = [...testimonials.filter((t) => t.featured), ...testimonials.filter((t) => !t.featured)];
-const copy = testimonialsCopy.carousel;
-const navBtn =
-  'inline-flex size-11 items-center justify-center rounded-full border border-border bg-surface/70 text-fg backdrop-blur transition hover:border-highlight/70 hover:text-highlight';
+// The top three reviews: highest rating first, featured ones ahead on a tie. The rest live on /testimonials.
+const top = [...testimonials]
+  .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || Number(!!b.featured) - Number(!!a.featured))
+  .slice(0, 3);
 ---
 
 {
-  ordered.length > 0 && (
+  top.length > 0 && (
     <Section
       id="testimonials"
       align="center"
@@ -25,37 +22,17 @@ const navBtn =
       title={testimonialsSection.title}
       description={testimonialsSection.description}
     >
-      <div class="-mt-4 mb-6 flex justify-center" data-reveal>
+      <div class="-mt-4 mb-10 flex justify-center" data-reveal>
         <RatingSummary testimonials={testimonials} />
       </div>
 
-      <div data-reveal="fade">
-        <div class="sc" data-sc role="region" aria-roledescription="carousel" aria-label={copy.label}>
-          <div class="sc-stage">
-            {ordered.map((t, i) => (
-              <div class="sc-card" data-sc-card aria-roledescription="slide" aria-label={copy.slide(i + 1, ordered.length)}>
-                <TestimonialCard testimonial={t} label={testimonialsPage.categoryLabels[t.category]} class="text-left" />
-              </div>
-            ))}
-          </div>
-
-          <div class="sc-controls mt-8 items-center justify-center gap-5">
-            <button type="button" class={navBtn} aria-label={copy.prev} data-sc-prev>
-              <Icon name="arrowLeft" class="size-5" />
-            </button>
-            <div class="flex items-center gap-2">
-              {ordered.map((_, i) => (
-                <button type="button" class="sc-dot" aria-label={copy.goTo(i + 1)} data-sc-dot>
-                  <span class="sc-dot-fill" />
-                </button>
-              ))}
-            </div>
-            <button type="button" class={navBtn} aria-label={copy.next} data-sc-next>
-              <Icon name="arrowRight" class="size-5" />
-            </button>
-          </div>
-        </div>
-      </div>
+      <ul class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        {top.map((t, i) => (
+          <li data-reveal style={`--reveal-delay: ${i * 100}ms`} class="tp-card">
+            <TestimonialCard testimonial={t} label={testimonialsPage.categoryLabels[t.category]} pullQuote class="text-left" />
+          </li>
+        ))}
+      </ul>
 
       <div class="mt-10 flex justify-center" data-reveal>
         <Button href={testimonialsSection.cta.href} variant="secondary">
@@ -68,276 +45,25 @@ const navBtn =
 }
 
 <style>
-  /* ---------- Without JS: a plain row you can swipe through ---------- */
-  .sc-stage {
-    display: flex;
-    gap: 1.5rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-block: 1.5rem;
-  }
-  .sc-card {
-    flex: 0 0 min(23rem, 85vw);
-    scroll-snap-align: center;
-    /* position defaults (low specificity so the [data-pos] rules win) */
-    --x: 0%;
-    --ry: 0deg;
-    --s: 1;
-    --z: 0px;
-  }
-  .sc-controls {
-    display: none;
-  }
-
-  /* ---------- Carousel (the script sets data-sc-live) ---------- */
-  .sc[data-sc-live] {
-    overflow: hidden;
-    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
-  }
-  .sc[data-sc-live] .sc-stage {
-    display: grid;
-    overflow: visible;
-    padding-block: 2.5rem;
-    perspective: 1400px;
-    touch-action: pan-y;
-  }
-  .sc[data-sc-live] .sc-controls {
-    display: flex;
-  }
-  .sc[data-sc-live] .sc-card {
-    /* every card sits in the same cell, so the tallest review sets the height */
-    grid-area: 1 / 1;
-    justify-self: center;
-    width: min(24rem, 82vw);
-    border-radius: 1rem;
-    transition:
-      transform 750ms var(--ease-brand),
-      opacity 600ms var(--ease-brand),
-      filter 600ms var(--ease-brand),
-      box-shadow 600ms var(--ease-brand);
-    transform: translateX(var(--x)) translateZ(var(--z)) rotateY(var(--ry)) scale(var(--s));
-  }
-  .sc-card[data-pos='0'] {
-    z-index: 5;
-    --z: 40px;
-  }
-  .sc-card[data-pos='1'],
-  .sc-card[data-pos='-1'] {
-    z-index: 4;
-    opacity: 0.6;
-    --s: 0.86;
-  }
-  .sc-card[data-pos='1'] {
-    --x: 78%;
-    --ry: -28deg;
-  }
-  .sc-card[data-pos='-1'] {
-    --x: -78%;
-    --ry: 28deg;
-  }
-  .sc-card[data-pos='2'],
-  .sc-card[data-pos='-2'] {
-    z-index: 3;
-    opacity: 0.25;
-    filter: blur(1px);
-    --s: 0.72;
-  }
-  .sc-card[data-pos='2'] {
-    --x: 140%;
-    --ry: -42deg;
-  }
-  .sc-card[data-pos='-2'] {
-    --x: -140%;
-    --ry: 42deg;
-  }
-  .sc-card[data-pos='far-right'],
-  .sc-card[data-pos='far-left'] {
-    z-index: 1;
-    opacity: 0;
-    --s: 0.6;
-  }
-  .sc-card[data-pos='far-right'] {
-    --x: 190%;
-    --ry: -55deg;
-  }
-  .sc-card[data-pos='far-left'] {
-    --x: -190%;
-    --ry: 55deg;
-  }
-  .sc-card:not([data-pos='0']) {
-    cursor: pointer;
-  }
-
-  /* Swoosh: the card arriving in the centre does a fuller spin as it lands. */
-  .sc-card[data-pos='0'][data-enter='next'] {
-    animation: sc-in-next 750ms var(--ease-brand);
-  }
-  .sc-card[data-pos='0'][data-enter='prev'] {
-    animation: sc-in-prev 750ms var(--ease-brand);
-  }
-  @keyframes sc-in-next {
-    from {
-      transform: translateX(78%) rotateY(-80deg) scale(0.86);
-    }
-  }
-  @keyframes sc-in-prev {
-    from {
-      transform: translateX(-78%) rotateY(80deg) scale(0.86);
-    }
-  }
-
-  /* The review in focus: gradient outline + glow. */
-  .sc-card[data-pos='0'] {
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--brand-2) 60%, transparent),
-      0 28px 80px -24px color-mix(in srgb, var(--brand-4) 70%, transparent);
-  }
-  .sc-card[data-pos='0'] > :global(figure) {
+  /* Glass cards with a 1px gradient edge that brightens on hover (CSS only). */
+  .tp-card > :global(figure) {
+    --edge: 35%;
     border-color: transparent;
     background:
-      linear-gradient(var(--surface), var(--surface)) padding-box,
-      linear-gradient(120deg, var(--grad-from), var(--grad-via), var(--grad-to)) border-box;
+      linear-gradient(color-mix(in srgb, var(--surface) 62%, transparent), color-mix(in srgb, var(--surface) 62%, transparent)) padding-box,
+      linear-gradient(135deg, color-mix(in srgb, var(--grad-from) var(--edge), var(--border)), var(--border) 50%, color-mix(in srgb, var(--grad-to) var(--edge), var(--border)))
+        border-box;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg) 8%, transparent);
+    transition:
+      --edge var(--dur-base) var(--ease-brand),
+      translate var(--dur-base) var(--ease-brand),
+      box-shadow var(--dur-base) var(--ease-brand);
   }
-
-  /* Dots: the active one stretches and fills up until the next step. */
-  .sc-dot {
-    position: relative;
-    height: 0.5rem;
-    width: 0.5rem;
-    overflow: hidden;
-    border-radius: 9999px;
-    background: color-mix(in srgb, var(--muted) 35%, transparent);
-    transition: width var(--dur-base) var(--ease-brand);
-  }
-  .sc-dot[aria-current='true'] {
-    width: 2.25rem;
-  }
-  .sc-dot-fill {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    transform-origin: left;
-    transform: scaleX(0);
-    background: linear-gradient(90deg, var(--grad-from), var(--grad-to));
-  }
-  .sc-dot[aria-current='true'] .sc-dot-fill {
-    transform: scaleX(1);
-  }
-  .sc[data-sc-playing] .sc-dot[aria-current='true'] .sc-dot-fill {
-    animation: sc-progress 6s linear forwards;
-  }
-  .sc[data-sc-paused] .sc-dot[aria-current='true'] .sc-dot-fill {
-    animation-play-state: paused;
-  }
-  @keyframes sc-progress {
-    from {
-      transform: scaleX(0);
-    }
+  .tp-card > :global(figure:hover) {
+    --edge: 90%;
+    translate: 0 -4px;
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--fg) 12%, transparent),
+      0 24px 60px -28px color-mix(in srgb, var(--brand-4) 60%, transparent);
   }
 </style>
-
-<script>
-  const root = document.querySelector<HTMLElement>('[data-sc]');
-  const cards = root ? [...root.querySelectorAll<HTMLElement>('[data-sc-card]')] : [];
-
-  if (root && cards.length > 1) {
-    const INTERVAL = 6000; // keep in sync with the sc-progress animation duration
-    const n = cards.length;
-    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-sc-dot]')];
-    const motionOk = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let active = 0;
-    let timer = 0;
-    let remaining = INTERVAL;
-    let startedAt = 0;
-    let onScreen = false;
-    let paused = false;
-
-    root.setAttribute('data-sc-live', '');
-
-    const render = (dir?: 'next' | 'prev') => {
-      cards.forEach((card, i) => {
-        let pos = (i - active + n) % n;
-        if (pos > n / 2) pos -= n; // -n/2 … n/2
-        card.dataset.pos = Math.abs(pos) <= 2 ? String(pos) : pos > 0 ? 'far-right' : 'far-left';
-        if (pos === 0 && dir && motionOk) {
-          card.dataset.enter = dir;
-          card.addEventListener('animationend', () => delete card.dataset.enter, { once: true });
-        }
-        // Only the review in focus is read out (cards contain no links, so nothing to tab to).
-        card.setAttribute('aria-hidden', String(pos !== 0));
-      });
-      dots.forEach((d, i) => d.setAttribute('aria-current', String(i === active)));
-    };
-
-    // Autoplay runs only while the carousel is on screen, not hovered/focused, and motion is allowed.
-    const schedule = (fresh: boolean) => {
-      clearTimeout(timer);
-      if (fresh) remaining = INTERVAL;
-      const play = motionOk && onScreen && !paused;
-      root.toggleAttribute('data-sc-playing', motionOk && onScreen);
-      root.toggleAttribute('data-sc-paused', paused);
-      if (play) {
-        startedAt = performance.now();
-        timer = window.setTimeout(next, remaining);
-      }
-    };
-
-    function go(to: number, dir: 'next' | 'prev') {
-      active = (to + n) % n;
-      root!.removeAttribute('data-sc-playing'); // restarts the dot's progress fill
-      void root!.offsetWidth;
-      render(dir);
-      schedule(true);
-    }
-    function next() {
-      go(active + 1, 'next');
-    }
-    function prev() {
-      go(active - 1, 'prev');
-    }
-
-    root.querySelector('[data-sc-next]')?.addEventListener('click', next);
-    root.querySelector('[data-sc-prev]')?.addEventListener('click', prev);
-    dots.forEach((d, i) => d.addEventListener('click', () => i !== active && go(i, i > active ? 'next' : 'prev')));
-    // Clicking a side card brings it into focus.
-    cards.forEach((card, i) =>
-      card.addEventListener('click', () => {
-        const pos = Number(card.dataset.pos);
-        if (pos > 0) go(i, 'next');
-        else if (pos < 0) go(i, 'prev');
-      }),
-    );
-
-    // Pause while hovered or focused, then resume where it left off.
-    const pause = () => {
-      if (paused) return;
-      paused = true;
-      if (root.hasAttribute('data-sc-playing')) remaining = Math.max(remaining - (performance.now() - startedAt), 300);
-      schedule(false);
-    };
-    const resume = () => {
-      if (!paused) return;
-      paused = false;
-      schedule(false);
-    };
-    root.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && pause());
-    root.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && resume());
-    root.addEventListener('focusin', pause);
-    root.addEventListener('focusout', (e) => !root.contains(e.relatedTarget as Node) && resume());
-
-    // Swipe on touch screens.
-    let downX = 0;
-    root.addEventListener('pointerdown', (e) => (downX = e.clientX));
-    root.addEventListener('pointerup', (e) => {
-      const dx = e.clientX - downX;
-      if (e.pointerType !== 'mouse' && Math.abs(dx) > 45) (dx < 0 ? next : prev)();
-    });
-
-    new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting;
-      schedule(true);
-    }).observe(root);
-
-    render();
-  }
-</script>

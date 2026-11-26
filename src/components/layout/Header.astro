@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import Container from '@/components/ui/Container.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import Logo from './Logo.astro';
@@ -22,14 +21,13 @@ const menuLink =
   'group/item flex gap-3 rounded-xl p-3 transition hover:bg-surface-2 focus-visible:bg-surface-2';
 ---
 
-<header class="site-header sticky top-0 z-50 border-b border-border/60 bg-bg/75 backdrop-blur-xl" data-site-header>
-  <Container class="relative flex h-16 items-center justify-between gap-4">
+<!-- Floating glass pill: sticky with a small inset, blurred translucent surface, 1px gradient edge. No JS for looks. -->
+<header class="site-header sticky top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+  <div class="nav-pill-bar relative mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 rounded-full px-3 pl-5 backdrop-blur-md sm:px-4 sm:pl-6">
     <Logo class="shrink-0" />
 
     <nav aria-label="Main" class="hidden lg:block">
-      <ul class="relative flex items-center gap-1" data-nav-list>
-        <!-- Soft pill that slides to the hovered item (fine pointer only, see script). -->
-        <span class="nav-pill pointer-events-none absolute top-1/2 left-0 h-9 -translate-y-1/2 rounded-full bg-surface-2" aria-hidden="true" data-nav-pill></span>
+      <ul class="relative flex items-center gap-1">
         {
           items.map((item) => {
             const current = active(item);
@@ -38,7 +36,7 @@ const menuLink =
                 href={item.href}
                 aria-current={current ? 'page' : undefined}
                 class:list={[
-                  'relative z-10 rounded-full px-3 py-2 text-sm font-medium transition hover:text-highlight',
+                  'relative z-10 rounded-full px-3 py-2 text-sm font-medium transition hover:bg-surface-2/70 hover:text-highlight',
                   current ? 'text-fg' : 'text-muted',
                   item.menu && 'pr-1',
                 ]}
@@ -47,11 +45,11 @@ const menuLink =
                 {current && <span class="bg-brand-gradient absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full" aria-hidden="true" />}
               </a>
             );
-            if (!item.menu) return <li data-nav-item>{link}</li>;
+            if (!item.menu) return <li>{link}</li>;
 
             const panelId = `nav-${item.menu}-panel`;
             return (
-              <li class:list={['nav-dd flex items-center', item.menu !== 'services' && 'relative']} data-nav-dd data-nav-item>
+              <li class:list={['nav-dd flex items-center', item.menu !== 'services' && 'relative']} data-nav-dd>
                 {link}
                 <button
                   type="button"
@@ -186,31 +184,31 @@ const menuLink =
         <MobileMenu items={items} menus={menus} cta={headerCta} pathname={pathname} />
       </div>
     </div>
-  </Container>
+  </div>
 </header>
 
 <style>
-  /* Smart header: more solid with a shadow once scrolled; slides away while scrolling down. */
-  .site-header {
-    transition:
-      transform var(--dur-base) var(--ease-brand),
-      background-color var(--dur-base) var(--ease-brand),
-      box-shadow var(--dur-base) var(--ease-brand);
+  /* Glass pill: translucent surface, soft shadow and a 1px gradient edge (gradient clipped to the border box) */
+  .nav-pill-bar {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(color-mix(in srgb, var(--surface) 62%, transparent), color-mix(in srgb, var(--surface) 62%, transparent)) padding-box,
+      linear-gradient(
+          120deg,
+          color-mix(in srgb, var(--brand-1) 45%, var(--border)),
+          color-mix(in srgb, var(--border) 85%, transparent) 40%,
+          color-mix(in srgb, var(--border) 85%, transparent) 60%,
+          color-mix(in srgb, var(--brand-4) 45%, var(--border))
+        )
+        border-box;
+    box-shadow:
+      0 1px 0 color-mix(in srgb, var(--on-accent) 8%, transparent) inset,
+      0 18px 40px -22px color-mix(in srgb, var(--scrim) 55%, transparent);
   }
-  .site-header[data-scrolled] {
-    background-color: color-mix(in srgb, var(--bg) 92%, transparent);
-    box-shadow: 0 10px 30px -18px color-mix(in srgb, var(--scrim) 60%, transparent);
-  }
-  .site-header[data-hidden] {
-    transform: translateY(-100%);
-  }
-
-  .nav-pill {
-    opacity: 0;
-    transition:
-      transform var(--dur-base) var(--ease-brand),
-      width var(--dur-base) var(--ease-brand),
-      opacity var(--dur-fast) var(--ease-brand);
+  :global(:root:not(.dark)) .nav-pill-bar {
+    background:
+      linear-gradient(color-mix(in srgb, var(--surface) 72%, transparent), color-mix(in srgb, var(--surface) 72%, transparent)) padding-box,
+      linear-gradient(120deg, color-mix(in srgb, var(--brand-2) 35%, var(--border)), var(--border) 40%, var(--border) 60%, color-mix(in srgb, var(--brand-4) 35%, var(--border))) border-box;
   }
 
   /* Dropdowns open on hover/focus for mouse and keyboard users, or via the toggle button. */
@@ -258,43 +256,4 @@ const menuLink =
     });
     document.addEventListener('click', (e) => !dd.contains(e.target as Node) && setOpen(false));
   });
-
-  // Sliding hover pill (fine pointer only).
-  const list = document.querySelector<HTMLElement>('[data-nav-list]');
-  const pill = list?.querySelector<HTMLElement>('[data-nav-pill]');
-  if (list && pill && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    list.querySelectorAll<HTMLElement>('[data-nav-item]').forEach((item) => {
-      item.addEventListener('pointerenter', () => {
-        const target = item.querySelector<HTMLElement>('a') ?? item;
-        const width = item.hasAttribute('data-nav-dd') ? item.offsetWidth : target.offsetWidth;
-        pill.style.width = `${width}px`;
-        pill.style.transform = `translate(${item.offsetLeft}px, -50%)`;
-        pill.style.opacity = '1';
-      });
-    });
-    list.addEventListener('pointerleave', () => (pill.style.opacity = '0'));
-  }
-
-  // Smart header: solid after a little scroll, hides on scroll down, returns on scroll up.
-  const header = document.querySelector<HTMLElement>('[data-site-header]');
-  if (header) {
-    let lastY = scrollY;
-    let ticking = false;
-    const update = () => {
-      const y = scrollY;
-      header.toggleAttribute('data-scrolled', y > 8);
-      const busy = header.matches(':hover, :focus-within') || document.body.style.overflow === 'hidden';
-      if (busy || y < 120 || y < lastY - 4) header.removeAttribute('data-hidden');
-      else if (y > lastY + 4) header.setAttribute('data-hidden', '');
-      lastY = y;
-      ticking = false;
-    };
-    addEventListener('scroll', () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    }, { passive: true });
-    update();
-  }
 </script>
