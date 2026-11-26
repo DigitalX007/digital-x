@@ -114,14 +114,15 @@ export interface Stat {
   prefix?: string;
   suffix?: string;
   label: string;
+  icon: IconName;
 }
 
-/*
- * Verified figures only. The home and About pages hide the stats strip while this is empty.
- * Add a number only when the client has confirmed it and can back it up, e.g.
- *   { value: 40, suffix: '+', label: 'Projects delivered' },
- */
-export const stats: Stat[] = [];
+/* Figures confirmed by Digital X (Nov 2026). The strip hides itself while this is empty. */
+export const stats: Stat[] = [
+  { value: 200, suffix: '+', label: 'Projects delivered', icon: 'rocket' },
+  { value: 98, suffix: '%', label: 'Clients satisfied', icon: 'users' },
+  { value: 4.7, decimals: 1, suffix: '★', label: 'Average client rating', icon: 'star' },
+];
 
 export const workSection: SectionCopy & { cta: NavLink } = {
   eyebrow: 'Featured work',
