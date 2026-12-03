@@ -38,7 +38,7 @@ const realTestimonials: Testimonial[] = [
   {
     quote: "We had a fairly specific software requirement, and the team got to grips with it very quickly. There were a couple of changes once we saw the first version, which they sorted without any fuss. Everything was delivered when promised, and the communication throughout was very good. Would happily work with them again.",
     name: "Ronald David",
-    country: "Ireland",
+    country: "USA",
     rating: 5,
     category: 'technology',
     service: "Software Development",
@@ -207,3 +207,7 @@ export const testimonials: Testimonial[] = isDev && realTestimonials.length === 
 export const testimonialsPage = {
   categoryLabels: { marketing: 'Digital Marketing', technology: 'Development', creative: 'Creative & Content' } satisfies Record<CategoryId, string>,
 };
+
+/** Average star rating across the published reviews (0 when none are rated). One source for every place that shows it. */
+const rated = testimonials.filter((t) => t.rating);
+export const averageRating = rated.length ? rated.reduce((sum, t) => sum + t.rating!, 0) / rated.length : 0;

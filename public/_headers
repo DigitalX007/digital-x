@@ -1,6 +1,9 @@
 # Security headers for every response (Cloudflare Workers static assets).
-# No CSP yet: Cal.com and Turnstile embeds need an allow-list first.
+# CSP allow-list: the site itself, Cal.com (booking embed on /book), Cloudflare Turnstile (contact form)
+# and Cloudflare Web Analytics. 'unsafe-inline' stays for scripts and styles because of the inline theme
+# script, small inlined Astro scripts and style attributes. Add any new third-party origin here first.
 /*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://app.cal.com https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://app.cal.com https://*.cal.com https://challenges.cloudflare.com https://cloudflareinsights.com; frame-src https://app.cal.com https://cal.com https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN

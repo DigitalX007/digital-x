@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import { confidentialityCopy } from '@/data/contentCopy';
+import { cn } from '@/lib/cn';
+
+interface Props {
+  class?: string;
+}
+---
+
+<p class={cn('flex items-start gap-2 text-sm text-muted', Astro.props.class)}>
+  <Icon name="shield" class="mt-0.5 size-4 shrink-0 text-highlight" />
+  {confidentialityCopy.note}
+</p>

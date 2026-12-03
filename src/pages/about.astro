@@ -1,5 +1,6 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
+import FaqList from '@/components/ui/FaqList.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
 import PortfolioCard from '@/components/sections/PortfolioCard.astro';
 import RatingSummary from '@/components/sections/RatingSummary.astro';
@@ -10,7 +11,7 @@ import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { pages } from '@/data/pages';
 import { serviceCategories } from '@/data/services';
-import { testimonials } from '@/data/testimonials';
+import { averageRating, testimonials } from '@/data/testimonials';
 import { breadcrumbSchema, faqSchema, webPageSchema } from '@/lib/seo';
 import { getPortfolio } from '@/lib/content';
 import {
@@ -40,8 +41,7 @@ const jsonLd = [
 // "Work and results": the chosen portfolio projects (only those that are published) and the real rating.
 const portfolio = await getPortfolio();
 const projects = workSection.projects.map((slug) => portfolio.find((p) => p.id === slug)).filter((p) => p !== undefined);
-const rated = testimonials.filter((t) => t.rating);
-const rating = rated.length ? (rated.reduce((sum, t) => sum + t.rating!, 0) / rated.length).toFixed(1) : null;
+const rating = averageRating > 0 ? averageRating.toFixed(1) : null;
 ---
 
 <PageLayout title={page.title} description={page.description} jsonLd={jsonLd}>
@@ -162,21 +162,9 @@ const rating = rated.length ? (rated.reduce((sum, t) => sum + t.rating!, 0) / ra
     )
   }
 
-  <!-- FAQ: native <details>, so it works without JS; the questions double as the FAQPage schema -->
+  <!-- FAQ: the questions double as the FAQPage schema -->
   <Section id="faq" size="md" variant="muted" align="center" eyebrow={faqSection.eyebrow} title={faqSection.title}>
-    <div class="divide-y divide-border rounded-2xl border border-border bg-surface">
-      {
-        faqs.map((faq, i) => (
-          <details class="faq group" open={i === 0}>
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 px-6 py-5 text-left font-semibold text-fg transition hover:text-highlight [&::-webkit-details-marker]:hidden">
-              <h3 class="text-base sm:text-lg">{faq.question}</h3>
-              <Icon name="chevronDown" class="size-5 shrink-0 text-highlight transition group-open:rotate-180" />
-            </summary>
-            <p class="px-6 pb-6 text-muted">{faq.answer}</p>
-          </details>
-        ))
-      }
-    </div>
+    <FaqList faqs={faqs} />
   </Section>
 
   <CtaBanner />

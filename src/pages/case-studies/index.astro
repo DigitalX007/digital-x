@@ -9,24 +9,39 @@ import { pages } from '@/data/pages';
 import EmptyState from '@/components/sections/EmptyState.astro';
 import { getCaseStudies } from '@/lib/content';
 import { caseStudyCopy, emptyStates } from '@/data/contentCopy';
+import ConfidentialNote from '@/components/ui/ConfidentialNote.astro';
+import { breadcrumbSchema, itemListSchema, webPageSchema } from '@/lib/seo';
 
 const page = pages.caseStudies;
 const copy = caseStudyCopy;
 const [featured, ...rest] = await getCaseStudies();
 const empty = !featured;
+const jsonLd = empty
+  ? undefined
+  : [
+      webPageSchema('CollectionPage', page, new URL('/case-studies', Astro.site).href, Astro.site),
+      breadcrumbSchema([{ label: 'Home', href: '/' }, { label: page.eyebrow ?? page.title, href: '/case-studies' }], Astro.site),
+      itemListSchema(
+        page.title,
+        [featured, ...rest].map((s) => ({ name: s.data.title, href: `/case-studies/${s.id}` })),
+        Astro.site,
+      ),
+    ];
 // Filter pills: one per industry in the grid, in the order they first appear.
 const industries = [...new Set(rest.map((s) => s.data.industry))];
 const pill =
   'h-10 rounded-full border px-5 text-sm font-medium transition border-border bg-surface/60 text-muted hover:border-highlight/70 hover:text-highlight aria-pressed:border-transparent aria-pressed:bg-action-gradient aria-pressed:text-on-accent';
 ---
 
-<PageLayout title={page.title} description={page.description} noindex={empty}>
+<PageLayout title={page.title} description={page.description} noindex={empty} jsonLd={jsonLd}>
   <PageHeader
     eyebrow={page.eyebrow}
     title={empty ? (page.eyebrow ?? page.heading) : page.heading}
     highlight={empty ? undefined : page.highlight}
     description={empty ? emptyStates.caseStudies.intro : page.intro}
-  />
+  >
+    {!empty && <ConfidentialNote class="mt-5 max-w-2xl" />}
+  </PageHeader>
 
   {
     empty ? (

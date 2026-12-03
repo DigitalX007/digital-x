@@ -10,8 +10,9 @@ import Section from '@/components/ui/Section.astro';
 import Button from '@/components/ui/Button.astro';
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import Icon from '@/components/ui/Icon.astro';
+import FaqList from '@/components/ui/FaqList.astro';
 import { allServices, serviceCategories, servicesPageCopy } from '@/data/services';
-import { breadcrumbSchema, serviceSchema } from '@/lib/seo';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '@/lib/seo';
 import { cleanPath } from '@/lib/nav';
 
 export const getStaticPaths = (() =>
@@ -40,9 +41,9 @@ const pageUrl = new URL(cleanPath(Astro.url.pathname), Astro.site ?? Astro.url).
 ---
 
 <PageLayout
-  title={`${service.title} Services`}
+  title={service.seoTitle}
   description={metaDescription}
-  jsonLd={[serviceSchema(service, category.title, pageUrl, Astro.site), breadcrumbSchema(crumbs, Astro.site)]}
+  jsonLd={[serviceSchema(service, category.title, pageUrl, Astro.site), breadcrumbSchema(crumbs, Astro.site), faqSchema(service.faqs)]}
 >
   <!-- Hero: details on the left, the service hub on the right (stacks below xl so the hub keeps its width) -->
   <section class="relative overflow-hidden border-b border-border/60 pt-14 pb-16 sm:pt-20 sm:pb-24">
@@ -135,6 +136,10 @@ const pageUrl = new URL(cleanPath(Astro.url.pathname), Astro.site ?? Astro.url).
     description={`${copy.processDescriptionPrefix} ${service.title}, ${copy.processDescriptionSuffix}`}
   >
     <ProcessSteps steps={service.process.map((p) => ({ title: p.title, text: p.description }))} />
+  </Section>
+
+  <Section id="faq" size="md" align="center" eyebrow={copy.faqEyebrow} title={`${copy.faqTitlePrefix} ${service.title}`}>
+    <FaqList faqs={service.faqs} />
   </Section>
 
   <Section id="related" variant="muted" eyebrow={copy.relatedEyebrow} title={`${copy.relatedTitlePrefix} ${category.title}`}>

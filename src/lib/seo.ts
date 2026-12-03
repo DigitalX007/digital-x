@@ -158,15 +158,30 @@ export function faqSchema(faqs: { question: string; answer: string }[]) {
 /** ItemList of every service, for the Services page. */
 export function servicesListSchema(siteUrl: URL | undefined) {
   const services = serviceCategories.flatMap((c) => c.services);
+  return itemListSchema(
+    `${site.name} services`,
+    services.map((s) => ({ name: s.title, href: `/services/${s.slug}` })),
+    siteUrl,
+  );
+}
+
+/** ItemList JSON-LD for a hub page (portfolio, case studies, services). */
+export function itemListSchema(name: string, items: { name: string; href: string }[], siteUrl: URL | undefined) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: `${site.name} services`,
-    itemListElement: services.map((s, i) => ({
+    name,
+    itemListElement: items.map((item, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      name: s.title,
-      url: siteUrl ? new URL(`/services/${s.slug}`, siteUrl).href : `/services/${s.slug}`,
+      name: item.name,
+      url: siteUrl ? new URL(item.href, siteUrl).href : item.href,
     })),
   };
+}
+
+/** Meta description: the text plus a suffix, unless that would pass 160 characters. */
+export function metaDescription(text: string, suffix: string) {
+  const withSuffix = `${text} ${suffix}`;
+  return withSuffix.length <= 160 ? withSuffix : text;
 }

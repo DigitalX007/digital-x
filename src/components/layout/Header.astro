@@ -9,13 +9,12 @@ import { headerCta, navMenus, type HeaderNavItem } from '@/data/navigation';
 import { getCaseStudies, getHeaderNav } from '@/lib/content';
 import { cleanPath, isActive } from '@/lib/nav';
 import { serviceCategories } from '@/data/services';
-import { testimonials } from '@/data/testimonials';
+import { averageRating, testimonials } from '@/data/testimonials';
 
 const pathname = cleanPath(Astro.url.pathname);
 const { items, menus } = await getHeaderNav();
 const [latestStudy] = await getCaseStudies();
-const rated = testimonials.filter((t) => t.rating);
-const avgRating = rated.length ? rated.reduce((sum, t) => sum + t.rating!, 0) / rated.length : 0;
+const avgRating = averageRating;
 const active = (item: HeaderNavItem) => [item.href, ...(item.match ?? [])].some((href) => isActive(href, pathname));
 const menuLink =
   'group/item flex gap-3 rounded-xl p-3 transition hover:bg-surface-2 focus-visible:bg-surface-2';
@@ -145,7 +144,7 @@ const menuLink =
                             <span class="block overflow-hidden">
                               <Image
                                 src={latestStudy.data.cover}
-                                alt=""
+                                alt={latestStudy.data.coverAlt ?? latestStudy.data.title}
                                 widths={[240, 480]}
                                 sizes="240px"
                                 class="aspect-video w-full object-cover transition duration-500 group-hover/card:scale-105"

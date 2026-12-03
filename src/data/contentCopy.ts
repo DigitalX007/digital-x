@@ -1,4 +1,11 @@
 /** UI copy for the portfolio, case study and blog listings and detail pages. */
+
+/** Client work is real but anonymised: names and some details stay private under client agreements. */
+export const confidentialityCopy = {
+  note: 'Client names and some project details are kept confidential under our agreements with clients.',
+  clientNote: 'Name withheld for confidentiality',
+};
+
 export const portfolioCopy = {
   filterLabel: 'Filter projects by category',
   allLabel: 'All work',
@@ -9,6 +16,8 @@ export const portfolioCopy = {
   visitLabel: 'Visit website',
   backLabel: 'All projects',
   moreTitle: 'More projects',
+  /** Appended to short project summaries for the meta description */
+  metaSuffix: 'A Digital X client project.',
   meta: { client: 'Client', industry: 'Industry', year: 'Year', services: 'Services' },
 };
 
@@ -18,6 +27,8 @@ export const caseStudyCopy = {
   backLabel: 'All case studies',
   nextLabel: 'Next case study',
   ctaLabel: 'Start your project',
+  /** Appended to short case study summaries for the meta description */
+  metaSuffix: 'Read the Digital X case study.',
   meta: { client: 'Client', industry: 'Industry', duration: 'Duration', team: 'Team', services: 'Services' },
   featuredLabel: 'Featured case study',
   explore: { title: 'Explore work relevant to', highlight: 'your business.' },

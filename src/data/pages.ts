@@ -47,8 +47,9 @@ export const pages = {
     intro: 'Websites, apps, SaaS platforms, campaigns and brands we’ve designed and built for clients across industries.',
   },
   caseStudies: {
-    title: 'Case Studies',
-    description: 'In-depth case studies showing the strategy and results behind Digital X projects.',
+    title: 'Case Studies: Web, App & Marketing Projects',
+    description:
+      'Digital X case studies: the challenges, strategy and measurable results behind our web, app, SaaS and digital marketing projects for clients.',
     eyebrow: 'Case Studies',
     heading: 'The work behind',
     highlight: 'real growth.',

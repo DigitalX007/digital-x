@@ -12,9 +12,9 @@ import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import Badge from '@/components/ui/Badge.astro';
 import Icon from '@/components/ui/Icon.astro';
 import ProjectArt from '@/components/ui/ProjectArt.astro';
-import { portfolioCopy } from '@/data/contentCopy';
+import { confidentialityCopy, portfolioCopy } from '@/data/contentCopy';
 import { categoryTitle, getPortfolio, serviceTitle } from '@/lib/content';
-import { breadcrumbSchema } from '@/lib/seo';
+import { breadcrumbSchema, metaDescription } from '@/lib/seo';
 
 export const getStaticPaths = (async () => {
   const projects = await getPortfolio();
@@ -37,7 +37,7 @@ const crumbs = [
 
 <PageLayout
   title={data.title.length <= 34 ? `${data.title} | ${categoryTitle(data.category)}` : data.title}
-  description={data.summary}
+  description={metaDescription(data.summary, copy.metaSuffix)}
   jsonLd={breadcrumbSchema(crumbs, Astro.site)}
 >
   <PageHeader eyebrow={`${categoryTitle(data.category)} · ${data.industry}`} title={data.title} description={data.summary}>
@@ -63,6 +63,7 @@ const crumbs = [
               <div>
                 <dt class="text-muted">{copy.meta.client}</dt>
                 <dd class="mt-1 font-medium">{data.client}</dd>
+                <dd class="mt-0.5 text-xs text-muted">{confidentialityCopy.clientNote}</dd>
               </div>
               <div>
                 <dt class="text-muted">{copy.meta.industry}</dt>

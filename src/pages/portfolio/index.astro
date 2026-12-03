@@ -9,19 +9,30 @@ import { pages } from '@/data/pages';
 import EmptyState from '@/components/sections/EmptyState.astro';
 import { getPortfolio } from '@/lib/content';
 import { emptyStates } from '@/data/contentCopy';
+import ConfidentialNote from '@/components/ui/ConfidentialNote.astro';
+import { breadcrumbSchema, itemListSchema, webPageSchema } from '@/lib/seo';
 
 const page = pages.portfolio;
 const projects = await getPortfolio();
 const empty = projects.length === 0;
+const jsonLd = empty
+  ? undefined
+  : [
+      webPageSchema('CollectionPage', page, new URL('/portfolio', Astro.site).href, Astro.site),
+      breadcrumbSchema([{ label: 'Home', href: '/' }, { label: page.eyebrow ?? page.title, href: '/portfolio' }], Astro.site),
+      itemListSchema(page.title, projects.map((p) => ({ name: p.data.title, href: `/portfolio/${p.id}` })), Astro.site),
+    ];
 ---
 
-<PageLayout title={page.title} description={page.description} noindex={empty}>
+<PageLayout title={page.title} description={page.description} noindex={empty} jsonLd={jsonLd}>
   <PageHeader
     eyebrow={page.eyebrow}
     title={empty ? (page.eyebrow ?? page.heading) : page.heading}
     highlight={empty ? undefined : page.highlight}
     description={empty ? emptyStates.portfolio.intro : page.intro}
-  />
+  >
+    {!empty && <ConfidentialNote class="mt-5 max-w-2xl" />}
+  </PageHeader>
   {!empty && <PortfolioShowcase projects={projects} />}
   <section class="py-16 sm:py-24" aria-label={page.eyebrow ?? page.heading}>
     <Container>

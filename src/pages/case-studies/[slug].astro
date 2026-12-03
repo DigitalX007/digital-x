@@ -12,9 +12,9 @@ import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import Badge from '@/components/ui/Badge.astro';
 import Icon from '@/components/ui/Icon.astro';
 import ProjectArt from '@/components/ui/ProjectArt.astro';
-import { caseStudyCopy } from '@/data/contentCopy';
+import { caseStudyCopy, confidentialityCopy } from '@/data/contentCopy';
 import { categoryTitle, getCaseStudies, serviceTitle } from '@/lib/content';
-import { articleSchema, breadcrumbSchema } from '@/lib/seo';
+import { articleSchema, breadcrumbSchema, metaDescription } from '@/lib/seo';
 import { cleanPath } from '@/lib/nav';
 
 export const getStaticPaths = (async () => {
@@ -38,7 +38,7 @@ const crumbs = [
 ];
 const pageUrl = new URL(cleanPath(Astro.url.pathname), Astro.site ?? Astro.url).href;
 const meta = [
-  { label: copy.meta.client, value: data.client },
+  { label: copy.meta.client, value: data.client, note: confidentialityCopy.clientNote },
   { label: copy.meta.industry, value: data.industry },
   { label: copy.meta.duration, value: data.duration },
   ...(data.team ? [{ label: copy.meta.team, value: data.team }] : []),
@@ -47,7 +47,7 @@ const meta = [
 
 <PageLayout
   title={data.seoTitle ?? data.title}
-  description={data.summary}
+  description={metaDescription(data.summary, copy.metaSuffix)}
   type="article"
   publishedTime={data.publishDate}
   jsonLd={[
@@ -63,6 +63,7 @@ const meta = [
           <div>
             <dt class="text-sm text-muted">{m.label}</dt>
             <dd class="mt-1 font-medium">{m.value}</dd>
+            {'note' in m && m.note && <dd class="mt-0.5 text-xs text-muted">{m.note}</dd>}
           </div>
         ))
       }

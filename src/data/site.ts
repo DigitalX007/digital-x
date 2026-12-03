@@ -47,7 +47,7 @@ export const site: SiteConfig = {
     'Digital X helps ambitious brands grow with paid media, SEO, branding, content and custom web, app and software development.',
   locale: 'en',
   ogLocale: 'en_US',
-  defaultOgImage: '/og-default.jpg',
+  defaultOgImage: '/og-image.jpg',
   contact: {
     email: 'digitalxai01@gmail.com',
     phone: '+92 303 4411585',

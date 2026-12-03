@@ -1,5 +1,6 @@
 import type { IconName } from '@/lib/icons';
 import type { NavLink } from './navigation';
+import { averageRating } from './testimonials';
 
 export interface SectionCopy {
   eyebrow: string;
@@ -110,11 +111,12 @@ export interface Stat {
   icon: IconName;
 }
 
-/* Figures confirmed by Digital X (Nov 2026). The strip hides itself while this is empty. */
+/* Figures confirmed by Digital X (Nov 2026); the rating comes from the reviews. The strip hides itself while this is empty. */
 export const stats: Stat[] = [
   { value: 200, suffix: '+', label: 'Projects delivered', icon: 'rocket' },
   { value: 98, suffix: '%', label: 'Clients satisfied', icon: 'users' },
-  { value: 4.7, decimals: 1, suffix: '★', label: 'Average client rating', icon: 'star' },
+  // Calculated from the published reviews, so it always matches the rating shown with them.
+  { value: Number(averageRating.toFixed(1)), decimals: 1, suffix: '★', label: 'Average client rating', icon: 'star' },
 ];
 
 export const workSection: SectionCopy & { cta: NavLink } = {

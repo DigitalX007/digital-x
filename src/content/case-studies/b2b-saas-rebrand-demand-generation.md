@@ -6,7 +6,7 @@ client: B2B workflow automation platform
 industry: Software (B2B SaaS)
 category: marketing
 services: [brand-identity, logo-design, ui-ux-design, content-strategy, paid-media-social, influencer-marketing, seo, ai-search-visibility]
-summary: A new brand, website and full-funnel growth program, from logo to LinkedIn ads to AI search, that turned a quiet product into a steady source of qualified demos.
+summary: A new brand, website and full-funnel growth plan, from logo to LinkedIn ads to AI search, that turned a quiet product into a steady source of qualified demos.
 duration: 9 months
 team: 7 specialists
 results:

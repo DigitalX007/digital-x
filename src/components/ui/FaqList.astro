@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  faqs: { question: string; answer: string }[];
+}
+
+// Native <details>, so it works without JS. Pair it with faqSchema() so the questions double as FAQPage data.
+const { faqs } = Astro.props;
+---
+
+<div class="divide-y divide-border rounded-2xl border border-border bg-surface">
+  {
+    faqs.map((faq, i) => (
+      <details class="group" open={i === 0}>
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 px-6 py-5 text-left font-semibold text-fg transition hover:text-highlight [&::-webkit-details-marker]:hidden">
+          <h3 class="text-base sm:text-lg">{faq.question}</h3>
+          <Icon name="chevronDown" class="size-5 shrink-0 text-highlight transition group-open:rotate-180" />
+        </summary>
+        <p class="px-6 pb-6 text-muted">{faq.answer}</p>
+      </details>
+    ))
+  }
+</div>

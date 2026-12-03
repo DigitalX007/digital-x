@@ -15,7 +15,6 @@ Premium agency website for **Digital X**, a digital technology and growth agency
 
 ```
 /
-├── logo.png                 # source logo (copy optimized versions into src/assets or public)
 ├── public/                  # favicons, robots.txt, static files
 ├── migrations/              # D1 SQL migrations (wrangler d1 migrations apply)
 ├── src/
@@ -122,7 +121,7 @@ Research → Strategy → Launch → Optimize → Scale
   - Scroll reveal: add `data-reveal` (variants `="left" | "right" | "scale" | "fade"`). Items revealed together stagger automatically; override with `style="--reveal-delay: 100ms"`. Handled by `src/scripts/reveal.ts`. Content is only hidden when JS runs and motion is allowed. Don't put `data-reveal` on an element that has its own hover transform; wrap it instead.
   - Count-up numbers: `data-count` + `data-count-to` / `-decimals` / `-prefix` / `-suffix`, or `data-count-text` to animate the first number in text like "+180%". Server-render the final value.
   - Above-the-fold (hero) uses the CSS `animate-fade-up` on load, not `data-reveal`.
-- Logo: the "Digital X" wordmark. `src/assets/logo-light.png` (dark text, light mode) and `logo-dark.png` (white text, dark mode), swapped by `Logo.astro` with the theme. The gradient X alone is `src/assets/logo-mark.svg` (home services visual) and `public/favicon.svg` / `favicon.png`. `logo.png` in the root is the old source logo and is not used.
+- Logo: the "Digital X" wordmark. `src/assets/logo-light.png` (dark text, light mode) and `logo-dark.png` (white text, dark mode), swapped by `Logo.astro` with the theme. The gradient X alone is `src/assets/logo-mark.svg` (home services visual) and `public/favicon.svg` / `favicon.png`. The share image for links (LinkedIn, WhatsApp, Facebook) is `public/og-image.jpg` (1200×630, current wordmark), set as `defaultOgImage` in `site.ts`. The old "DX" logo was deleted; never reintroduce it.
 
 ## Features checklist
 
