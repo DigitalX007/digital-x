@@ -1,6 +1,7 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
 import FaqList from '@/components/ui/FaqList.astro';
+import ConfidentialNote from '@/components/ui/ConfidentialNote.astro';
 import PageHeader from '@/components/sections/PageHeader.astro';
 import PortfolioCard from '@/components/sections/PortfolioCard.astro';
 import RatingSummary from '@/components/sections/RatingSummary.astro';
@@ -107,6 +108,7 @@ const rating = averageRating > 0 ? averageRating.toFixed(1) : null;
         ))
       }
     </ul>
+    <ConfidentialNote class="mx-auto mt-8 max-w-2xl justify-center text-left" />
   </Section>
 
   <!-- Values -->

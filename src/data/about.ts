@@ -7,7 +7,7 @@ export const intro = {
   tagline: 'Performance marketing, development and creative, working as one team.',
   paragraphs: [
     'Digital X helps ambitious brands grow with creative ideas that are backed by data. We run paid media, SEO and AI search visibility, build websites, apps and software, and create brands and content, always starting from what your business actually needs.',
-    'We’re not an ordinary agency. We’ve worked across e-commerce, real estate, construction, home services, interiors, beauty, food, transportation and more, and that range shows in our work: we don’t reach for a template. We find what makes your customers stop, trust and buy, then build it and measure it.',
+    'We’re not an ordinary agency. We’ve run campaigns, built and optimized websites and handled SEO for businesses in the USA, the UK, the UAE and Pakistan, from home services and construction to fashion, beauty, health, tech, travel and e-commerce. That range shows in our work: we don’t reach for a template. We find what makes your customers stop, trust and buy, then build it and measure it.',
   ],
 };
 
@@ -38,7 +38,7 @@ export const different: { title: string; icon: IconName; text: string }[] = [
   {
     title: 'Experience across many industries',
     icon: 'layers',
-    text: 'We bring what works in one field to the next, so you benefit from lessons we’ve already learned.',
+    text: 'From local trades to online stores, software and non-profits, we bring what works in one field to the next, so you benefit from lessons we’ve already learned.',
   },
   {
     title: 'Creative that performs',
@@ -59,22 +59,26 @@ export const different: { title: string; icon: IconName; text: string }[] = [
 
 export const industriesSection: SectionCopy & { items: { name: string; icon: IconName }[] } = {
   eyebrow: 'Industries',
-  title: 'Industries we work in',
+  title: 'Industries we’ve worked in',
   description:
-    'We’ve worked with businesses in e-commerce and retail, real estate and rentals, construction, remodeling and home services, home interiors and décor, beauty and salons, food, transportation, healthcare and clinics, education and edtech, SaaS and D2C brands, and with B2B, B2C and C2C brands.',
+    'We’ve run paid ads and social media, built and optimized websites and handled SEO for businesses in the USA, the UK, the UAE and Pakistan, across these industries and more.',
   items: [
-    { name: 'E-commerce & retail', icon: 'shoppingCart' },
-    { name: 'Real estate & rentals', icon: 'building' },
-    { name: 'Construction, remodeling & home services', icon: 'wrench' },
-    { name: 'Home interiors & décor', icon: 'home' },
-    { name: 'Beauty & salons', icon: 'sparkles' },
-    { name: 'Food', icon: 'utensils' },
-    { name: 'Transportation', icon: 'truck' },
-    { name: 'Healthcare & clinics', icon: 'heartPulse' },
+    { name: 'Home services & trades', icon: 'wrench' },
+    { name: 'Construction & remodeling', icon: 'building' },
+    { name: 'Real estate', icon: 'mapPin' },
+    { name: 'Home décor & furniture', icon: 'home' },
+    { name: 'Fashion, clothing & footwear', icon: 'shirt' },
+    { name: 'Beauty, skincare & personal care', icon: 'sparkles' },
+    { name: 'Health, clinics & wellness', icon: 'heartPulse' },
+    { name: 'Food & grocery', icon: 'utensils' },
+    { name: 'E-commerce, D2C & dropshipping', icon: 'shoppingCart' },
+    { name: 'Tech products & appliances', icon: 'smartphone' },
+    { name: 'SaaS, software & AI', icon: 'cloud' },
+    { name: 'Agencies & B2B services', icon: 'briefcase' },
+    { name: 'Transportation & car services', icon: 'truck' },
+    { name: 'Travel, tourism & leisure', icon: 'plane' },
     { name: 'Education & edtech', icon: 'graduationCap' },
-    { name: 'SaaS', icon: 'cloud' },
-    { name: 'D2C brands', icon: 'tag' },
-    { name: 'B2B, B2C & C2C brands', icon: 'briefcase' },
+    { name: 'Non-profits', icon: 'heart' },
   ],
 };
 
@@ -136,7 +140,7 @@ export const faqs: { question: string; answer: string }[] = [
   {
     question: 'Which industries has Digital X worked in?',
     answer:
-      'We have worked in e-commerce and retail, real estate and rentals, construction, remodeling and home services, home interiors and décor, beauty and salons, food, transportation, healthcare and clinics, education and edtech, SaaS and D2C brands, among others. Because every project starts with research into your market and customers, we can bring what works in one industry to the next and adapt quickly to a new one.',
+      'We have worked with businesses in the USA, the UK, the UAE and Pakistan across home services and trades (such as roofing, plumbing, electrical, HVAC, painting, flooring and paving), construction and remodeling, real estate, home décor and furniture, fashion and footwear, beauty and skincare, health and wellness, food, e-commerce and dropshipping, tech products, SaaS and AI software, agencies, transportation, travel and leisure, education and non-profits. Besides paid ads and social media, we have built and optimized websites and handled SEO for many of them. Because every project starts with research into your market and customers, we can bring what works in one industry to the next and adapt quickly to a new one.',
   },
   {
     question: 'What is AI search visibility, and how is it different from SEO?',
